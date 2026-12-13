@@ -15,9 +15,11 @@
 h1{font-size:22px;text-align:center;margin:10px 0 4px}.sub{text-align:center;color:#777;font-size:13px;margin-bottom:14px}
 .card{background:#fff;border:1px solid #e3d9c6;border-radius:12px;padding:14px;margin-bottom:12px}
 label{display:block;font-size:13px;color:#555;margin:10px 0 4px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px;background:#fff}
+input,select,textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px;background:#fff}
+input[type="datetime-local"]{-webkit-appearance:none;appearance:none;text-align:left}
+input[type="datetime-local"]::-webkit-date-and-time-value{text-align:left;margin:0}
 textarea{min-height:64px}
-.row{display:flex;gap:10px}.row>*{flex:1}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
 button{background:#8a6d2f;color:#fff;border:0;border-radius:8px;padding:12px 16px;font-size:16px;cursor:pointer}
 button.secondary{background:#fff;color:#8a6d2f;border:1px solid #8a6d2f}
 .btns{display:flex;gap:10px;margin-top:12px}.btns button{flex:1}
@@ -90,7 +92,7 @@ button.secondary{background:#fff;color:#8a6d2f;border:1px solid #8a6d2f}
 #module-quxiang .tab.on small{color:inherit;opacity:.65}
 #module-quxiang .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 #module-quxiang .filters label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
-#module-quxiang .filters select{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:6px 10px;font-size:14px}
+#module-quxiang .filters select{max-width:100%;min-width:0;box-sizing:border-box;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:6px 10px;font-size:14px}
 #module-quxiang .wxbtns{display:flex;gap:6px;flex-wrap:wrap}
 #module-quxiang .wxbtn{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;width:40px;height:40px;font-weight:700;font-size:15px}
 #module-quxiang .wxbtn[data-wx="木"]{color:var(--wood)}
@@ -103,7 +105,7 @@ button.secondary{background:#fff;color:#8a6d2f;border:1px solid #8a6d2f}
 #module-quxiang .combo-bar{display:none;flex-wrap:wrap;gap:8px;align-items:center;background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
 #module-quxiang .combo-bar.show{display:flex}
 #module-quxiang .combo-bar label{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:6px;font-weight:500}
-#module-quxiang .combo-bar select{min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:6px 10px;font-size:15px;font-weight:700}
+#module-quxiang .combo-bar select{max-width:100%;min-width:0;box-sizing:border-box;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:6px 10px;font-size:15px;font-weight:700}
 #module-quxiang .combo-bar .plus{font-family:"Noto Serif SC",serif;font-size:18px;color:var(--accent);font-weight:900}
 #module-quxiang .combo-bar .note{font-size:12.5px;color:var(--muted);line-height:1.55;flex:1;min-width:180px}
 #module-quxiang .glyph.combo{font-size:17px;min-width:54px;padding:12px 2px;letter-spacing:.02em}
@@ -541,9 +543,14 @@ $("castBtn").onclick=doCast;
  $("dt").value=`${now.getUTCFullYear()}-${p(now.getUTCMonth()+1)}-${p(now.getUTCDate())}T${p(now.getUTCHours())}:${p(now.getUTCMinutes())}`;})();
 
 // ===== 导出图片（canvas 纯前端）=====
-function wrapText(ctx,text,x,y,maxW,lh){let line="",yy=y;
- for(const ch of (text||"")){if(ctx.measureText(line+ch).width>maxW&&line){ctx.fillText(line,x,yy);yy+=lh;line=ch;}else line+=ch;}
- if(line){ctx.fillText(line,x,yy);yy+=lh;}return yy;}
+function wrapLines(ctx,text,maxW){const lines=[];
+ for(const para of String(text||"").split("\n")){let line="";
+  for(const ch of para){if(ctx.measureText(line+ch).width>maxW&&line){lines.push(line);line=ch;}else line+=ch;}
+  lines.push(line);}
+ return lines;}
+function wrapText(ctx,text,x,y,maxW,lh){let yy=y;
+ for(const line of wrapLines(ctx,text,maxW)){if(line)ctx.fillText(line,x,yy);yy+=lh;}
+ return yy;}
 function drawPalace(ctx,pl,x,y,size,detail){
  ctx.strokeStyle="#cbbd9d";ctx.fillStyle="#fffdf6";ctx.fillRect(x,y,size,size);ctx.strokeRect(x,y,size,size);
  ctx.textAlign="left";ctx.fillStyle="#888";ctx.font=`${size*0.075}px sans-serif`;ctx.fillText(PAL[pl.number].n,x+8,y+size*0.1);
@@ -573,17 +580,28 @@ function drawPalace(ctx,pl,x,y,size,detail){
 }
 function exportImage(detail){
  if(!cur){alert("请先排盘");return;}
- const W=1080,pad=48;let H=detail?1750:1550;
+ const W=1080,pad=48;
+ const _meas=document.createElement("canvas").getContext("2d");
+ const _lines=(t,font,maxW)=>{if(!t)return 0;_meas.font=font;return wrapLines(_meas,t,maxW).length;};
+ const _legendSegs=["颜色说明：红=门迫/空亡","紫=击刑","褐=入墓","蓝=值符星/值使门","绿=驿马","灰=暗干/十二长生/原始宫位"];
+ let _legendLines=1;{let lx=pad;_meas.font="26px sans-serif";
+  for(const seg of _legendSegs){const w=_meas.measureText(seg).width;
+   if(lx>pad&&lx+w>W-pad){_legendLines++;lx=pad;}lx+=w+18;}}
+ let H=Math.max(detail?1750:1550,1750
+  +_lines($("client").value?"客户："+$("client").value:"","30px sans-serif",W-pad*2)*44
+  +_lines($("question").value,"30px sans-serif",W-pad*2-95)*42
+  +(detail?_legendLines*40+_lines($("basis").value,"30px sans-serif",W-pad*2-150)*42:0)
+  +_lines($("advice").value,"30px sans-serif",W-pad*2-95)*42);
  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
  ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);ctx.fillStyle="#222";
  let y=70;ctx.textAlign="center";ctx.font="bold 40px sans-serif";
  ctx.fillText(detail?"奇门案例 · 自用详细版":"奇门案例",W/2,y);y+=56;
  ctx.font="30px sans-serif";ctx.textAlign="left";
  const client=$("client").value,cat=$("cat").value,q=$("question").value;
- if(client){ctx.fillText("客户："+client,pad,y);y+=44;}
+ if(client){y=wrapText(ctx,"客户："+client,pad,y,W-pad*2,44);}
  ctx.fillText("类别："+cat,pad,y);y+=44;
  if(q){ctx.fillText("问题：",pad,y);y=wrapText(ctx,q,pad+95,y,W-pad*2-95,42)+6;}
- ctx.fillText(`起局：${fmtWall(cur.ms)} ${cur.termName}${cur.yuan} ${cur.dun}${cur.bureau}局`,pad,y);y+=54;
+ y=wrapText(ctx,`起局：${fmtWall(cur.ms)} ${cur.termName}${cur.yuan} ${cur.dun}${cur.bureau}局`,pad,y,W-pad*2,42)+12;
  // 四柱
  const labs=["年柱","月柱","日柱","时柱"],ps=[cur.pillars.year,cur.pillars.month,cur.pillars.day,cur.pillars.hour];
  ps.forEach((g,i)=>{const cx=pad+(W-pad*2)*(i+0.5)/4;ctx.textAlign="center";
@@ -603,7 +621,11 @@ function exportImage(detail){
  y+=cell*3+40;
  ctx.textAlign="left";ctx.fillStyle="#222";ctx.font="30px sans-serif";
  if(detail){ctx.font="26px sans-serif";
-   ctx.fillText("颜色说明：红=门迫/空亡 紫=击刑 褐=入墓 蓝=值符星/值使门 绿=驿马 灰=暗干/十二长生/原始宫位",pad,y);y+=48;
+   let lx=pad;
+   for(const seg of _legendSegs){const w=ctx.measureText(seg).width;
+    if(lx>pad&&lx+w>W-pad){y+=40;lx=pad;}
+    ctx.fillText(seg,lx,y);lx+=w+18;}
+   y+=48;
    ctx.font="30px sans-serif";
    if($("basis").value){ctx.fillText("解盘要点：",pad,y);y=wrapText(ctx,$("basis").value,pad+150,y,W-pad*2-150,42)+8;}}
  if($("advice").value){ctx.fillText("建议：",pad,y);y=wrapText(ctx,$("advice").value,pad+95,y,W-pad*2-95,42)+8;}
