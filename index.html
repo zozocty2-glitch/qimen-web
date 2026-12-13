@@ -551,88 +551,123 @@ function wrapLines(ctx,text,maxW){const lines=[];
 function wrapText(ctx,text,x,y,maxW,lh){let yy=y;
  for(const line of wrapLines(ctx,text,maxW)){if(line)ctx.fillText(line,x,yy);yy+=lh;}
  return yy;}
+const FONT='-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function drawCard(ctx,x,y,w,h){rr(ctx,x,y,w,h,32);ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle="#e3d9c6";ctx.lineWidth=2;ctx.stroke();}
 function drawPalace(ctx,pl,x,y,size,detail){
- ctx.strokeStyle="#cbbd9d";ctx.fillStyle="#fffdf6";ctx.fillRect(x,y,size,size);ctx.strokeRect(x,y,size,size);
- ctx.textAlign="left";ctx.fillStyle="#888";ctx.font=`${size*0.075}px sans-serif`;ctx.fillText(PAL[pl.number].n,x+8,y+size*0.1);
- ctx.font=`bold ${size*0.08}px sans-serif`;let mx=x+size*0.68;
- if(pl.kong){ctx.fillStyle="#d33";ctx.fillText("空",mx,y+size*0.1);mx+=size*0.09;}
- if(pl.ma){ctx.fillStyle="#2e9e44";ctx.fillText("马",mx,y+size*0.1);}
- if(detail){ctx.fillStyle="#aaa";ctx.font=`${size*0.07}px sans-serif`;ctx.textAlign="center";
-   ctx.fillText(pl.orig.god||" ",x+size*0.94,y+size*0.1);ctx.fillText(pl.orig.star,x+size*0.94,y+size*0.19);ctx.fillText(pl.orig.door||" ",x+size*0.94,y+size*0.28);}
- ctx.textAlign="center";ctx.fillStyle="#222";ctx.font=`600 ${size*0.12}px sans-serif`;
- ctx.fillText(pl.god||"",x+size/2,y+size*0.17);
+ rr(ctx,x,y,size,size,size*0.07);ctx.fillStyle="#fffdf6";ctx.fill();ctx.strokeStyle="#cbbd9d";ctx.lineWidth=2;ctx.stroke();
+ ctx.textBaseline="alphabetic";
+ ctx.textAlign="left";ctx.fillStyle="#888";ctx.font=`${size*0.098}px ${FONT}`;ctx.fillText(PAL[pl.number].n,x+size*0.045,y+size*0.115);
+ ctx.font=`700 ${size*0.098}px ${FONT}`;let mx=x+size*0.66;
+ if(pl.kong){ctx.fillStyle="#d33";ctx.fillText("空",mx,y+size*0.115);mx+=size*0.105;}
+ if(pl.ma){ctx.fillStyle="#2e9e44";ctx.fillText("马",mx,y+size*0.115);}
+ if(detail){ctx.fillStyle="#aaa";ctx.font=`${size*0.09}px ${FONT}`;ctx.textAlign="center";
+   ctx.fillText(pl.orig.god||" ",x+size*0.93,y+size*0.115);ctx.fillText(pl.orig.star,x+size*0.93,y+size*0.225);ctx.fillText(pl.orig.door||" ",x+size*0.93,y+size*0.335);}
+ ctx.textAlign="center";ctx.fillStyle="#222";ctx.font=`600 ${size*0.145}px ${FONT}`;
+ ctx.fillText(pl.god||"",x+size/2,y+size*0.185);
  const stemDraw=(s,sx,sy)=>{ctx.textAlign="center";
-   if(detail){ctx.fillStyle="#999";ctx.font=`${size*0.07}px sans-serif`;ctx.fillText(changSheng(s,PAL[pl.number].br),sx,sy-size*0.13);}
-   ctx.font=`600 ${size*0.12}px sans-serif`;ctx.fillStyle=stemColor(s,pl.number);
-   ctx.fillText(STEMS[s],sx,sy);};
+   if(detail){ctx.fillStyle="#999";ctx.font=`${size*0.09}px ${FONT}`;ctx.fillText(changSheng(s,PAL[pl.number].br),sx,sy-size*0.155);}
+   ctx.font=`600 ${size*0.145}px ${FONT}`;ctx.fillStyle=stemColor(s,pl.number);
+   ctx.fillText(STEMS[s],sx,sy);
+   if(isJiXing(s,pl.number)&&isRuMu(s,pl.number)){const w=ctx.measureText(STEMS[s]).width;ctx.strokeStyle="#8b5a2b";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx-w/2,sy+size*0.035);ctx.lineTo(sx+w/2,sy+size*0.035);ctx.stroke();}};
  // 中层
- ctx.textAlign="left";ctx.fillStyle="#999";ctx.font=`${size*0.085}px sans-serif`;ctx.fillText(STEMS[pl.dark],x+size*0.05,y+size*0.52);
- ctx.font=`600 ${size*0.12}px sans-serif`;ctx.fillStyle=pl.star===cur.zhiFuStar?"#2470c9":"#222";
- ctx.fillText(pl.star?(pl.companion?pl.star+pl.companion[1]:pl.star):"",x+size*0.16,y+size*0.52);
- if(pl.heaven.length===2){stemDraw(pl.heaven[1],x+size*0.64,y+size*0.52);stemDraw(pl.heaven[0],x+size*0.82,y+size*0.52);}
- else if(pl.heaven.length===1)stemDraw(pl.heaven[0],x+size*0.82,y+size*0.52);
+ ctx.textAlign="left";ctx.fillStyle="#999";ctx.font=`${size*0.1}px ${FONT}`;ctx.fillText(STEMS[pl.dark],x+size*0.045,y+size*0.545);
+ ctx.font=`600 ${size*0.145}px ${FONT}`;ctx.fillStyle=pl.star===cur.zhiFuStar?"#2470c9":"#222";
+ ctx.fillText(pl.star?(pl.companion?pl.star+pl.companion[1]:pl.star):"",x+size*0.155,y+size*0.545);
+ if(pl.heaven.length===2){stemDraw(pl.heaven[1],x+size*0.63,y+size*0.545);stemDraw(pl.heaven[0],x+size*0.815,y+size*0.545);}
+ else if(pl.heaven.length===1)stemDraw(pl.heaven[0],x+size*0.815,y+size*0.545);
  // 下层
  let dc="#222";if(pl.door===cur.zhiShiDoor)dc="#2470c9";else if(pl.menPo)dc="#d33";
- ctx.textAlign="left";ctx.font=`600 ${size*0.12}px sans-serif`;ctx.fillStyle=dc;
- ctx.fillText(pl.door||"",x+size*0.16,y+size*0.85);
- if(pl.door===cur.zhiShiDoor&&pl.menPo){ctx.strokeStyle="#d33";ctx.beginPath();ctx.moveTo(x+size*0.16,y+size*0.88);ctx.lineTo(x+size*0.16+ctx.measureText(pl.door).width,y+size*0.88);ctx.stroke();}
- stemDraw(pl.earth,x+size*0.82,y+size*0.85);
+ ctx.textAlign="left";ctx.font=`600 ${size*0.145}px ${FONT}`;ctx.fillStyle=dc;
+ ctx.fillText(pl.door||"",x+size*0.155,y+size*0.875);
+ if(pl.door===cur.zhiShiDoor&&pl.menPo){ctx.strokeStyle="#d33";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+size*0.155,y+size*0.91);ctx.lineTo(x+size*0.155+ctx.measureText(pl.door).width,y+size*0.91);ctx.stroke();}
+ stemDraw(pl.earth,x+size*0.815,y+size*0.875);
 }
 function exportImage(detail){
  if(!cur){alert("请先排盘");return;}
- const W=1080,pad=48;
- const _meas=document.createElement("canvas").getContext("2d");
- const _lines=(t,font,maxW)=>{if(!t)return 0;_meas.font=font;return wrapLines(_meas,t,maxW).length;};
- const _legendSegs=["颜色说明：红=门迫/空亡","紫=击刑","褐=入墓","蓝=值符星/值使门","绿=驿马","灰=暗干/十二长生/原始宫位"];
- let _legendLines=1;{let lx=pad;_meas.font="26px sans-serif";
-  for(const seg of _legendSegs){const w=_meas.measureText(seg).width;
-   if(lx>pad&&lx+w>W-pad){_legendLines++;lx=pad;}lx+=w+18;}}
- let H=Math.max(detail?1750:1550,1750
-  +_lines($("client").value?"客户："+$("client").value:"","30px sans-serif",W-pad*2)*44
-  +_lines($("question").value,"30px sans-serif",W-pad*2-95)*42
-  +(detail?_legendLines*40+_lines($("basis").value,"30px sans-serif",W-pad*2-150)*42:0)
-  +_lines($("advice").value,"30px sans-serif",W-pad*2-95)*42);
+ const W=1080,pad=36,gap=28,cp=38;              // 外边距/卡片间距/卡内边距
+ const cardW=W-pad*2,innerW=cardW-cp*2;
+ const client=$("client").value.trim(),cat=$("cat").value,q=$("question").value.trim();
+ const basis=detail?$("basis").value.trim():"",advice=$("advice").value.trim();
+ const meas=document.createElement("canvas").getContext("2d");
+ const nLines=(t,font,maxW)=>{if(!t)return 0;meas.font=font;return wrapLines(meas,t,maxW).length;};
+ const bodyFont=`36px ${FONT}`,bodyLH=58;          // 正文行距约1.6
+ // 顶部信息卡：标题+副标题+客户/类别/问题/起局
+ const rows=[];
+ if(client)rows.push(["客户称呼",client]);
+ rows.push(["问题类别",cat]);
+ if(q)rows.push(["客户问题",q]);
+ const rowH=rows.map(r=>Math.max(1,nLines(r[1],bodyFont,innerW-170))*bodyLH);
+ const headH=cp+64+16+40+26+rowH.reduce((a,b)=>a+b+14,0)-14+cp;
+ // 四柱卡：起局行+四柱+四列
+ const chartLine=`${fmtWall(cur.ms)} · ${cur.termName}${cur.yuan} · ${cur.dun}${cur.bureau}局 · 符头${gzText(cur.fuTou)}`;
+ const pillarH=cp*2+386;
+ // 九宫卡
+ const cell=(innerW-16)/3;
+ const legendSegs=[["#d33","门迫/空亡"],["#8e44ad","击刑"],["#8b5a2b","入墓"],["#2470c9","值符星/值使门"],["#2e9e44","驿马"],["#999","暗干/十二长生/原始宫位"]];
+ let legendLines=0;
+ if(detail){meas.font=`32px ${FONT}`;let lx=0;legendLines=1;
+  for(const seg of legendSegs){const w=30+meas.measureText(seg[1]).width+28;
+   if(lx>0&&lx+w>innerW){legendLines++;lx=0;}lx+=w;}}
+ const gridH=cp+cell*3+16+(detail?22+legendLines*58:0)+cp-16;
+ // 文字卡：解盘要点/建议
+ const secs=[];
+ if(basis)secs.push(["解盘要点",basis]);
+ if(advice)secs.push(["建议",advice]);
+ const secH=secs.map(s=>44+14+nLines(s[1],bodyFont,innerW)*bodyLH);
+ const textH=secs.length?cp+secH.reduce((a,b)=>a+b,0)+(secs.length-1)*30+cp:0;
+ const H=pad+headH+gap+pillarH+gap+gridH+(secs.length?gap+textH:0)+pad;
  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
- ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);ctx.fillStyle="#222";
- let y=70;ctx.textAlign="center";ctx.font="bold 40px sans-serif";
- ctx.fillText(detail?"奇门案例 · 自用详细版":"奇门案例",W/2,y);y+=56;
- ctx.font="30px sans-serif";ctx.textAlign="left";
- const client=$("client").value,cat=$("cat").value,q=$("question").value;
- if(client){y=wrapText(ctx,"客户："+client,pad,y,W-pad*2,44);}
- ctx.fillText("类别："+cat,pad,y);y+=44;
- if(q){ctx.fillText("问题：",pad,y);y=wrapText(ctx,q,pad+95,y,W-pad*2-95,42)+6;}
- y=wrapText(ctx,`起局：${fmtWall(cur.ms)} ${cur.termName}${cur.yuan} ${cur.dun}${cur.bureau}局`,pad,y,W-pad*2,42)+12;
- // 四柱
+ ctx.fillStyle="#f5f1e8";ctx.fillRect(0,0,W,H);
+ let y=pad;
+ // —— 顶部信息卡 ——
+ drawCard(ctx,pad,y,cardW,headH);
+ let cy=y+cp+52;ctx.textAlign="center";ctx.fillStyle="#222";ctx.font=`700 54px ${FONT}`;
+ ctx.fillText(detail?"奇门案例 · 自用详细版":"奇门案例",W/2,cy);cy+=16+36;
+ ctx.fillStyle="#777";ctx.font=`30px ${FONT}`;
+ ctx.fillText("拆补法 · 转盘奇门 · 中宫寄坤 · 暗干从值使门起",W/2,cy);cy+=26;
+ rows.forEach((r,i)=>{cy+=40;ctx.textAlign="left";ctx.fillStyle="#777";ctx.font=`30px ${FONT}`;
+   ctx.fillText(r[0],pad+cp,cy);
+   ctx.fillStyle="#222";ctx.font=bodyFont;
+   wrapText(ctx,r[1],pad+cp+170,cy,innerW-170,bodyLH);
+   cy+=(rowH[i]-bodyLH)+14;});
+ y+=headH+gap;
+ // —— 四柱卡 ——
+ drawCard(ctx,pad,y,cardW,pillarH);
+ cy=y+cp+40;ctx.textAlign="center";ctx.fillStyle="#222";ctx.font=`700 37px ${FONT}`;
+ ctx.fillText(chartLine,W/2,cy);cy+=30;
  const labs=["年柱","月柱","日柱","时柱"],ps=[cur.pillars.year,cur.pillars.month,cur.pillars.day,cur.pillars.hour];
- ps.forEach((g,i)=>{const cx=pad+(W-pad*2)*(i+0.5)/4;ctx.textAlign="center";
-   ctx.font="26px sans-serif";ctx.fillStyle="#777";ctx.fillText(labs[i],cx,y);
-   ctx.font="bold 44px sans-serif";ctx.fillStyle=EL_COLOR[stemEl(g[0])];ctx.fillText(STEMS[g[0]],cx,y+52);
-   ctx.fillStyle=EL_COLOR[branchEl(g[1])];ctx.fillText(BRANCHES[g[1]],cx,y+104);});
- y+=146;
+ ps.forEach((g,i)=>{const cx=pad+cp+innerW*(i+0.5)/4;ctx.textAlign="center";
+   ctx.font=`30px ${FONT}`;ctx.fillStyle="#777";ctx.fillText(labs[i],cx,cy+30);
+   ctx.font=`600 60px ${FONT}`;ctx.fillStyle=EL_COLOR[stemEl(g[0])];ctx.fillText(STEMS[g[0]],cx,cy+100);
+   ctx.fillStyle=EL_COLOR[branchEl(g[1])];ctx.fillText(BRANCHES[g[1]],cx,cy+170);});
+ cy+=196+26;
  const zfP=+Object.keys(cur.palaces).find(k=>cur.palaces[k].star===cur.zhiFuStar);
  const zsP=+Object.keys(cur.palaces).find(k=>cur.palaces[k].door===cur.zhiShiDoor);
  [["值符",cur.zhiFuStar+"·"+PAL[zfP].n],["值使",cur.zhiShiDoor+"·"+PAL[zsP].n],["旬空",cur.kong.map(b=>BRANCHES[b]).join("")],["驿马",BRANCHES[cur.ma]]]
- .forEach((x,i)=>{const cx=pad+(W-pad*2)*(i+0.5)/4;ctx.textAlign="center";
-   ctx.font="24px sans-serif";ctx.fillStyle="#777";ctx.fillText(x[0],cx,y);
-   ctx.font="bold 28px sans-serif";ctx.fillStyle="#222";ctx.fillText(x[1],cx,y+42);});
- y+=78;
- const cell=(W-pad*2-16)/3,order=[4,9,2,3,5,7,8,1,6];
- order.forEach((p,i)=>drawPalace(ctx,cur.palaces[p],pad+(i%3)*(cell+8),y+Math.floor(i/3)*(cell+8),cell,detail));
- y+=cell*3+40;
- ctx.textAlign="left";ctx.fillStyle="#222";ctx.font="30px sans-serif";
- if(detail){ctx.font="26px sans-serif";
-   let lx=pad;
-   for(const seg of _legendSegs){const w=ctx.measureText(seg).width;
-    if(lx>pad&&lx+w>W-pad){y+=40;lx=pad;}
-    ctx.fillText(seg,lx,y);lx+=w+18;}
-   y+=48;
-   ctx.font="30px sans-serif";
-   if($("basis").value){ctx.fillText("解盘要点：",pad,y);y=wrapText(ctx,$("basis").value,pad+150,y,W-pad*2-150,42)+8;}}
- if($("advice").value){ctx.fillText("建议：",pad,y);y=wrapText(ctx,$("advice").value,pad+95,y,W-pad*2-95,42)+8;}
- // 裁剪到实际高度
- const out=document.createElement("canvas");out.width=W;out.height=Math.min(H,y+30);
- out.getContext("2d").drawImage(cv,0,0);
- out.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);
+ .forEach((x,i)=>{const cx=pad+cp+innerW*(i+0.5)/4;ctx.textAlign="center";
+   ctx.font=`30px ${FONT}`;ctx.fillStyle="#777";ctx.fillText(x[0],cx,cy+30);
+   ctx.font=`600 38px ${FONT}`;ctx.fillStyle="#222";ctx.fillText(x[1],cx,cy+84);});
+ y+=pillarH+gap;
+ // —— 九宫卡 ——
+ drawCard(ctx,pad,y,cardW,gridH);
+ const order=[4,9,2,3,5,7,8,1,6];
+ order.forEach((p,i)=>drawPalace(ctx,cur.palaces[p],pad+cp+(i%3)*(cell+8),y+cp+Math.floor(i/3)*(cell+8),cell,detail));
+ if(detail){let ly=y+cp+cell*3+16+22+36,lx=pad+cp;ctx.textAlign="left";ctx.font=`32px ${FONT}`;
+  for(const seg of legendSegs){const w=30+ctx.measureText(seg[1]).width+28;
+   if(lx>pad+cp&&lx+w>pad+cp+innerW){ly+=58;lx=pad+cp;}
+   ctx.fillStyle=seg[0];ctx.fillRect(lx,ly-26,26,26);
+   ctx.fillText(seg[1],lx+36,ly);lx+=w;}}
+ y+=gridH;
+ // —— 文字卡 ——
+ if(secs.length){y+=gap;drawCard(ctx,pad,y,cardW,textH);
+  cy=y+cp;
+  secs.forEach((s,i)=>{cy+=40;ctx.textAlign="left";ctx.fillStyle="#8a6d2f";ctx.font=`700 38px ${FONT}`;
+    ctx.fillText(s[0],pad+cp,cy);cy+=14+40;
+    ctx.fillStyle="#222";ctx.font=bodyFont;
+    cy=wrapText(ctx,s[1],pad+cp,cy,innerW,bodyLH)-bodyLH;
+    if(i<secs.length-1)cy+=30;});}
+ cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);
    a.download=(detail?"奇门详细版-":"奇门客户版-")+fmtWall(cur.ms).replace(/[: ]/g,"")+".png";a.click();
    setTimeout(()=>URL.revokeObjectURL(a.href),4000);},"image/png");
 }
