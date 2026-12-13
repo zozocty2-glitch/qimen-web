@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="奇门案例">
+<meta name="apple-mobile-web-app-title" content="奇门工具">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
-<title>奇门案例</title>
+<title>奇门工具</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f1e8;color:#222}
 .wrap{max-width:720px;margin:0 auto;padding:14px}
@@ -48,17 +48,156 @@ button.secondary{background:#fff;color:#8a6d2f;border:1px solid #8a6d2f}
 .close{float:right;background:#eee;color:#333;padding:6px 14px}
 .note{font-size:12px;color:#999;line-height:1.6}
 .hidden{display:none}
+
+#home{max-width:720px;margin:0 auto;padding:18px 14px}
+.modgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:520px){.modgrid{grid-template-columns:1fr}}
+.modcard{background:#fff;border:1px solid #e3d9c6;border-radius:14px;padding:22px 18px;text-align:left;cursor:pointer;color:#222;width:100%}
+.modcard .ic{font-size:30px;display:block;margin-bottom:8px}
+.modcard .t{font-size:19px;font-weight:700;display:block}
+.modcard .d{font-size:13px;color:#777;display:block;margin-top:6px;line-height:1.6}
+.backbtn{background:#fff;color:#8a6d2f;border:1px solid #8a6d2f;border-radius:8px;padding:8px 14px;font-size:14px;margin:12px 0 0 14px;cursor:pointer}
+#module-case .backbtn{margin-left:0}
+#module-quxiang{
+  --bg:#f4f5f3; --surface:#ffffff; --surface2:#eef0ec; --ink:#1c2420; --muted:#68736c;
+  --line:#dde2dc; --accent:#b5342a; --accent-soft:#f9e9e7; --gold:#9a7b24;
+  --wood:#2e7d46; --fire:#c23b2e; --earth:#a67c1f; --metal:#8a6d1f; --water:#2563a8;
+  --shadow:0 10px 30px rgba(28,36,32,.10); --radius:16px;
+}
+@media (prefers-color-scheme:dark){#module-quxiang{--bg:#121613;--surface:#1b211d;--surface2:#232a25;--ink:#eef2ee;--muted:#9aa79e;--line:#2e3831;--accent:#e0685c;--accent-soft:#35221f;--gold:#d3af55;--wood:#5cb87a;--fire:#ef7a6d;--earth:#d9a94a;--metal:#d3af55;--water:#6da8dd;--shadow:0 10px 30px rgba(0,0,0,.4)}}
+#module-quxiang *{box-sizing:border-box}
+#module-quxiang{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+#module-quxiang button,#module-quxiang input,#module-quxiang select{font:inherit;color:inherit}
+#module-quxiang button{cursor:pointer}
+#module-quxiang .qx-wrap{max-width:1080px;margin:0 auto;padding:18px 16px 48px}
+#module-quxiang .hero{padding:10px 2px 16px}
+#module-quxiang .hero h1{font-family:"Noto Serif SC",serif;font-size:clamp(28px,6vw,42px);margin:0 0 6px;letter-spacing:.04em}
+#module-quxiang .hero h1 .seal{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--accent);color:#fff;font-size:20px;vertical-align:-4px;margin-right:10px;letter-spacing:0}
+#module-quxiang .hero p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65;max-width:640px}
+#module-quxiang .searchbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:10px 0 10px}
+#module-quxiang .searchbox{display:flex;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:6px;box-shadow:var(--shadow)}
+#module-quxiang .searchbox:focus-within{border-color:var(--accent)}
+#module-quxiang .searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:17px;padding:8px 10px;min-height:44px}
+#module-quxiang .searchbox .clear{border:0;background:var(--surface2);border-radius:10px;min-width:44px;min-height:44px;font-size:16px;color:var(--muted)}
+#module-quxiang .quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;align-items:center}
+#module-quxiang .quick span{font-size:12.5px;color:var(--muted)}
+#module-quxiang .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;min-height:36px;font-size:13.5px}
+#module-quxiang .chip:active{transform:scale(.97)}
+#module-quxiang .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+#module-quxiang .tab{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 15px;min-height:42px;font-size:15px;font-weight:500}
+#module-quxiang .tab small{color:var(--muted);font-size:11.5px;margin-left:4px}
+#module-quxiang .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#module-quxiang .tab.on small{color:inherit;opacity:.65}
+#module-quxiang .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+#module-quxiang .filters label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+#module-quxiang .filters select{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:6px 10px;font-size:14px}
+#module-quxiang .wxbtns{display:flex;gap:6px;flex-wrap:wrap}
+#module-quxiang .wxbtn{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;width:40px;height:40px;font-weight:700;font-size:15px}
+#module-quxiang .wxbtn[data-wx="木"]{color:var(--wood)}
+#module-quxiang .wxbtn[data-wx="火"]{color:var(--fire)}
+#module-quxiang .wxbtn[data-wx="土"]{color:var(--earth)}
+#module-quxiang .wxbtn[data-wx="金"]{color:var(--metal)}
+#module-quxiang .wxbtn[data-wx="水"]{color:var(--water)}
+#module-quxiang .wxbtn.on{border-color:currentColor;background:var(--surface2);box-shadow:inset 0 0 0 1px currentColor}
+#module-quxiang .favtoggle{margin-left:auto;border:1px solid var(--line);background:var(--surface);border-radius:10px;min-height:40px;padding:8px 14px;font-size:14px}
+#module-quxiang .combo-bar{display:none;flex-wrap:wrap;gap:8px;align-items:center;background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+#module-quxiang .combo-bar.show{display:flex}
+#module-quxiang .combo-bar label{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:6px;font-weight:500}
+#module-quxiang .combo-bar select{min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:6px 10px;font-size:15px;font-weight:700}
+#module-quxiang .combo-bar .plus{font-family:"Noto Serif SC",serif;font-size:18px;color:var(--accent);font-weight:900}
+#module-quxiang .combo-bar .note{font-size:12.5px;color:var(--muted);line-height:1.55;flex:1;min-width:180px}
+#module-quxiang .glyph.combo{font-size:17px;min-width:54px;padding:12px 2px;letter-spacing:.02em}
+#module-quxiang .matchline{font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:5px 8px;margin:0 0 8px;line-height:1.5}
+#module-quxiang mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+#module-quxiang .sheet-head .glyph.combo{font-size:24px;min-width:76px;padding:14px 4px}
+#module-quxiang .favtoggle.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+#module-quxiang .count{color:var(--muted);font-size:13.5px;margin:16px 2px 10px}
+#module-quxiang .count b{color:var(--ink)}
+#module-quxiang .qx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+@media(max-width:640px){#module-quxiang .qx-grid{grid-template-columns:1fr 1fr;gap:9px}}
+@media(max-width:380px){#module-quxiang .qx-grid{grid-template-columns:1fr}}
+#module-quxiang .card{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 12px;width:100%;display:block;transition:border-color .15s,transform .15s}
+#module-quxiang .card:hover{border-color:var(--accent)}
+#module-quxiang .card:active{transform:scale(.99)}
+#module-quxiang .card .top{display:flex;align-items:flex-start;gap:11px}
+#module-quxiang .glyph{font-family:"Noto Serif SC",serif;font-weight:900;font-size:27px;line-height:1.1;min-width:34px;text-align:center;padding:7px 2px;border-radius:10px;background:var(--surface2)}
+#module-quxiang .glyph.small{font-size:19px;padding:10px 2px}
+#module-quxiang .card h3{margin:1px 0 3px;font-size:17px;font-family:"Noto Serif SC",serif;letter-spacing:.03em}
+#module-quxiang .card .sub{font-size:12px;color:var(--muted)}
+#module-quxiang .card .core{font-size:13.5px;line-height:1.6;color:var(--ink);margin:10px 0 9px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#module-quxiang .tags{display:flex;flex-wrap:wrap;gap:5px}
+#module-quxiang .tag{font-size:11.5px;padding:3px 8px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+#module-quxiang .tag.luck-吉{background:#e3f1e6;color:#256b3a}
+#module-quxiang .tag.luck-凶{background:#f9e4e1;color:#a52f24}
+#module-quxiang .tag.luck-平{background:var(--surface2);color:var(--muted)}
+@media(prefers-color-scheme:dark){#module-quxiang .tag.luck-吉{background:#1e3524;color:#7fc793}
+#module-quxiang .tag.luck-凶{background:#3a211d;color:#ef9a8f}}
+#module-quxiang .fav{position:absolute;top:8px;right:8px;width:38px;height:38px;border:0;background:transparent;font-size:19px;color:var(--muted);border-radius:10px;line-height:1}
+#module-quxiang .fav.on{color:var(--gold)}
+#module-quxiang .empty{text-align:center;color:var(--muted);padding:56px 16px;line-height:1.8}
+#module-quxiang .empty .big{font-family:"Noto Serif SC",serif;font-size:22px;color:var(--ink);margin-bottom:6px}
+#module-quxiang /* 九宫图 */
+.luoshu{display:none;margin:14px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+#module-quxiang .luoshu.show{display:block}
+#module-quxiang .luoshu h3{margin:0 0 4px;font-family:"Noto Serif SC",serif;font-size:17px}
+#module-quxiang .luoshu p{margin:0 0 12px;color:var(--muted);font-size:13px}
+#module-quxiang .ls-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:460px}
+#module-quxiang .ls-cell{border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:12px 6px;text-align:center;min-height:76px}
+#module-quxiang .ls-cell b{font-family:"Noto Serif SC",serif;font-size:20px;display:block}
+#module-quxiang .ls-cell span{font-size:11.5px;color:var(--muted);display:block;margin-top:3px;line-height:1.5}
+#module-quxiang .ls-cell:active{border-color:var(--accent)}
+#module-quxiang /* 详情弹层 */
+.overlay{position:fixed;inset:0;background:rgba(10,14,12,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
+#module-quxiang .overlay.open{display:flex}
+#module-quxiang .sheet{background:var(--surface);width:100%;max-width:680px;max-height:88dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:8px 20px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:700px){#module-quxiang .overlay{align-items:center;padding:24px}
+#module-quxiang .sheet{border-radius:22px}}
+#module-quxiang .grab{width:44px;height:5px;border-radius:99px;background:var(--line);margin:8px auto 14px}
+#module-quxiang .sheet-head{display:flex;gap:14px;align-items:flex-start}
+#module-quxiang .sheet-head .glyph{font-size:38px;min-width:58px;padding:10px 4px}
+#module-quxiang .sheet-head h2{margin:2px 0 4px;font-family:"Noto Serif SC",serif;font-size:27px}
+#module-quxiang .sheet-head .sub{color:var(--muted);font-size:13.5px}
+#module-quxiang .sheet .close{margin-left:auto;border:0;background:var(--surface2);width:40px;height:40px;border-radius:12px;font-size:17px;flex:none}
+#module-quxiang .sheet .favbig{border:1px solid var(--line);background:var(--surface);border-radius:12px;min-height:42px;padding:8px 16px;font-size:14px;margin-top:14px}
+#module-quxiang .sheet .favbig.on{background:var(--accent-soft);border-color:var(--gold);color:var(--gold);font-weight:700}
+#module-quxiang .sec{margin-top:18px}
+#module-quxiang .sec h4{margin:0 0 7px;font-size:13px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+#module-quxiang .sec p{margin:0;font-size:15px;line-height:1.8}
+#module-quxiang .kv{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+@media(max-width:520px){#module-quxiang .kv{grid-template-columns:1fr 1fr}}
+#module-quxiang .kv div{background:var(--surface2);border-radius:12px;padding:10px 12px}
+#module-quxiang .kv dt{font-size:12px;color:var(--muted);margin-bottom:3px}
+#module-quxiang .kv dd{margin:0;font-size:14.5px;line-height:1.55}
+#module-quxiang .tipbox{background:var(--accent-soft);border-radius:14px;padding:13px 15px;margin-top:18px}
+#module-quxiang .tipbox h4{margin:0 0 6px;font-size:13px;letter-spacing:.14em;color:var(--accent)}
+#module-quxiang .tipbox p{margin:0;font-size:14.5px;line-height:1.8}
+#module-quxiang .foot{margin-top:34px;color:var(--muted);font-size:12.5px;line-height:1.8;border-top:1px solid var(--line);padding-top:14px}
+#module-quxiang .wx-木{color:var(--wood)!important}
+#module-quxiang .wx-火{color:var(--fire)!important}
+#module-quxiang .wx-土{color:var(--earth)!important}
+#module-quxiang .wx-金{color:var(--metal)!important}
+#module-quxiang .wx-水{color:var(--water)!important}
+#module-quxiang .card{margin-bottom:0;color:var(--ink);font-size:inherit}
+#module-quxiang button{background:none}
+#module-quxiang .card,#module-quxiang .tab,#module-quxiang .chip,#module-quxiang .wxbtns button,#module-quxiang .favtoggle,#module-quxiang .quick button,#module-quxiang .ls-cell{color:var(--ink)}
+
 </style>
 </head>
 <body>
 <div id="gate" class="card">
-  <h1>奇门案例</h1><div class="sub">请输入口令</div>
+  <h1>奇门工具</h1><div class="sub">请输入口令</div>
   <input id="pwd" type="password" placeholder="口令" autocomplete="current-password">
   <div class="err" id="gateErr"></div>
   <button id="gateBtn" style="width:100%">进入</button>
 </div>
 
-<div id="app" class="wrap hidden">
+<div id="home" class="hidden">
+  <h1>奇门工具</h1><div class="sub">选择功能模块</div>
+  <div class="modgrid" id="modGrid"></div>
+</div>
+
+<div id="module-case" class="wrap hidden">
+  <button class="backbtn" onclick="showHome()">← 返回首页</button>
   <h1>奇门案例</h1><div class="sub">拆补法 · 转盘奇门 · 中宫寄坤 · 暗干从值使门起</div>
   <div class="card">
     <label>起局时间</label><input id="dt" type="datetime-local">
@@ -99,6 +238,63 @@ button.secondary{background:#fff;color:#8a6d2f;border:1px solid #8a6d2f}
   </div>
 </div>
 
+<div id="module-quxiang" class="hidden">
+<button class="backbtn" onclick="showHome()">← 返回首页</button>
+
+<div class="qx-wrap">
+  <header class="hero">
+    <h1><span class="seal">象</span>奇门取象快查</h1>
+    <p>八神、九星、八门、天干、地支、宫位、五行、十二长生，再加八门+八门、十干克应81格。双向都能搜：搜符号或组合（如伤门、乙+辛）看象义，搜事物（如车、官司、求财、桃花）反查取用神符号，相关度高的排前面。按《神奇之门》常用取象口径整理。</p>
+  </header>
+
+  <div class="searchbar">
+    <div class="searchbox">
+      <input id="qx-q" type="search" placeholder="搜符号看象义，或搜事物反查取用神：车 / 官司 / 求财 / 桃花 / 乙+辛" autocomplete="off" enterkeyhint="search">
+      <button class="clear" id="qx-clear" aria-label="清空搜索" hidden>✕</button>
+    </div>
+    <div class="quick"><span>常查</span><span id="qx-quick"></span></div>
+  </div>
+
+  <nav class="tabs" id="qx-tabs" aria-label="分类"></nav>
+
+  <div class="filters">
+    <label>五行</label>
+    <div class="wxbtns" id="qx-wxbtns"></div>
+    <label>宫位
+      <select id="qx-palaceSel">
+        <option value="">全部宫位</option>
+      </select>
+    </label>
+    <button class="favtoggle" id="qx-favToggle">☆ 只看收藏</button>
+  </div>
+
+  <div class="combo-bar" id="qx-comboBar"></div>
+
+  <section class="luoshu" id="qx-luoshu">
+    <h3>洛书九宫</h3>
+    <p>点任意一宫，直接看该宫的详细取象。中五宫寄坤二宫。</p>
+    <div class="ls-grid" id="qx-lsGrid"></div>
+  </section>
+
+  <p class="count" id="qx-count"></p>
+  <main class="qx-grid" id="qx-grid"></main>
+  <div class="empty" id="qx-empty" hidden>
+    <div class="big">没查到这个象</div>
+    换个关键词试试：符号名（天心、惊门）、组合（乙+辛、开加休），或事物反查取用神（车、官司、求财、桃花、疾病、房子、考试）。
+  </div>
+
+  <footer class="foot">
+    取象口径：以《神奇之门》及传统奇门常用象义为主。八门+八门按天盘门加地盘门的八门克应口径整理，同门相加为门伏吟、落对宫为门反吟；天干+天干按十干克应81格整理（甲遁六仪，盘面以乙至癸九干两两相加，天盘干在前、地盘干在后，顺序不可颠倒）。个别组合的格名与吉凶在不同传本、门派间有出入，条目中已标注「仅供参考」，如日奇得使（乙+己、乙+辛）与十干克应本格并存，须结合全盘取舍。同一符号在不同所测事项中取象会有出入，断盘时须结合用神、宫位生克、旺衰与星门神综合判断，不可单凭一象或一格定论。收藏保存在本机浏览器，不上传服务器。
+  </footer>
+</div>
+
+<div class="overlay" id="qx-overlay" role="dialog" aria-modal="true">
+  <div class="sheet" id="qx-sheet"></div>
+</div>
+
+
+</div>
+
 <div class="modal" id="modal"><div class="sheet">
   <button class="close" id="closeModal">关闭</button>
   <div id="sheetBody"></div>
@@ -107,13 +303,22 @@ button.secondary{background:#fff;color:#8a6d2f;border:1px solid #8a6d2f}
 <script>
 "use strict";
 const PASS_HASH="58f8464e671f09f09ef9467c455720e045a3fa86a602286d3642ba2eb718376f";
+
+// ===== 模块系统（新增模块：在 MODULES 加一项 + 对应 module-xxx 区块即可）=====
+const MODULES=[
+ {id:"case",icon:"🧭",title:"案例排盘",desc:"输入起局时间自动排盘，点宫位看注释格局，导出客户版/自用版图片"},
+ {id:"quxiang",icon:"🔍",title:"奇门取象快查",desc:"218条取象：八神九星八门天干地支宫位五行长生，八门+八门、十干克应，双向搜索反查用神"}
+];
+function showHome(){MODULES.forEach(m=>document.getElementById("module-"+m.id).classList.add("hidden"));document.getElementById("home").classList.remove("hidden");window.scrollTo(0,0);}
+function openModule(id){document.getElementById("home").classList.add("hidden");MODULES.forEach(m=>document.getElementById("module-"+m.id).classList.toggle("hidden",m.id!==id));window.scrollTo(0,0);}
+document.getElementById("modGrid").innerHTML=MODULES.map(m=>`<button class="modcard" onclick="openModule('${m.id}')"><span class="ic">${m.icon}</span><span class="t">${m.title}</span><span class="d">${m.desc}</span></button>`).join("");
 async function sha256(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
 async function tryGate(){
   const v=document.getElementById("pwd").value;
   if(await sha256(v)===PASS_HASH){sessionStorage.setItem("qm_ok","1");enter();}
   else document.getElementById("gateErr").textContent="口令不对，请重试";
 }
-function enter(){document.getElementById("gate").classList.add("hidden");document.getElementById("app").classList.remove("hidden");}
+function enter(){document.getElementById("gate").classList.add("hidden");showHome();}
 document.getElementById("gateBtn").onclick=tryGate;
 document.getElementById("pwd").addEventListener("keydown",e=>{if(e.key==="Enter")tryGate();});
 if(sessionStorage.getItem("qm_ok")==="1")enter();
@@ -411,6 +616,628 @@ function exportImage(detail){
 }
 $("expClient").onclick=()=>exportImage(false);
 $("expDetail").onclick=()=>exportImage(true);
+
+// ===== 奇门取象快查模块 =====
+(function(){
+
+"use strict";
+/* 条目字段: cat分类 name名称 wx五行 palace本宫 dir方位 color颜色 luck吉凶 core核心象义 person人物 thing事物 tip断盘提示 detail详细取象 kw搜索词 */
+function E(cat,name,wx,palace,dir,color,luck,core,person,thing,tip,detail,kw){
+  return {cat:cat,name:name,wx:wx,palace:palace,dir:dir,color:color,luck:luck,core:core,person:person,thing:thing,tip:tip,detail:detail,kw:kw||""};
+}
+var DATA=[
+/* ===== 八神 ===== */
+E("八神","值符","土","随值符星转","随宫而定","黄色、棕色","吉","八神之首，统领全局：权威、核心、贵人、主事者，事情的关键与中枢所在。","领导、一把手、贵人、主事人、长辈、核心人物","重要文件、印章、总部、核心设备、高档贵重之物","值符临用神宫多主得贵人助、事有主心骨；值符落宫常是全盘的权力中心与事情成败的关键点。","值符为天乙之神，居八神之首，所临之宫多主尊贵、权威与庇护。测事业主领导与靠山，测事主核心与关键人物；与用神同宫或生合用神，事易得助。与凶格同临则权威受损、贵人变压力，须看同宫星门干的组合。","领导 贵人 权威 核心 一把手 靠山"),
+E("八神","螣蛇","火","随值符转","随宫而定","红色、紫色、花色","凶","虚惊怪异、缠绕反复、变化多端：惊恐、梦境、怪事、虚假不实、纠缠不清。","善变之人、虚伪者、受惊吓者、搞小动作的人","绳索、弯曲之物、火焰、电器线路、虚假文书、怪异物品","临用神多主事情虚惊一场、反复纠缠或有虚假成分；测病多主惊吓、心神不宁，测失物主藏匿弯曲处。","螣蛇主虚惊、怪异、缠绕与变化。象义偏向不实：消息虚假、承诺落空、事情反复。形状上主弯曲、细长、缠绕，如绳、线、蛇形物。与景门同临多主虚惊火光、文书虚假；与天英同宫更显火象。","虚惊 怪异 缠绕 梦境 虚假 绳索 变化"),
+E("八神","太阴","金","随值符转","随宫而定","白色、浅色","吉","阴柔隐秘、暗中相助：策划谋略、女性、暗地里运作、细腻周密。","女性、妻子、幕后策划者、暗中帮忙的人、细心之人","首饰、化妆品、精细物件、暗处之物、策划方案","临用神主有暗中贵人或女性相助，宜暗中谋划不宜张扬；测婚恋主女性缘，测事主背后有人运作。","太阴为阴护之神，主隐秘、谋划与女性。事情多在暗中推进，明面不显。取象偏细腻、精致、柔和。与六合、乙奇同临，婚恋与合作更显阴柔和合之象；落空亡则暗助落空。","女性 隐秘 策划 暗中 幕后 谋略"),
+E("八神","六合","木","随值符转","随宫而定","青色、绿色","吉","和合联结：合作、婚姻、中介、牵线搭桥、多人聚合、合同契约。","中介、媒人、合作伙伴、配偶、牵线人、多人团体","合同、契约、成双成对之物、婚庆用品、连接件","临用神主合作可成、有人牵线；测婚主姻缘和合，测合作主双方有意。逢冲克则合中有变、合同生波折。","六合主和合、联结与中介，是合作与婚姻的常用取象。凡事临六合，多与两人以上、多方联结有关。数量上主多、成双。与乙庚同临更主婚恋；与伤门、白虎同临则和合中带争执。","合作 婚姻 合同 中介 媒人 和合"),
+E("八神","白虎","金","随值符转","随宫而定","白色、金色","凶","凶猛刚烈：伤灾、争斗、道路、威严、强硬、突发冲突与血光。","军警、执法者、脾气刚烈者、对手、伤者","刀具、金属利器、车辆、道路、武器、坚硬之物","临用神须防伤灾争斗与突发变故；测行人主道路奔波，测官司主强硬对抗，测病主外伤手术。","白虎为凶神，主伤灾、争斗、道路与威严。象义刚硬、锋利、突发。与伤门、庚金同临，伤灾争斗之象更重；与开门同临可取军警、执法、权威刚硬的一面。方位上随宫而定，道路之象常应出行。","伤灾 争斗 道路 刀具 血光 军警 车祸"),
+E("八神","玄武","水","随值符转","随宫而定","黑色、深蓝","凶","暗昧盗失：盗贼、欺骗、暧昧、私情、隐蔽不明、暗中损耗。","盗贼、骗子、暧昧对象、暗中使坏的人","失窃之物、暗处藏物、酒水、隐秘文件、不明来历之物","临用神防盗失、欺骗与暧昧纠葛；测失物主被盗或藏于暗处，测感情主私情暧昧，测财主暗耗被骗。","玄武主暗昧、盗失与欺骗，事情多有不透明之处。取象偏暗、湿、隐蔽。与癸水、天蓬同临，盗失暧昧之象更显；与休门同临须防酒色与暗耗。临财宫尤须防被骗破财。","盗贼 欺骗 暧昧 私情 失窃 暗耗"),
+E("八神","九地","土","随值符转","随宫而定","黄色、棕色","平","沉稳隐伏：低处、地下、静止、保守、缓慢、藏匿、根基。","保守稳重者、老人、底层人员、隐退之人","地下之物、地基、仓库、低矮之物、藏匿之物、土地","临用神主事情进展缓慢、宜守不宜攻；测失物主在低处地下，测行人主未动或已归，测事主根基与隐伏。","九地为地神，主静、主藏、主低。凡事临九地，节奏偏慢，宜稳守蓄势。方位与位置取象为低处、地下、室内深处。与死门、生门同临，土地房产之象更显；与天芮同临多主慢性、沉积之疾。","地下 低处 缓慢 保守 藏匿 根基 仓库"),
+E("八神","九天","金","随值符转","随宫而定","白色、金色","吉","高远张扬：高处、天空、远行、声名远播、积极进取、公开显露。","远行者、名人、积极进取者、高层人物","飞机、高楼、高处之物、远方来物、公开文件、广告","临用神主事情宜积极进取、公开推进；测出行主远行顺利，测名声主扬名，测失物主在高处。","九天为天神，主高、主远、主扬。凡事临九天，宜主动出击、向外发展。位置取象为高处、楼上、远方。与开门、天心同临，事业扬名之象更显；过旺无制则有好高骛远、虚张声势之嫌。","高处 远行 扬名 飞机 高楼 进取"),
+/* ===== 九星 ===== */
+E("九星","天蓬","水","坎一宫","北","黑色、蓝色","凶","大水之星：盗贼、暗昧、流动、欲望、聪明机变而带险，五行属水。","盗贼、流动人员、渔民、聪明机变者、酒色之人","水、酒、船、流动之物、暗处之物、液体","临用神防盗失暗昧与流动变故；测财主流动之财，测事主多变，旺相时聪明机变可用，休囚时多主险阻。","天蓬为坎宫本星，水性至阴，主盗、主暗、主流动。取象多与水、酒、流动、欲望有关。得令旺相则机智善变，失令休囚则险阻暗昧。与玄武同临盗失之象叠加，与休门同临多主酒色享乐。","水 盗贼 流动 酒 聪明 险"),
+E("九星","天芮","土","坤二宫","西南","黄色、棕色","凶","病星、问题之星：疾病、毛病、学生、包容承载，五行属土，寄宫之星。","病人、学生、学员、母亲、包容者、问题人物","药物、病历、土地、包袱、承载之物、学习用品","临用神多主有毛病、问题或疾病缠身；测病看天芮落宫定病位病性，测事主问题所在，测学业主学生学员。","天芮为坤宫本星，主病、主问题、主承载。天禽寄坤时天芮宫带寄干，断事须分清本干与寄干。测健康，天芮落宫与五行生克定病之轻重；测事，天芮所在常是问题与短板之处。亦主学生、培训、包容接纳。","病 疾病 学生 问题 药 母亲"),
+E("九星","天冲","木","震三宫","东","青色、绿色","平","冲击行动之星：冲动、行动力、争斗、车辆、雷厉风行，五行属木。","军人、运动员、司机、冲动之人、行动派","车辆、武器、木材、运动器材、冲锋之物","临用神主行动力强、事情推进快但易冲动起冲突；测出行主车辆道路，测争斗主先发制人，宜看是否门迫受制。","天冲为震宫本星，雷性主冲、主动、主争。象义偏快、偏猛、偏直。与伤门同临争斗车祸之象加重，与白虎同临更显刚猛。旺相得用主果断行动，休囚受克主冲动坏事、有勇无谋。","冲动 行动 车辆 争斗 军人 快"),
+E("九星","天辅","木","巽四宫","东南","青色、绿色","吉","文曲辅佐之星：文化、教育、辅助、文书、名誉、温和有礼，五行属木。","教师、文人、助理、文化工作者、贵人","书籍、文书、证件、文化用品、证书、文章","临用神主得文化教育之助、文书顺利；测考试学业大吉，测事业主辅佐之位、文职，测事主有名誉文书之象。","天辅为巽宫本星，主文、主辅、主教化。是考试、学业、文书、名誉的常用取象。与景门、丁奇同临，文书考试之象更显；与杜门同临主钻研学问、技术保密。性情温和，宜文不宜武。","文化 教育 考试 文书 教师 辅助 名誉"),
+E("九星","天禽","土","中五宫","中央","黄色","吉","中宫之星，统摄四方：核心、中正、包容，随天芮寄坤二宫，五行属土。","核心人物、中间人、调停者、领导","核心部件、中央位置之物、调和之物","天禽寄坤，断事看坤二宫寄干；临用神主居中调停、事情有核心主心骨，中正包容。","天禽居中五宫，转盘奇门寄于坤二宫，其天盘干以寄干形式出现在天芮宫。象义主中正、核心、统摄与调和。看盘时勿漏寄干：寄干与本干同宫，两干的生克常是断事的隐藏线索。","核心 中正 寄宫 调停 中央"),
+E("九星","天心","金","乾六宫","西北","白色、金色","吉","医星、谋略之星：医药、谋略策划、领导权威、精明干练，五行属金。","医生、领导、谋士、策划者、精明之人","药物、医疗器械、精密仪器、谋略方案、金属制品","临用神主有谋略、得医药之助；测病主可医治、遇良医，测事主策划得当，测事业主领导才能。","天心为乾宫本星，主医、主谋、主权威。测健康是医药与治愈的取象，测事业是领导与谋略的取象。与开门同临权威谋略更显，与生门同临医药生机之象佳。性情精明果断，善于筹划。","医药 医生 谋略 领导 策划 精明"),
+E("九星","天柱","金","兑七宫","西","白色","凶","破败口舌之星：口舌是非、破损、演讲口才、支撑顶梁，五行属金。","演讲者、律师、口舌是非之人、支撑者","柱子、支架、破损之物、音响、话筒、金属管材","临用神防口舌是非与破损之事；测官司主口舌争辩，测事主有破败隐患，旺相时亦主口才与支撑力。","天柱为兑宫本星，主口舌、主破败、主支撑。兑为口，故天柱与言语、演讲、争辩相关；柱有支撑义，亦主顶梁与支架。与惊门同临口舌官司之象加重。休囚时多主破损败落，旺相时口才可用。","口舌 是非 破损 演讲 柱子 律师"),
+E("九星","天任","土","艮八宫","东北","黄色、棕色","吉","任重承载之星：责任、担当、土地房产、稳重厚道、积蓄，五行属土。","担当者、房地产从业者、稳重之人、长辈","土地、房产、建筑材料、积蓄、重物、仓库","临用神主有担当、事情稳扎稳打；测房产土地大吉，测财主积蓄不动产，测事主责任在身、进展稳重。","天任为艮宫本星，主任、主载、主土地。是房产、土地、积蓄与责任担当的常用取象。与生门同临，房产求财之象更佳；与九地同临更显沉稳厚重。性情稳重厚道，不喜变动。","土地 房产 责任 担当 稳重 积蓄"),
+E("九星","天英","火","离九宫","南","红色、紫色","平","文明火光之星：名声、文书、火光、急躁、美丽显露，五行属火。","名人、文艺工作者、急躁之人、美丽女性","灯火、电器、文书、广告、美丽饰品、火源","临用神主名声显露、文书火光之象；测名声主扬名，测事防急躁与火患，旺相主文明昌盛，休囚主虚火浮躁。","天英为离宫本星，火性主明、主文、主名。是名声、文书、火光、美丽的取象。与景门同临，文书名声火光之象叠加；与螣蛇同临防虚惊火患。性情急躁外露，宜显不宜藏。","名声 火光 文书 美丽 急躁 电器"),
+/* ===== 八门 ===== */
+E("八门","休门","水","坎一宫","北","黑色、蓝色","吉","休养生息之门：休息、安逸、贵人、婚姻、享乐、调养，五行属水。","贵人、妻子、休养者、享乐之人","床铺、休闲用品、酒水、安逸之所、婚庆用品","临用神主安逸得助、宜休养调理；测婚恋吉，测事主有贵人暗助，测病主宜静养。过旺则懒散享乐、进取不足。","休门为坎宫本门，水性主休、主养、主安。是休息、调养、贵人、婚姻的常用取象，三吉门之一。临事多主平顺安逸，宜静不宜动。与太阴、乙奇同临婚恋更佳；与玄武同临防酒色暗耗。","休息 贵人 婚姻 安逸 调养 享乐"),
+E("八门","生门","土","艮八宫","东北","黄色、棕色","吉","生机求财之门：生长、利润、房产、生育、活路，五行属土，三吉门之首。","商人、孕妇、求财者、房产从业者","钱财、房产、土地、活物、生长之物、利润","临用神主生机勃勃、求财得利；测财看生门落宫与戊的生克，测房产、生育、求生路皆以生门为要。","生门为艮宫本门，土性主生、主财、主产。是求财、房产、生育、生机的核心取象，三吉门中最重。与戊、天任同临求财房产之象更佳；落空亡、入墓则财源受阻、活路难寻。","求财 利润 房产 生育 生机 钱"),
+E("八门","伤门","木","震三宫","东","青色、绿色","凶","伤害争斗之门：伤灾、争斗、车辆、捕捉、竞争，五行属木。","伤者、军人、司机、竞争者、猎手","车辆、武器、刀具、运动器材、捕捉工具","临用神防伤灾争斗与车祸；测竞争主激烈对抗，测出行防车辆事故，测捕捉追讨反而可用。","伤门为震宫本门，木性主伤、主动、主争。是伤灾、争斗、车辆的常用取象。与天冲、白虎、庚金同临，伤灾之象叠加。凡测出行、运动、驾驶临伤门，须提醒谨慎；测讨债、捕捉、竞技则伤门可用。","伤灾 争斗 车辆 车祸 竞争"),
+E("八门","杜门","木","巽四宫","东南","青色、绿色","平","闭塞保密之门：堵塞、隐藏、保密、技术、躲避，五行属木。","技术人员、保密工作者、隐居者、躲避者","门窗、堵塞之物、技术设备、保密文件、屏障","临用神主事情闭塞不通、宜保密躲避；测事主进展受阻，测躲避藏匿可用，测技术主钻研保密。","杜门为巽宫本门，木性主杜、主塞、主藏。是堵塞、保密、隐藏、技术的取象。临事多主不通、受阻、消息不畅；但测躲避、保密、技术钻研时杜门反而得用。与天辅同临主学问技术，与九地同临藏匿之象更深。","堵塞 保密 隐藏 技术 躲避 不通"),
+E("八门","景门","火","离九宫","南","红色、紫色","平","景象文书之门：文书、考试、名声、火光、景色、消息，五行属火。","文人、考生、名人、传媒工作者","文书、证件、书籍、灯火、广告、照片、景色","临用神主文书消息显露；测考试、文书、名声吉，测事防虚而不实、火光之患。旺相主文明，休囚主虚景。","景门为离宫本门，火性主景、主文、主明。是文书、考试、名声、消息的常用取象。与天英、丁奇同临，文书考试之象更显；与螣蛇同临防虚假文书与虚惊。景有虚景之义，测实事须防华而不实。","文书 考试 名声 消息 火光 证件"),
+E("八门","死门","土","坤二宫","西南","黄色、棕色","凶","死亡终结之门：终结、丧事、土地、固定不动、执着，五行属土。","丧者、老人、执着之人、土地从业者","土地、墓地、固定之物、丧葬用品、不动产","临用神主事情终结、停滞不动；测病防危重，测事主无生机宜了结，测土地墓地反而对应。","死门为坤宫本门，土性主死、主终、主固。是终结、停滞、土地、丧事的取象。临事多主无进展、宜了断不宜强求；测土地、墓地、固定之事则死门为对应之象。与天芮同临，病重之象须重视。","死亡 终结 土地 停滞 丧事 墓地"),
+E("八门","惊门","金","兑七宫","西","白色","凶","惊恐口舌之门：惊吓、口舌、官司、声音、争吵，五行属金。","律师、演讲者、受惊吓者、争吵之人","音响、话筒、诉讼文书、发声之物、金属器皿","临用神防口舌官司与惊吓之事；测官司主争辩激烈，测事主有惊扰变故，测声音传播反而对应。","惊门为兑宫本门，金性主惊、主口、主声。是惊吓、口舌、官司、声音的常用取象。与天柱同临口舌官司叠加，与白虎同临惊恐争斗更甚。测演讲、诉讼、声音之事惊门为对应之象，测平安则须防惊扰。","惊吓 口舌 官司 声音 争吵 诉讼"),
+E("八门","开门","金","乾六宫","西北","白色、金色","吉","开启事业之门：事业、工作、开创、公开、领导、出行，五行属金，三吉门之一。","领导、创业者、公务员、求职者","公司、店铺、公开文件、开启之物、事业平台","临用神主事业开创顺利、宜公开推进；测工作、创业、开业、出行皆吉。落空亡则事业落空、开局受阻。","开门为乾宫本门，金性主开、主创、主公。是事业、工作、开创、公开的核心取象，三吉门之一。与天心、值符同临，事业权威之象更佳；与九天同临宜向外开拓。测求职、开业、出行临开门多主顺遂。","事业 工作 创业 开业 领导 出行"),
+/* ===== 天干 ===== */
+E("天干","甲","木","—","东","青色、绿色","吉","阳木，六仪之首，遁于六仪之下：首领、栋梁、开始、权威，甲木参天。","首领、领导、一把手、长辈、栋梁之材","大树、栋梁、木材、首要文件、开始之物","甲遁六仪，盘中以值符所临之仪代甲；日干为甲主求测者居首位、有主见，时干甲主事情开端。","甲为阳木，参天大树之象，主首、主始、主权威。奇门中甲遁于戊己庚辛壬癸六仪之下，值符所临之仪即甲之所在。取象偏高大、正直、居首。旺相主有担当与领导力，休囚受克主首领受制、开端不利。","首领 栋梁 开始 权威 大树 六仪"),
+E("天干","乙","木","—","东","青色、绿色","吉","阴木，三奇之一（日奇）：柔韧、花草、女性、文艺、曲折婉转。","女性、妻子、文艺工作者、柔韧之人","花草、藤蔓、柔软之物、文艺用品、弯曲之物","乙为日奇，临用神主柔和得助、女性缘佳；测婚恋主妻子，测事主曲折中通达，乙庚合主婚恋合作。","乙为阴木，花草藤蔓之象，主柔、主曲、主文。三奇之一，临宫多主吉利柔和。取象偏柔软、弯曲、细长。与庚相合为乙庚合，婚恋合作常用取象；与辛同临为青龙逃走，防人财走失。","女性 花草 柔软 日奇 三奇 妻子"),
+E("天干","丙","火","—","南","红色、紫色","吉","阳火，三奇之一（月奇）：太阳、光明、权威、急躁、显露、威严。","领导、权威人物、急躁之人、名人","太阳、灯火、电器、权威文件、显露之物","丙为月奇，临用神主光明显露、得权威之助；测事主公开推进，防急躁冒进，丙辛合主权威与合谋。","丙为阳火，太阳之象，主明、主威、主显。三奇之一，临宫多主光明吉利。取象偏热、亮、急、显。与辛相合为丙辛合；与庚同临为荧入太白，防贼来犯、事情反复。旺相主威严显达，休囚主虚火急躁。","太阳 光明 权威 月奇 三奇 急躁"),
+E("天干","丁","火","—","南","红色、紫色","吉","阴火，三奇之一（星奇）：星光、文书、信息、女性、精细、希望。","女性、文人、信息传递者、精细之人","星光、文书、证件、信息、精细物件、灯火","丁为星奇，临用神主文书信息顺利、有希望之光；测考试文书吉，测婚主女性，丁壬合主私情与合谋。","丁为阴火，星光烛火之象，主文、主信、主精。三奇之一，是文书、信息、考试的常用取象。与壬相合为丁壬合，测感情防暧昧；与癸同临为朱雀投江，防文书信息落空。取象偏精细、明亮、细小。","文书 信息 星奇 三奇 女性 考试"),
+E("天干","戊","土","—","中央","黄色、棕色","吉","阳土，六仪之首（甲子戊）：钱财、资本、厚重、包容、城墙。","资本家、财主、厚重之人、领导","钱财、资本、土地、城墙、厚重之物、仓库","戊为财星，测财看戊落宫与生门关系；临用神主有资本实力，戊癸合主财与私情，入墓则财被困。","戊为阳土，高山城墙之象，主财、主厚、主固。六仪之首，甲子遁戊。测财以戊为资本钱财的核心取象，与生门相生相合求财更佳。与癸相合为戊癸合；入墓、落空亡则钱财受困落空。取象偏厚重、方正、包容。","钱财 资本 土地 厚重 六仪 财"),
+E("天干","己","土","—","中央","黄色","平","阴土，六仪之一（甲戌己）：田园、策划、私欲、弯曲、包容接纳。","策划者、田园从业者、包容之人、私心较重者","田地、策划方案、弯曲之物、包袱、接纳之物","己主策划与私欲，临用神主暗中谋划；己为地户，测事防陷阱私欲，己与辛同临为游魂入墓须留意。","己为阴土，田园之象，主谋、主私、主曲。六仪之一，甲戌遁己。取象偏策划、私欲、弯曲、接纳。己为地户，临事防陷入困局。与辛同临、入墓等组合须结合格局判断，不可单象定论。","策划 田地 私欲 六仪 谋划"),
+E("天干","庚","金","—","西","白色、金色","凶","阳金，六仪之一（甲申庚）：阻隔、对手、刀剑、刚硬、变革、道路。","对手、敌人、军警、刚硬之人、阻隔者","刀剑、金属利器、车辆、道路、坚硬之物","庚为阻隔之神，临用神主有阻力对手；测事主障碍难通，庚与乙合主婚恋，庚加丙为太白入荧防贼去。","庚为阳金，刀剑斧钺之象，主阻、主刚、主变。六仪之一，甲申遁庚。庚临宫多主阻隔、对手与变革，是断事中常见的障碍取象。与乙相合为乙庚合；与丙同临为太白入荧。取象偏硬、利、直、阻。","阻隔 对手 刀剑 刚硬 六仪 障碍"),
+E("天干","辛","金","—","西","白色、金色","平","阴金，六仪之一（甲午辛）：错误、精细、首饰、变革、辛辣、问题。","精细之人、犯错者、首饰从业者","首饰、精细金属、错误文件、辛辣之物、小型利器","辛主错误与问题，临用神主有毛病差错须修正；测事防小错酿祸，辛与丙合主合谋，辛加乙为白虎猖狂。","辛为阴金，珠玉首饰之象，主精、主错、主变。六仪之一，甲午遁辛。取象偏精细、贵重、带瑕疵。辛临宫常提示错误、问题与需要修正之处；与乙同临为白虎猖狂，防人亡家败之象，须结合全盘。","错误 首饰 精细 问题 六仪 瑕疵"),
+E("天干","壬","水","—","北","黑色、蓝色","平","阳水，六仪之一（甲辰壬）：大海、流动、智慧、变化、奔波、欲望。","流动人员、智慧之人、奔波者、渔民","大海、江河、流动之物、船只、液体、远方之物","壬主流动变化，临用神主事情多变奔波；测出行主远行流动，壬与丁合主私情，壬加癸为天网四张。","壬为阳水，江海之象，主流、主变、主智。六仪之一，甲辰遁壬。取象偏流动、浩大、变化、奔波。壬临宫事情多有流动变化之象；与丁相合为丁壬合，测感情防暧昧。与癸同临须看格局组合。","流动 大海 变化 奔波 六仪 智慧"),
+E("天干","癸","水","—","北","黑色、深蓝","凶","阴水，六仪之一（甲寅癸）：雨露、暗昧、陷阱、隐秘、阴私、困顿。","暗中之人、阴私者、困顿之人","雨水、暗处之物、陷阱、隐秘文件、液体","癸主暗昧陷阱，临用神防暗中受困与阴私之事；癸为天网，测事防自投罗网，癸与戊合主财与私情。","癸为阴水，雨露之象，主暗、主陷、主隐。六仪之一，甲寅遁癸。癸为天网，临宫多主暗昧、困顿与陷阱之象。取象偏暗、湿、隐、困。与戊相合为戊癸合；与丁同临为朱雀投江。断事须结合宫位生克，不可单象定凶。","暗昧 陷阱 隐秘 雨水 六仪 天网"),
+/* ===== 地支 ===== */
+E("地支","子","水","坎一宫","北","黑色、蓝色","平","阳水，藏癸：智慧、流动、暗昧、子嗣、开始、夜半。","子嗣、智慧之人、流动人员","水、液体、暗处之物、种子","子为水之旺地，临宫主流动智慧；子午冲主动荡变化，子卯刑防无礼之刑与纠葛。","子为阳水，藏癸水，居坎宫正北。象义主智、主流、主始。子时为夜半，亦主暗昧与新生。地支取象多用于看冲合刑害与十二长生状态，子午相冲是动荡变化的常用取象。","水 智慧 子嗣 流动 夜半"),
+E("地支","丑","土","艮八宫","东北","黄色、棕色","平","阴土，藏己癸辛：积蓄、仓库、固执、缓慢、金库。","固执之人、积蓄者、仓库管理者","仓库、积蓄、金库、土地、固定之物","丑为金库，临宫主积蓄收藏；丑未冲主土动、仓库开启，测财主积蓄，测事主缓慢固执。","丑为阴土，藏己癸辛，居艮宫。丑为金之墓库，主积蓄、收藏、固执。取象偏慢、固、藏。丑未相冲常应仓库、土地、积蓄的变动。断事看地支多结合冲合与墓库状态。","仓库 积蓄 金库 固执 土地"),
+E("地支","寅","木","艮八宫","东北","青色、绿色","平","阳木，藏甲丙戊：生发、权威、开始、驿马、山林。","权威之人、开创者、山林从业者","大树、山林、木材、开始之物","寅为木之长生，临宫主生发开创；寅申冲主动荡远行，寅为驿马之一主奔波变动。","寅为阳木，藏甲丙戊，居艮宫偏震。寅为木火之长生地，主生发、开创、权威。寅申相冲是动荡、远行、变动的常用取象。寅亦为四驿马之一，临宫多主走动奔波。","生发 权威 驿马 山林 开始"),
+E("地支","卯","木","震三宫","东","青色、绿色","平","阴木，藏乙：花草、柔韧、门户、桃花、文艺。","女性、文艺之人、柔韧之人","花草、门户、柔软之物、木材","卯为木之旺地，临宫主柔韧生发；卯酉冲主动荡变革，卯为桃花之一测感情留意。","卯为阴木，藏乙木，居震宫正东。象义主柔、主文、主门户。卯酉相冲是动荡、变革、分离的常用取象。卯亦与桃花、门户相关，测感情、房产时留意。","花草 桃花 门户 柔韧 文艺"),
+E("地支","辰","土","巽四宫","东南","黄色","平","阳土，藏戊乙癸：水库、变化、龙、积蓄、湿土。","变化之人、积蓄者、水利从业者","水库、湿土、积蓄、变化之物","辰为水库，临宫主积蓄变化；辰戌冲主土动开启，测事主变动与收藏并存。","辰为阳土，藏戊乙癸，居巽宫。辰为水之墓库，主收藏、变化、湿润。辰戌相冲常应土地、仓库、积蓄的变动与开启。取象偏变、藏、湿。","水库 变化 积蓄 湿土 龙"),
+E("地支","巳","火","巽四宫","东南","红色","平","阴火，藏丙戊庚：文明、变化、驿马、蛇、文书。","文人、变化之人、奔波者","灯火、文书、电器、弯曲之物","巳为火之长生，临宫主文明变化；巳亥冲主动荡远行，巳为驿马之一主奔波。","巳为阴火，藏丙戊庚，居巽宫偏离。巳为金之长生、火之临官，主文明、变化。巳亥相冲是动荡、远行的常用取象。巳亦为四驿马之一，临宫多主走动变化。","文明 变化 驿马 文书 火"),
+E("地支","午","火","离九宫","南","红色、紫色","平","阳火，藏丁己：光明、名声、桃花、急躁、正午。","名人、急躁之人、桃花之人","太阳、灯火、名声之物、电器","午为火之旺地，临宫主光明名声；子午冲主动荡，午为桃花之一测感情留意，防急躁。","午为阳火，藏丁己，居离宫正南。象义主明、主名、主急。子午相冲是动荡变化的常用取象。午亦与桃花、名声相关。取象偏热、亮、显、急。","光明 名声 桃花 急躁 太阳"),
+E("地支","未","土","坤二宫","西南","黄色、棕色","平","阴土，藏己丁乙：田园、木库、包容、酒食、缓慢。","包容之人、田园从业者、酒食之人","田地、酒食、木库、包容之物","未为木库，临宫主包容收藏；丑未冲主土动，测事主缓慢包容，测酒食田园对应。","未为阴土，藏己丁乙，居坤宫。未为木之墓库，主包容、收藏、田园。丑未相冲常应土地、仓库的变动。取象偏慢、容、藏，与酒食、田园相关。","田园 木库 包容 酒食 土地"),
+E("地支","申","金","坤二宫","西南","白色、金色","平","阳金，藏庚壬戊：变革、道路、驿马、刚硬、传送。","变革者、奔波者、军警、司机","金属、车辆、道路、传送之物","申为金之长生，临宫主变革传送；寅申冲主动荡远行，申为驿马之一主奔波道路。","申为阳金，藏庚壬戊，居坤宫偏兑。申为水之长生、金之临官，主变革、传送、道路。寅申相冲是动荡远行的常用取象。申亦为四驿马之一，临宫多主走动奔波。","变革 道路 驿马 传送 车辆"),
+E("地支","酉","金","兑七宫","西","白色、金色","平","阴金，藏辛：精细、首饰、口舌、桃花、收获。","精细之人、口才之人、桃花之人","首饰、精细金属、收获之物、酒器","酉为金之旺地，临宫主精细收获；卯酉冲主动荡变革，酉为桃花之一测感情留意。","酉为阴金，藏辛金，居兑宫正西。象义主精、主收、主口。卯酉相冲是动荡、变革、分离的常用取象。酉亦与桃花、首饰、收获相关。取象偏精、贵、利。","首饰 精细 桃花 收获 口舌"),
+E("地支","戌","土","乾六宫","西北","黄色、棕色","平","阳土，藏戊辛丁：火库、忠诚、守护、干燥、仓库。","忠诚之人、守护者、仓库管理者","仓库、火库、干燥之物、土地","戌为火库，临宫主守护收藏；辰戌冲主土动开启，测事主忠诚守护与收藏变动。","戌为阳土，藏戊辛丁，居乾宫。戌为火之墓库，主守护、收藏、忠诚。辰戌相冲常应土地、仓库的变动与开启。取象偏固、守、燥。","火库 守护 忠诚 仓库 土地"),
+E("地支","亥","水","乾六宫","西北","黑色、蓝色","平","阴水，藏壬甲：智慧、流动、驿马、包容、终始。","智慧之人、奔波者、包容之人","水、流动之物、船只、远方之物","亥为木之长生，临宫主智慧流动；巳亥冲主动荡远行，亥为驿马之一主奔波。","亥为阴水，藏壬甲，居乾宫偏坎。亥为木之长生、水之临官，主智、主流、主容。巳亥相冲是动荡远行的常用取象。亥亦为四驿马之一，临宫多主走动变化。","智慧 流动 驿马 包容 水"),
+/* ===== 宫位 ===== */
+E("宫位","坎一宫","水","坎一宫","北","黑色、蓝色","平","正北水宫：智慧、流动、险陷、暗昧、休养，本星天蓬、本门休门。","中男、智慧之人、流动人员、渔民","水、酒、船、暗处之物、流动之物、北方之物","用神落坎宫主流动、暗昧、险中求通；旺于冬，测事多与水、流动、暗中运作有关，防陷险。","坎一宫居正北，五行属水，本星天蓬、本门休门。象义主智、主流、主险、主暗。坎为陷，事情多有险阻暗昧之处，宜智取不宜硬闯。方位应北方，位置应低处、水边、暗处。测失物多在北方低湿之处。","北方 水 智慧 险陷 流动 低处"),
+E("宫位","坤二宫","土","坤二宫","西南","黄色、棕色","平","西南土宫：包容、母亲、土地、承载、病与问题，本星天芮（天禽寄此）、本门死门。","母亲、女性长辈、包容者、病人、学生","土地、房产、包袱、承载之物、西南方之物","用神落坤宫主包容承载、进展缓慢；天禽寄坤须看寄干，测病、土地、母亲之事坤宫为要。","坤二宫居西南，五行属土，本星天芮、天禽寄宫，本门死门。象义主容、主载、主母、主地。事情多偏缓慢、包容、承载。方位应西南，位置应地面、低处、仓库。断坤宫勿漏天禽寄干，两干同宫是重要线索。","西南 母亲 土地 包容 寄宫 地面"),
+E("宫位","震三宫","木","震三宫","东","青色、绿色","平","正东木宫：行动、冲动、长男、车辆、争斗，本星天冲、本门伤门。","长男、军人、司机、行动派、运动员","车辆、木材、武器、运动器材、东方之物","用神落震宫主行动迅速、易起冲突；测出行、竞争、车辆之事震宫对应，防冲动伤灾。","震三宫居正东，五行属木，本星天冲、本门伤门。象义主动、主冲、主争、主快。事情多推进迅速但易起冲突。方位应东方，位置应门户、道路、林木之处。测车辆、运动、竞争时震宫为对应之象。","东方 行动 车辆 争斗 长男 快"),
+E("宫位","巽四宫","木","巽四宫","东南","青色、绿色","吉","东南木宫：文书、教育、风、长女、渗透、钻研，本星天辅、本门杜门。","长女、教师、文人、技术人员","书籍、文书、风扇、木材、东南方之物、细长之物","用神落巽宫主文书教育、钻研渗透；测考试、学业、技术之事巽宫对应，事情多曲折渗透推进。","巽四宫居东南，五行属木，本星天辅、本门杜门。象义主文、主风、主入、主钻。事情多以渗透、钻研、文书的方式推进。方位应东南，位置应书房、窗边、通风之处。测学业、文书、技术时巽宫为对应之象。","东南 文书 教育 风 长女 钻研"),
+E("宫位","中五宫","土","中五宫","中央","黄色","平","中央土宫：核心、中正、统摄，转盘寄坤二宫，本星天禽。","核心人物、中间人、调停者","中央位置之物、核心部件、调和之物","中五宫寄坤，断事在坤二宫看寄干；用神居中主核心中正、居中调停。","中五宫居中央，五行属土，本星天禽。转盘奇门中五宫寄于坤二宫，盘面上以寄干形式呈现。象义主中、主核、主统、主调。方位应中央，位置应室内中心、核心之处。看盘时须在坤宫分辨本干与寄干。","中央 核心 中正 寄宫 统摄"),
+E("宫位","乾六宫","金","乾六宫","西北","白色、金色","吉","西北金宫：权威、领导、父亲、事业、医药谋略，本星天心、本门开门。","父亲、男性长辈、领导、医生、创业者","贵重金属、权威文件、事业平台、西北方之物、高处之物","用神落乾宫主权威事业、得长辈领导之助；测事业、领导、父亲之事乾宫为要，宜公开进取。","乾六宫居西北，五行属金，本星天心、本门开门。象义主威、主创、主父、主公。事情多与权威、事业、公开推进有关。方位应西北，位置应高处、办公室、领导之处。测事业、求职、开业时乾宫为对应之象。","西北 权威 领导 父亲 事业 高处"),
+E("宫位","兑七宫","金","兑七宫","西","白色","平","正西金宫：口舌、少女、喜悦、演讲、破损，本星天柱、本门惊门。","少女、演讲者、律师、口才之人","音响、话筒、首饰、破损之物、西方之物、发声之物","用神落兑宫主口舌言语、喜悦与破损并存；测演讲、官司、口舌之事兑宫对应，防口舌是非。","兑七宫居正西，五行属金，本星天柱、本门惊门。象义主口、主悦、主言、主破。事情多与言语、口舌、声音有关。方位应西方，位置应门口、发声之处。测演讲、诉讼、口舌时兑宫为对应之象，测平安防口舌是非。","西方 口舌 少女 演讲 喜悦 声音"),
+E("宫位","艮八宫","土","艮八宫","东北","黄色、棕色","吉","东北土宫：止息、土地房产、少男、积蓄、责任，本星天任、本门生门。","少男、房产从业者、担当者、守门人","土地、房产、山石、仓库、东北方之物、积蓄","用神落艮宫主止息积蓄、土地房产；测房产、求财、积蓄之事艮宫为要，事情宜稳守积累。","艮八宫居东北，五行属土，本星天任、本门生门。象义主止、主地、主蓄、主任。事情多偏稳守、积累、止息。方位应东北，位置应山边、墙角、仓库、门槛之处。测房产、土地、求财时艮宫为对应之象。","东北 土地 房产 积蓄 少男 止息"),
+E("宫位","离九宫","火","离九宫","南","红色、紫色","平","正南火宫：光明、名声、文书、中女、火光，本星天英、本门景门。","中女、名人、文人、传媒工作者","灯火、电器、文书、广告、南方之物、美丽之物","用神落离宫主光明显露、名声文书；测名声、考试、文书之事离宫对应，防急躁火患与虚而不实。","离九宫居正南，五行属火，本星天英、本门景门。象义主明、主名、主文、主丽。事情多显露公开、与名声文书有关。方位应南方，位置应明亮之处、窗边、电器旁。测名声、考试、文书时离宫为对应之象。","南方 光明 名声 文书 中女 火"),
+/* ===== 五行 ===== */
+E("五行","木","木","震三宫·巽四宫","东·东南","青色、绿色","平","生发条达：生长、仁慈、文教、柔韧、向上向外，木生火、金克木。","文人、教师、仁慈之人、木材从业者","树木、花草、木材、书籍、细长之物、绿色之物","木旺主生发进取，木衰主萎靡受制；看用神五行与宫位生克，木临金宫为受克，临水宫为得生。","木主生发、条达、仁慈。形状取象为细长、直立、条状；颜色为青绿；方位为东与东南；性情主仁、主文、主柔韧。生克：水生木、木生火、金克木、木克土。断事时看木之旺衰与所临宫位生克定其力量。","生发 绿色 细长 仁慈 文教 东方"),
+E("五行","火","火","离九宫","南","红色、紫色","平","炎上光明：名声、文书、急躁、显露、热烈，火生土、水克火。","名人、文人、急躁之人、传媒工作者","灯火、电器、文书、红色之物、尖形之物","火旺主光明显露、名声大噪，火衰主虚火浮躁；火临水宫为受克，临木宫为得生，防急躁火患。","火主炎上、光明、显露。形状取象为尖形、三角、向上；颜色为红紫；方位为正南；性情主礼、主急、主显。生克：木生火、火生土、水克火、火克金。断事时看火之旺衰，旺则文明昌盛，衰则虚浮急躁。","光明 红色 尖形 名声 急躁 南方"),
+E("五行","土","土","坤二宫·艮八宫·中五宫","西南·东北·中央","黄色、棕色","平","承载化育：包容、信用、土地、稳重、迟缓，土生金、木克土。","包容之人、土地从业者、稳重之人、母亲","土地、房产、方形之物、黄色之物、承载之物","土旺主稳重包容、根基扎实，土衰主迟缓无力；土临木宫为受克，临火宫为得生，测房产土地看土。","土主承载、化育、信用。形状取象为方形、厚重、平整；颜色为黄棕；方位为西南、东北与中央；性情主信、主稳、主容。生克：火生土、土生金、木克土、土克水。断事时土多主慢、主固、主根基。","土地 黄色 方形 包容 稳重 信用"),
+E("五行","金","金","乾六宫·兑七宫","西北·西","白色、金色","平","肃杀变革：刚硬、义气、决断、精细、锋利，金生水、火克金。","军警、执法者、刚硬之人、金融从业者","金属、刀具、首饰、圆形之物、白色之物、钱财","金旺主刚硬决断、变革有力，金衰主优柔受制；金临火宫为受克，临土宫为得生，测财与变革看金。","金主肃杀、变革、义气。形状取象为圆形、锋利、坚硬；颜色为白金；方位为西与西北；性情主义、主刚、主断。生克：土生金、金生水、火克金、金克木。断事时金多主变、主决、主利器与钱财。","金属 白色 圆形 刚硬 决断 西方 钱"),
+E("五行","水","水","坎一宫","北","黑色、蓝色","平","润下流动：智慧、流动、暗昧、变化、欲望，水生木、土克水。","智慧之人、流动人员、渔民、酒色之人","水、酒、液体、波浪形之物、黑色之物、船只","水旺主智慧流动、变化多端，水衰主暗昧困顿；水临土宫为受克，临金宫为得生，测流动暗昧看水。","水主润下、流动、智慧。形状取象为波浪、弯曲、流动；颜色为黑蓝；方位为正北；性情主智、主变、主欲。生克：金生水、水生木、土克水、水克火。断事时水多主流、主变、主暗，须分旺衰定吉凶。","水 黑色 流动 智慧 变化 北方"),
+/* ===== 十二长生 ===== */
+E("十二长生","长生","—","—","—","—","吉","新生萌发：开始、出生、生机初现、新的机会与起点，力量由弱转强。","新生儿、初创者、新人","新生之物、种子、刚开始的项目","干临长生主生机初现、事情有新起点；测事主开始有望，测病主有生机，宜扶助培育。","长生为十二长生之首，主新生、萌发、开始。力量虽未旺盛，但生机向上。断事时干临长生，多主事情刚起步、有发展空间，宜耐心培育。角宫每干显示两个状态时，须分清本宫与邻宫状态。","新生 开始 生机 出生 起点"),
+E("十二长生","沐浴","—","—","—","—","平","洗涤桃花：不稳定、桃花、暧昧、洗浴、变化未定，力量浮动。","桃花之人、暧昧对象、不稳定之人","洗浴用品、化妆品、水、桃花之物","干临沐浴主不稳定与桃花之象；测感情防暧昧，测事主状态未定、易受外界影响。","沐浴又称败地，主洗涤、桃花、不稳定。力量浮动未定，易受环境影响。断事时干临沐浴，多主事情状态未稳、感情暧昧，须看同宫组合定吉凶，不可单象论桃花。","桃花 暧昧 不稳定 洗浴"),
+E("十二长生","冠带","—","—","—","—","吉","成长装扮：渐入佳境、衣冠整齐、名誉初显、力量渐强。","青年才俊、装扮之人、渐显名声者","衣冠、装扮用品、证书、渐成之物","干临冠带主渐入佳境、力量渐强；测事主进展顺利、名誉初显，宜乘势推进。","冠带主成长、装扮、渐显。力量由弱渐强，如人加冠束带步入社会。断事时干临冠带，多主事情渐入佳境、有名誉之象，宜顺势而为。","成长 名誉 渐强 衣冠"),
+E("十二长生","临官","—","—","—","—","吉","任职当权：事业有成、独当一面、禄位、力量强盛。","当权者、任职者、独当一面之人","官印、职位、事业平台、禄位之物","干临临官主力量强盛、可独当一面；测事业主任职当权，测事主有实力担当。","临官又称禄地，主任职、当权、独当一面。力量强盛，仅次于帝旺。断事时干临临官，多主有实力、有职位、能担当，测事业尤吉。","任职 当权 禄位 强盛 事业"),
+E("十二长生","帝旺","—","—","—","—","吉","极盛巅峰：力量最强、鼎盛、权威、过旺则衰，盛极须防转折。","巅峰人物、权威者、鼎盛之人","鼎盛之物、权威象征、极盛之物","干临帝旺主力量极盛；测事主鼎盛有力，但盛极防衰、过刚易折，须看是否有制化。","帝旺为十二长生力量之巅，主鼎盛、权威、极强。断事时干临帝旺，多主实力雄厚、气势正盛；但物极必反，若无制化或逢冲克，反主过旺生灾。","鼎盛 巅峰 极强 权威 过旺"),
+E("十二长生","衰","—","—","—","—","平","由盛转衰：力量减退、退守、保守、渐弱，宜守不宜攻。","退守者、保守之人、渐弱之人","衰退之物、退守之所、旧物","干临衰主力量减退；测事主宜退守保守、不宜强攻，测病主渐弱须调养。","衰为帝旺之后，主由盛转衰、力量减退。断事时干临衰，多主气势渐弱、宜守不宜攻。并非全凶，若得生扶仍可维持，关键看同宫生克。","衰退 退守 减弱 保守"),
+E("十二长生","病","—","—","—","—","凶","患病衰弱：疾病、毛病、衰弱、问题显现，力量低落。","病人、衰弱之人、有毛病之人","药物、病历、衰弱之物","干临病主衰弱有疾；测病主病情显现，测事主有毛病问题须处理，宜调养修复。","病主患病、衰弱、问题显现。力量低落。断事时干临病，多主有疾病或毛病，测健康须重视，测事主问题暴露须及时处理。与天芮同临病象更显。","病 疾病 衰弱 毛病"),
+E("十二长生","死","—","—","—","—","凶","终结停滞：死亡、终结、无生机、停滞不动，力量极弱。","丧者、停滞之人、无生机者","终结之物、固定之物、丧葬用品","干临死主终结停滞；测事主无生机宜了结，测病防危重，测土地固定之事反而对应。","死主终结、停滞、无生机。力量极弱。断事时干临死，多主事情走到尽头、难以挽回，宜了断转新。测土地、固定之事则死为对应之象，不可一概论凶。","死亡 终结 停滞 无生机"),
+E("十二长生","墓","—","—","—","—","平","入墓收藏：收藏、困顿、被困、仓库、积蓄，力量被藏。","被困之人、收藏者、仓库管理者","仓库、收藏之物、积蓄、被困之物","干临墓主被藏被困；测财主钱财入墓被困，测事主困顿难展，冲墓则开、收藏可出。","墓又称库，主收藏、困顿、被藏。力量被收纳而难展。断事时干临墓，多主困顿、被困、收藏；逢冲则墓开，收藏之物可出、被困可解。测财入墓主财被困，测失物主藏于仓库。","入墓 收藏 困顿 仓库 被困"),
+E("十二长生","绝","—","—","—","—","凶","绝境断绝：断绝、无望、绝境、关系断裂，力量绝尽。","绝境之人、断绝关系者","断绝之物、无望之物","干临绝主断绝无望；测事主难以为继，测感情主关系断裂，绝处须看是否有生扶转机。","绝主断绝、绝境、无望。力量绝尽，为十二长生最弱。断事时干临绝，多主事情难以为继、关系断裂；若得生扶或逢合，绝处亦可逢生，须看全盘。","绝境 断绝 无望 断裂"),
+E("十二长生","胎","—","—","—","—","平","孕育萌芽：怀孕、孕育、萌芽、暗中酝酿，力量初孕。","孕妇、孕育者、酝酿之人","胎儿、种子、孕育之物、暗中酝酿的计划","干临胎主孕育萌芽；测生育主怀孕之象，测事主暗中酝酿、尚未成形，宜耐心等待。","胎主孕育、萌芽、酝酿。力量初孕未显。断事时干临胎，多主事情尚在酝酿、未成形，测生育为怀孕之象。宜耐心等待，不宜急于求成。","怀孕 孕育 萌芽 酝酿 胎儿"),
+E("十二长生","养","—","—","—","—","吉","滋养培育：休养、培育、滋养、渐成，力量渐复。","休养者、培育者、滋养之人","滋养之物、培育之物、休养之所","干临养主滋养培育；测事主渐成有望、宜休养培育，测病主调养恢复。","养主滋养、培育、休养。力量渐复，为长生做准备。断事时干临养，多主事情在培育中渐成，宜休养、滋养、等待时机。与长生相连，循环往复。","滋养 培育 休养 渐成"),
+];
+/* ===== 组合条目：八门+八门（八门克应64组）与天干+天干（十干克应81格） =====
+   口径：前者为天盘（客、动），后者为地盘（主、静），顺序不可颠倒。
+   八门克应依传统常用断语整理；景+杜、景+惊两条古诀未见专条，按门义与五行推演，已标注仅供参考。
+   十干克应格名依通行传本，个别异名（如乙+己日奇入墓/入雾、丙+丁星奇朱雀/星随月转）已在条目中注明。 */
+var WX_SHENG={"木":"火","火":"土","土":"金","金":"水","水":"木"};
+var WX_KE={"木":"土","土":"水","水":"火","火":"金","金":"木"};
+function wxRel(aWx,bWx,aName,bName){
+  if(aWx===bWx)return aName+"与"+bName+"同属"+aWx+"行，比和";
+  if(WX_SHENG[aWx]===bWx)return aName+"（"+aWx+"）生"+bName+"（"+bWx+"），天盘泄气、地盘得生";
+  if(WX_SHENG[bWx]===aWx)return bName+"（"+bWx+"）生"+aName+"（"+aWx+"），地盘生扶天盘";
+  if(WX_KE[aWx]===bWx)return aName+"（"+aWx+"）克"+bName+"（"+bWx+"），天盘克地盘，客克主";
+  return bName+"（"+bWx+"）克"+aName+"（"+aWx+"），地盘克天盘，主克客";
+}
+function luckTip(luck,good,bad,mid){
+  return luck==="吉"?good:(luck==="凶"?bad:mid);
+}
+/* 八门信息：五行、本宫、方位、门义 */
+var GATE_INFO={
+"开":["金","乾六宫","西北","事业开创、公开、领导出行"],
+"休":["水","坎一宫","北","休养生息、贵人、婚姻安逸"],
+"生":["土","艮八宫","东北","生机利润、房产、生育活路"],
+"伤":["木","震三宫","东","伤害争斗、车辆、竞争捕捉"],
+"杜":["木","巽四宫","东南","闭塞保密、技术、躲避阻隔"],
+"景":["火","离九宫","南","文书考试、名声、消息火光"],
+"死":["土","坤二宫","西南","终结停滞、土地、丧事固定"],
+"惊":["金","兑七宫","西","惊恐口舌、官司、声音争吵"]
+};
+var GATE_ORDER=["开","休","生","伤","杜","景","死","惊"];
+var GATE_FANYIN={"开杜":1,"杜开":1,"休景":1,"景休":1,"生死":1,"死生":1,"伤惊":1,"惊伤":1};
+/* [天盘门,地盘门,吉凶,核心含义] */
+var GATE_COMBOS=[
+["开","开","吉","贵人、宝物、财喜、官运、事业皆吉，公开开创之力叠加。"],
+["开","休","吉","见贵人、得财喜，开张店铺、贸易大利，事业得安逸贵人之助。"],
+["开","生","吉","见贵人，谋望所求遂意，事业与生机利润相生。"],
+["开","伤","凶","变动、更改、移徙皆不吉，事业推进易起冲突与折伤。"],
+["开","杜","凶","失脱文印、书契等，小凶；公开开创被闭塞拖住，门反吟主反复。"],
+["开","景","平","见贵人，但因文书事不利，名声文书牵绊事业推进。"],
+["开","死","平","官司、惊忧、恶事，先忧后喜；开启中带终结停滞，须先了结旧事。"],
+["开","惊","凶","词讼、惊疑之事，口舌官司扰动事业，防虚惊与争吵。"],
+["休","开","吉","开张店铺、见贵、求财等事大吉，休养安逸得公开通道。"],
+["休","休","吉","求才进人口，谒贵吉、朝见上官，修造大利，安逸贵人之象叠加。"],
+["休","生","吉","得阴人财物；于贵人处谋望，虽迟应吉，安逸中生财。"],
+["休","伤","平","上官主喜庆；求财则不易得，分产、变动等事亦不吉。"],
+["休","杜","凶","破财、失物难寻，休养安逸被闭塞所困，财物暗耗。"],
+["休","景","凶","谋望文书印信等事不成，反招口舌；门反吟，事情反复难安。"],
+["休","死","凶","文印官事不吉，远行、僧道事不吉，占病凶，安逸遇终结。"],
+["休","惊","凶","损财、招非，并疾病惊恐事，安逸被口舌惊扰打破。"],
+["生","开","吉","见贵人，求财大发，生机利润得事业公开之助。"],
+["生","休","吉","于阴人处谋财利，安逸中得财，贵人暗助生财。"],
+["生","生","吉","远行、求财吉，生机与利润叠加，活路畅通。"],
+["生","伤","凶","亲友变动，道路不吉，求财推进防折伤与争斗破耗。"],
+["生","杜","凶","阴谋、阴人损财，不利；财路闭塞，生机被堵。"],
+["生","景","平","阴人、小口不宁，及文书事牵连财利，财中带文书口舌。"],
+["生","死","平","田宅官司，占病则难救；门反吟，生机与终结相冲，事多反复。"],
+["生","惊","平","尊长财产、词讼，病迟愈，惊中有吉，财利伴口舌。"],
+["伤","开","凶","见贵人、开张、走失、变动等事不利，伤害冲公开事业。"],
+["伤","休","平","男人变动或托人谋事，财名不利，争斗扰安逸。"],
+["伤","生","平","房产、种植业等变动，伤中带生机，变动中须防破耗。"],
+["伤","伤","凶","变动、远行皆主折伤，争斗伤害之象叠加。"],
+["伤","杜","凶","变动、失聪、官司、刑狱，百事凶，伤害加闭塞。"],
+["伤","景","凶","文书、印信、口舌，惹是生非，争斗由文书名声而起。"],
+["伤","死","凶","官司、印信凶，出行大忌，占病凶，伤害遇终结。"],
+["伤","惊","凶","亲人疾病、惊忧，谋为不利；门反吟，冲突反复。"],
+["杜","开","平","见贵人、官长谋事，先破财后吉；门反吟，闭塞中求开启多反复。"],
+["杜","休","平","求财小益，闭塞中得安逸小利，宜暗中谋划。"],
+["杜","生","凶","阳人小口破财，田宅求财不利，生机被闭塞所压。"],
+["杜","伤","凶","兄弟田产破财，闭塞与伤害相加，防暗中争产。"],
+["杜","杜","凶","因父母疾病、田宅出脱事，凶；闭塞阻隔之象叠加。"],
+["杜","景","平","文书、印信阻隔，阳人小口疾病，消息文书不通。"],
+["杜","死","平","田宅、文书失落，官司破财小凶，闭塞遇终结。"],
+["杜","惊","平","门户内忧疑、惊恐、词讼事，闭塞中生惊扰。"],
+["景","开","吉","官人升迁，求文印事皆吉，文书名声得事业通道。"],
+["景","休","凶","文书遗失，争讼不休；门反吟，文书消息反复难安。"],
+["景","生","吉","阴人生产大喜，更主求财旺利，行人大吉，文书生财。"],
+["景","伤","平","亲眷口舌，败财后平，文书名声招争斗后渐平。"],
+["景","杜","平","文书消息阻隔闭塞，宜保密钻研、不宜公开强推。（古诀未见专条，按门义推演，仅供参考）"],
+["景","景","平","文状未动，有预先见之意，内有阳人、小口忧患，文书之象叠加。"],
+["景","死","凶","官讼、争田宅事，多口舌啾唧，文书遇终结。"],
+["景","惊","凶","文书口舌、消息惊扰，防虚惊与争吵。（古诀未见专条，按门义推演，仅供参考）"],
+["死","开","平","见贵人求文书、印信事利，死中见开，终结处有转机。"],
+["死","休","平","求财物事不吉，向僧道求方吉，宜静守休养。"],
+["死","生","平","丧事之象，求财则得，占病死者复生；门反吟，死中逢生、事多反复。"],
+["死","伤","凶","官司变动遭刑杖，凶；终结与伤害相加。"],
+["死","杜","平","破财，妇人风疾、腹肿，终结闭塞相加，占病留意。"],
+["死","景","平","因文信、书契、财产事见官，先怒后喜，不凶。"],
+["死","死","凶","官事无气，凶；终结停滞之象叠加，事无生机。"],
+["死","惊","凶","因官司事不结，忧疑患病，凶；终结加惊扰。"],
+["惊","开","平","忧疑、官事惊恐，见喜贵则不凶，惊扰中得贵人可解。"],
+["惊","休","平","求财事或口舌事，迟吉；惊后得安，宜缓不宜急。"],
+["惊","生","吉","因妇人生产或求财而生惊忧，皆吉；惊中带生机。"],
+["惊","伤","凶","因商议同谋害人事泄，惹讼，凶；门反吟，口舌冲突反复。"],
+["惊","杜","平","失脱破财事，惊恐，不凶；惊扰被闭塞收住，宜保密。"],
+["惊","景","凶","讼词不息，小口疾病，凶；口舌文书相缠。"],
+["惊","死","凶","因田宅中怪异而生是非，凶；惊扰遇终结。"],
+["惊","惊","凶","疾病、忧虑、惊疑、惊恐，口舌惊扰之象叠加。"]
+];
+GATE_COMBOS.forEach(function(c){
+  var a=c[0],b=c[1],luck=c[2],core=c[3];
+  var ai=GATE_INFO[a],bi=GATE_INFO[b];
+  var pattern=a===b?"门伏吟":(GATE_FANYIN[a+b]?"门反吟":"");
+  var rel=wxRel(ai[0],bi[0],"天盘"+a+"门","地盘"+b+"门");
+  var tip=(pattern==="门伏吟"?"天盘门回本宫为门伏吟，主静守、迟滞、事情原地打转，宜守不宜动；":
+           pattern==="门反吟"?"天盘门落对宫为门反吟，主反复、变动、来回折腾，事成多波折；":"")
+    +luckTip(luck,
+      "用神宫见此组合，通道偏顺，可借"+a+"门之象主动推进，再看同宫星神干是否配合。",
+      "用神宫见此组合，通道多阻，宜先避其锋、查同宫是否有吉星吉神化解，不可单凭门克应定凶。",
+      "用神宫见此组合，吉凶参半，须看所测事项取哪一门之象，并结合落宫旺衰与同宫星神干定夺。");
+  var e=E("八门+八门",a+"门+"+b+"门",ai[0],bi[1],bi[2],"—",luck,
+    (pattern?pattern+"。":"")+core,
+    "天盘"+a+"门为客、为动，主"+ai[3]+"；地盘"+b+"门为主、为静，主"+bi[3]+"。",
+    "看用神落宫：天盘门定当下通道与主动一方的状态，地盘门定本地条件与事情底盘。"+rel+"。",
+    tip,
+    "八门克应口径：人盘（天盘）"+a+"门加临地盘"+b+"门宫（"+bi[1]+"，"+bi[2]+"）。"+core+"断时先分主客——问我方主动，天盘门为我方通道；问对方来意，天盘门为对方。门克应只定通道形态，成败仍须看用神旺衰、宫位生克及同宫九星、八神、奇仪组合。"+(pattern?"此组合为"+pattern+"，是全盘门象的重要标记，值使门所在宫尤其要看。":""),
+    a+"加"+b+" "+a+b+" "+a+"门加"+b+"门 天盘"+a+"门 地盘"+b+"门 八门克应 门克应 "+pattern);
+  e.a=a;e.b=b;e.pattern=pattern;e.rel=rel;e.sub="八门克应 · 天盘门+地盘门";
+  e.aLabel="天盘"+a+"门（"+ai[0]+"）";e.bLabel="地盘"+b+"门（"+bi[0]+"，本宫"+bi[1]+"）";
+  DATA.push(e);
+});
+/* 天干信息：五行、别称、干义 */
+var STEM_INFO={
+"乙":["木","日奇","柔韧花草、女性、文艺曲折"],
+"丙":["火","月奇","光明权威、显露急躁"],
+"丁":["火","星奇","文书信息、精细希望"],
+"戊":["土","天乙","钱财资本、厚重包容"],
+"己":["土","地户","策划私欲、田园弯曲"],
+"庚":["金","太白","阻隔对手、刀剑刚硬"],
+"辛":["金","天庭","错误问题、首饰精细"],
+"壬":["水","天牢","流动变化、奔波智慧"],
+"癸":["水","天网","暗昧陷阱、隐秘困顿"]
+};
+var STEM_ORDER=["乙","丙","丁","戊","己","庚","辛","壬","癸"];
+/* [天盘干,地盘干,格局名,吉凶,核心含义] */
+var STEM_COMBOS=[
+["乙","乙","日奇伏吟","平","日奇伏吟，宜安分守身、不宜谒贵求名；柔木自叠，事主迟滞守旧、原地打转。"],
+["乙","丙","奇仪顺遂","吉","奇仪顺遂（又作奇仪顺生），柔木生明火，事可循序推进，文书名声顺遂。"],
+["乙","丁","奇仪相佐","吉","奇仪相佐，日奇星奇相辅，文书信息得助，谋事有人相佐。"],
+["乙","戊","利阴害阳","平","利阴害阳，利阴人、不利阳人，门户有破败之象，阴柔谋事可、刚强进取不利。"],
+["乙","己","日奇入墓","平","日奇入墓（又作日奇入雾），乙木入己土墓地，才华被埋、事多昏暗迟滞。另有口径称乙+己为日奇得使，只作小助参考，口径有争议、仅供参考。"],
+["乙","庚","日奇被刑","凶","日奇被刑，柔木受刚金克制，夫妻怀私、争讼是非，女性与文事受压。"],
+["乙","辛","青龙逃走","凶","青龙逃走，奴仆拐带、六畜伤亡，人财易走失离散。另有口径称乙+辛为日奇得使，但本格为凶，只作小助参考、不单独断吉，口径有争议、仅供参考。"],
+["乙","壬","日奇入地","平","日奇入地，尊卑悖乱、官讼是非，柔木沉入大水，才华难显、事多牵连。"],
+["乙","癸","华盖逢星","吉","华盖逢星，遁迹隐形、躲灾避难为吉，宜退隐保密，不宜张扬。"],
+["丙","乙","日月并行","吉","日月并行，光明相照，公私皆利，合作公开之事为宜。"],
+["丙","丙","月奇悖师","平","月奇悖师（悖作孛），文书逼迫、破耗遗失，明火自叠防急躁虚耗。"],
+["丙","丁","星奇朱雀","吉","星奇朱雀（又作星随月转），贵人官禄、文书吉利，名声信息显达。"],
+["丙","戊","飞鸟跌穴","吉","飞鸟跌穴，大吉之格，谋事得地、事有落点，求财谒贵皆利。另有口径称丙+戊为月奇得使，与本格同向。"],
+["丙","己","火悖入刑","凶","火悖入刑，囚人刑杖、文书不行，光明入地户，事多受困受罚。"],
+["丙","庚","荧入太白","凶","荧入太白，贼必来、门户破败，明火逼刚金，先显后阻、防盗防争。另有口径称丙+庚为月奇得使，但本格为凶，只作小助参考、不单独断吉，仅供参考。"],
+["丙","辛","丙辛合·谋事成就","吉","丙辛相合，谋事成就、病人不凶，权威与精细相合，合作可成。"],
+["丙","壬","火入天网","凶","火入天网（火入天罗），为客不利、是非颇多，光明被大水所困。"],
+["丙","癸","华盖悖师","凶","华盖悖师，阴阳悖乱、官讼是非，明火遇天网，事多乖张。"],
+["丁","乙","人遁吉格","吉","人遁吉格，贵人加官、常人婚姻，星奇日奇相合，文事婚恋皆利。"],
+["丁","丙","星随月转","吉","星随月转，贵人越级高升，文书信息随权威而显，谋事得提携。"],
+["丁","丁","奇入太阴","吉","奇入太阴，文书即至、喜事遂心，星光自叠，信息希望双至。"],
+["丁","戊","青龙转光","吉","青龙转光，官人升迁、常人威昌，文书得资本权威之助。"],
+["丁","己","火入勾陈","凶","火入勾陈，奸私仇冤、事因女人，文书信息陷入私欲纠缠。"],
+["丁","庚","文书阻隔","平","文书阻隔，行人必归，信息文书被阻隔拖延，事迟终有回音。"],
+["丁","辛","朱雀入狱","凶","朱雀入狱，罪人释囚、官人失位，文书信息受罚受困。"],
+["丁","壬","五神互合","吉","五神互合（丁壬合），贵人恩诏、讼狱公平，文书与流动相合，合作私情须分事项看。另有口径称丁+壬为星奇得使，与本格同向。"],
+["丁","癸","朱雀投江","凶","朱雀投江，文书口舌、音信沉溺，信息落空、消息难达。另有口径称丁+癸为星奇得使，但本格为凶，只作小助参考、不单独断吉，仅供参考。"],
+["戊","乙","青龙合灵","平","青龙合灵，门吉事吉、门凶事凶，资本与柔木相合，吉凶随同宫门象而定。"],
+["戊","丙","青龙返首","吉","青龙返首（龙回首），大吉之格，事有回还、得助回头，谋事求财皆利。"],
+["戊","丁","青龙耀明","吉","青龙耀明，谒贵求名吉；若值墓迫则招是非，资本得文书光明之助。"],
+["戊","戊","伏吟","平","天乙伏吟，凡事闭塞阻滞、静守为吉，资本自叠，事主迟滞不动。"],
+["戊","己","贵人入狱","凶","贵人入狱，公私皆不利，贵人资本被地户所困，事多受制。"],
+["戊","庚","值符飞宫","凶","值符飞宫，吉事不吉、凶事更凶，防破财伤人，权威资本被阻隔冲动。"],
+["戊","辛","青龙折足","凶","青龙折足，吉门有生助、凶门主招灾失财，防足疾与根基受损。"],
+["戊","壬","青龙入天牢","凶","青龙入天牢，凡事不利，资本权威被大水所困，事多羁绊。"],
+["戊","癸","青龙华盖","平","青龙华盖（戊癸合），吉门招福、凶门多乖张，财与私情合作须分事项看。"],
+["己","乙","墓神不明","凶","墓神不明，门凶必凶、门吉尚可，地户压柔木，事多昏暗不明。"],
+["己","丙","火悖地户","凶","火悖地户，男人冤冤相害、女人淫乱之象，光明陷入地户私欲。"],
+["己","丁","朱雀入墓","凶","朱雀入墓，文书词讼、先曲后直，信息文书被埋受困。"],
+["己","戊","犬遇青龙","吉","犬遇青龙，门吉谋望遂意、门凶枉劳心机，策划遇资本权威可成事。"],
+["己","己","地户逢鬼","凶","地户逢鬼，病者必死、百事不遂之象，私欲陷阱自叠，占病须重视。"],
+["己","庚","刑格返名","凶","刑格返名，词讼先动者不利，阴星有谋害，策划遇阻隔成刑。"],
+["己","辛","游魂入墓","凶","游魂入墓，大人鬼魅、小人作祟之象，事多虚惊昏暗、魂不守舍。"],
+["己","壬","地网高张","凶","地网高张，狡童佚女、奸情伤杀之象，策划与流动相缠成网。"],
+["己","癸","地刑玄武","凶","地刑玄武，男女疾病垂危、词讼有囚狱之象，暗昧陷阱叠加。"],
+["庚","乙","太白蓬星","平","太白蓬星（又作太白逢星），退吉进凶，刚金压柔木，宜退守不宜强进，婚恋合作多阻。"],
+["庚","丙","太白入荧","凶","太白入荧，为客进利、为主破财，刚金遇明火，争而见形、防贼防争。"],
+["庚","丁","亭亭之格","平","亭亭之格，因私匿起官司，门吉有救，阻隔压文书，事多私隐牵连。"],
+["庚","戊","天乙伏宫","凶","天乙伏宫（太白天乙伏宫），百事不可谋、大凶之象，阻隔压资本权威。"],
+["庚","己","刑格","凶","刑格，官司被重刑之象，阻隔入地户，事多刑罚牵连。"],
+["庚","庚","太白同宫","凶","太白同宫（战格），官灾横祸、兄弟雷攻，刚金自叠，争斗冲突叠加。"],
+["庚","辛","白虎干格","凶","白虎干格，远行车折马伤、退避为吉，刚金锐金相加，防刀伤道路。"],
+["庚","壬","上格","凶","上格（又称小格），远行失路、男女音信难通，阻隔遇大水，事多迷途失联。"],
+["庚","癸","大格","凶","大格，行人至、官司止，产母子俱伤之象，阻隔遇天网，事多乖张。"],
+["辛","乙","白虎猖狂","凶","白虎猖狂，人亡家败、远行多殃，锐金凌柔木，强势压制、婚恋合作大忌。"],
+["辛","丙","干合悖师","凶","干合悖师，荧惑入白，占雨无、占晴旱，辛丙合而悖，合作中带乖张。"],
+["辛","丁","狱神得奇","平","狱神得奇，经商获利、囚人逢赦，错误问题得星奇化解，困中有救。"],
+["辛","戊","困龙被伤","凶","困龙被伤，官司破财、屈抑守分，妄动祸殃，锐金伤资本权威。"],
+["辛","己","入狱自刑","凶","入狱自刑，奴仆背主、讼诉难伸，错误陷入地户，自招刑罚。"],
+["辛","庚","白虎出力","平","白虎出力，刀刃相接、主客相残，退避稍可，锐金刚金相拼。"],
+["辛","辛","伏吟天庭","平","伏吟天庭，公废私就、讼狱自罹罪名，错误问题自叠，事主迟滞。"],
+["辛","壬","凶蛇入狱","凶","凶蛇入狱，两男争女、讼狱不息，锐金入大水，纠缠受困。"],
+["辛","癸","天牢华盖","平","天牢华盖，日月失明、误入天网，动止乖张，错误遇暗昧受困。"],
+["壬","乙","小蛇得势","平","小蛇得势，女人柔顺、男人通达，大水生柔木，流动中得势渐起。"],
+["壬","丙","水蛇入火","凶","水蛇入火，官灾刑禁、络绎不绝，大水冲明火，事多冲突受罚。"],
+["壬","丁","干合蛇刑","平","干合蛇刑（壬丁合），文书牵连、贵人匆匆，男吉女凶，流动与文书相缠。"],
+["壬","戊","小蛇化龙","吉","小蛇化龙，男人发达、女人产婴，大水遇资本权威，流动中成势。"],
+["壬","己","凶蛇入狱","凶","凶蛇入狱，大祸将至、顺守斯吉，流动陷入地户陷阱。"],
+["壬","庚","太白擒蛇","平","太白擒蛇，刑狱公平、立剖邪正，流动被阻隔所制，事有裁断。"],
+["壬","辛","螣蛇相缠","凶","螣蛇相缠，纵得吉门亦不能安，流动与错误相缠，事多纠缠虚惊。"],
+["壬","壬","蛇入地罗","凶","蛇入地罗，外人缠绕、内事索索，大水自叠，流动羁绊叠加。"],
+["壬","癸","幼女奸淫","凶","幼女奸淫，家有丑声之象，流动暗昧相加，感情私情须防丑闻纠葛。"],
+["癸","乙","华盖蓬星","吉","华盖蓬星（华盖逢星），贵人禄位、常人平安，暗水生柔木，隐中得安。"],
+["癸","丙","华盖悖师","凶","华盖悖师，贵贱逢之多乖张，暗水冲明火，事多悖逆是非。"],
+["癸","丁","螣蛇夭矫","凶","螣蛇夭矫，文书官司、火焚难逃，暗昧缠文书，纠缠反复虚惊。"],
+["癸","戊","天乙会合","吉","天乙会合（癸戊合），财喜婚姻、合作吉利，暗水合资本，财与合作可成。"],
+["癸","己","华盖地户","平","华盖地户，男女占之婚姻破败，若逢吉门反为福，暗昧入地户须看门象。"],
+["癸","庚","太白入网","凶","太白入网，以暴争讼、自罹罪责，暗昧困阻隔，争讼自陷。"],
+["癸","辛","网盖天牢","平","网盖天牢，占病讼死罪之象，暗昧盖错误，事多受困，占病讼须重视。"],
+["癸","壬","复见螣蛇","凶","复见螣蛇，嫁娶重婚、后嫁无子之象，暗昧流动相缠，感情多反复。"],
+["癸","癸","天网四张","凶","天网四张，行人失伴、病讼皆伤，暗昧陷阱自叠，事多困顿。"]
+];
+STEM_COMBOS.forEach(function(c){
+  var a=c[0],b=c[1],pattern=c[2],luck=c[3],core=c[4];
+  var ai=STEM_INFO[a],bi=STEM_INFO[b];
+  var rel=wxRel(ai[0],bi[0],"天盘"+a, "地盘"+b);
+  var tip=luckTip(luck,
+      "用神宫见"+pattern+"，形态偏顺，可作推进助力；仍须看落宫旺衰与同宫星门神是否配合，格吉而宫衰则力减。",
+      "用神宫见"+pattern+"，形态偏阻，宜避锋、留后路、查同宫吉星吉门化解；不可单凭一格定凶，格凶而得生扶制化可减。",
+      "用神宫见"+pattern+"，吉凶参半，须结合所测事项、落宫旺衰与同宫星门神取舍，不单独断吉凶。");
+  var e=E("天干+天干",a+"+"+b+" · "+pattern,ai[0],"—","—","—",luck,core,
+    "天盘"+a+"（"+ai[1]+"）为客、为动，主"+ai[2]+"；地盘"+b+"（"+bi[1]+"）为主、为静，主"+bi[2]+"。",
+    "查法：先定用神落宫，再看该宫天盘干加地盘干是否为"+a+"加"+b+"。"+rel+"。顺序颠倒即为另一格，不可混查。",
+    tip,
+    "十干克应81格口径：天盘"+a+"加地盘"+b+"为「"+pattern+"」。"+core+"克应只定事情形态，力度看落宫旺衰（临本宫、生我之宫为旺，临克我之宫、空亡、入墓、击刑为衰），通道与助力看同宫八门、九星、八神。三层合看，方可用此格断事。",
+    a+"加"+b+" "+a+b+" 天盘"+a+" 地盘"+b+" 十干克应 奇仪克应 格局 "+pattern);
+  e.a=a;e.b=b;e.pattern=pattern;e.rel=rel;e.sub="十干克应81格 · 天盘干+地盘干";
+  e.aLabel="天盘"+a+"（"+ai[1]+"，"+ai[0]+"）";e.bLabel="地盘"+b+"（"+bi[1]+"，"+bi[0]+"）";
+  DATA.push(e);
+});
+var CATS=["全部","八神","九星","八门","天干","地支","宫位","五行","十二长生","八门+八门","天干+天干"];
+var QUICK=["车","官司","求财","桃花","疾病","房子","考试","值符","生门","青龙逃走","开加休"];
+var PALACES=["坎一宫","坤二宫","震三宫","巽四宫","中五宫","乾六宫","兑七宫","艮八宫","离九宫"];
+var state={cat:"全部",q:"",wx:"",palace:"",favOnly:false,comboA:"",comboB:""};
+function isComboCat(c){return c==="八门+八门"||c==="天干+天干"}
+var favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("qm_qx_favs")||"[]"))}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function glyphOf(e){if(e.a)return e.a+"+"+e.b;return e.name.replace(/宫$/,"").replace(/门$/,"")}
+function luckClass(l){return l==="吉"?"luck-吉":(l==="凶"?"luck-凶":"luck-平")}
+/* 搜索 */
+$("qx-quick").innerHTML=QUICK.map(function(k){return '<button class="chip" data-q="'+esc(k)+'">'+esc(k)+'</button>'}).join(" ");
+function setQuery(q){
+  state.q=q;$("qx-clear").hidden=!q;
+  /* 搜索为全库双向搜索：输入即回到「全部」，事物可反查各分类符号 */
+  if(q&&state.cat!=="全部"){
+    state.cat="全部";state.comboA="";state.comboB="";
+    Array.prototype.forEach.call($("qx-tabs").children,function(t){t.classList.toggle("on",t.dataset.cat==="全部")});
+    buildComboBar();
+  }
+  render();
+}
+$("qx-quick").addEventListener("click",function(ev){var b=ev.target.closest("[data-q]");if(!b)return;$("qx-q").value=b.dataset.q;setQuery(b.dataset.q);window.scrollTo({top:0,behavior:"smooth"})});
+$("qx-q").addEventListener("input",function(){setQuery(this.value.trim())});
+$("qx-clear").addEventListener("click",function(){$("qx-q").value="";state.q="";this.hidden=true;render();$("qx-q").focus()});
+/* 分类 */
+$("qx-tabs").innerHTML=CATS.map(function(c){var n=c==="全部"?DATA.length:DATA.filter(function(e){return e.cat===c}).length;return '<button class="tab'+(c===state.cat?" on":"")+'" data-cat="'+c+'">'+c+'<small>'+n+'</small></button>'}).join("");
+$("qx-tabs").addEventListener("click",function(ev){var b=ev.target.closest("[data-cat]");if(!b)return;state.cat=b.dataset.cat;state.comboA="";state.comboB="";Array.prototype.forEach.call($("qx-tabs").children,function(t){t.classList.toggle("on",t.dataset.cat===state.cat)});buildComboBar();render()});
+/* 组合筛选：八门+八门 / 天干+天干 按天盘+地盘选 */
+function buildComboBar(){
+  var bar=$("qx-comboBar");
+  if(!isComboCat(state.cat)){bar.className="combo-bar";bar.innerHTML="";return}
+  var isGate=state.cat==="八门+八门";
+  var opts=isGate?GATE_ORDER:STEM_ORDER;
+  var unit=isGate?"门":"干";
+  function sel(id,label,val){
+    return '<label>'+label+'<select id="'+id+'"><option value="">全部</option>'
+      +opts.map(function(o){return '<option value="'+o+'"'+(o===val?" selected":"")+'>'+o+(isGate?"门":"")+'</option>'}).join("")
+      +'</select></label>';
+  }
+  bar.className="combo-bar show";
+  bar.innerHTML=sel("comboA","天盘"+unit,state.comboA)+'<span class="plus">+</span>'+sel("comboB","地盘"+unit,state.comboB)
+    +'<span class="note">'+(isGate
+      ?"八门克应：天盘门在前、地盘门在后；同门相加为门伏吟，落对宫为门反吟。只选一边可看该门与各门的全部组合。"
+      :"十干克应81格：天盘干在前、地盘干在后，顺序不可颠倒（如乙+辛青龙逃走，辛+乙白虎猖狂）。只选一边可看该干的全部格局。")
+    +'</span>';
+  $("comboA").addEventListener("change",function(){state.comboA=this.value;render()});
+  $("comboB").addEventListener("change",function(){state.comboB=this.value;render()});
+}
+/* 五行筛选 */
+$("qx-wxbtns").innerHTML=["木","火","土","金","水"].map(function(w){return '<button class="wxbtn" data-wx="'+w+'" aria-label="只看'+w+'行">'+w+'</button>'}).join("");
+$("qx-wxbtns").addEventListener("click",function(ev){var b=ev.target.closest("[data-wx]");if(!b)return;state.wx=state.wx===b.dataset.wx?"":b.dataset.wx;Array.prototype.forEach.call($("qx-wxbtns").children,function(t){t.classList.toggle("on",t.dataset.wx===state.wx)});render()});
+/* 宫位筛选 */
+$("qx-palaceSel").innerHTML='<option value="">全部宫位</option>'+PALACES.map(function(p){return '<option value="'+p+'">'+p+'</option>'}).join("");
+$("qx-palaceSel").addEventListener("change",function(){state.palace=this.value;render()});
+$("qx-favToggle").addEventListener("click",function(){state.favOnly=!state.favOnly;this.classList.toggle("on",state.favOnly);this.textContent=state.favOnly?"★ 只看收藏":"☆ 只看收藏";render()});
+/* 洛书九宫 */
+var LS=[["巽四宫","东南·木","天辅·杜门"],["离九宫","正南·火","天英·景门"],["坤二宫","西南·土","天芮·死门"],["震三宫","正东·木","天冲·伤门"],["中五宫","中央·土","天禽·寄坤"],["兑七宫","正西·金","天柱·惊门"],["艮八宫","东北·土","天任·生门"],["坎一宫","正北·水","天蓬·休门"],["乾六宫","西北·金","天心·开门"]];
+$("qx-lsGrid").innerHTML=LS.map(function(c){return '<button class="ls-cell" data-palace="'+c[0]+'"><b>'+c[0]+'</b><span>'+c[1]+'<br>'+c[2]+'</span></button>'}).join("");
+$("qx-lsGrid").addEventListener("click",function(ev){var b=ev.target.closest("[data-palace]");if(!b)return;openDetail(b.dataset.palace)});
+/* ===== 双向搜索：正向搜符号看象义，反向搜事物查取用神 =====
+   USEGOD 为常用事项的取用神参考顺序（传统常用口径，仅作排序参考）；
+   SYNONYMS 为事物词的近义扩展，命中扩展词的权重低于直接命中。 */
+var USEGOD={
+"车":["伤门","天冲","白虎","庚","申","震三宫"],
+"车辆":["伤门","天冲","白虎","庚","申","震三宫"],
+"官司":["惊门","天柱","白虎","庚","兑七宫","伤门"],
+"诉讼":["惊门","天柱","庚","兑七宫"],
+"求财":["生门","戊","开门","天任","艮八宫","金"],
+"钱":["生门","戊","金","开门"],
+"生意":["生门","开门","戊","六合"],
+"桃花":["六合","乙","休门","卯","午","酉","玄武"],
+"感情":["六合","乙","庚","休门","太阴"],
+"婚姻":["六合","乙","庚","休门","太阴"],
+"疾病":["天芮","病","死门","天心","坤二宫"],
+"病":["天芮","病","死门","天心"],
+"医院":["天心","天芮","生门"],
+"医生":["天心","生门"],
+"药":["天心","天芮"],
+"手术":["天心","白虎","辛","伤门"],
+"工作":["开门","值符","天心","乾六宫","临官"],
+"事业":["开门","值符","天心","乾六宫"],
+"升职":["开门","临官","值符","丙","丁"],
+"房子":["生门","天任","艮八宫","死门","戊","土"],
+"房产":["生门","天任","艮八宫","死门","戊"],
+"土地":["生门","天任","艮八宫","坤二宫","死门"],
+"考试":["景门","天辅","丁","巽四宫","离九宫"],
+"学业":["天辅","景门","丁","巽四宫"],
+"领导":["值符","开门","天心","甲","乾六宫"],
+"贵人":["值符","休门","太阴","天辅"],
+"合同":["六合","景门","丁","杜门"],
+"合作":["六合","休门","乙","庚"],
+"失物":["玄武","天蓬","杜门","九地","癸"],
+"小偷":["玄武","天蓬","癸","壬"],
+"盗窃":["玄武","天蓬","癸"],
+"出行":["开门","九天","寅","巳","申","亥","伤门"],
+"远行":["九天","开门","壬","寅","申"],
+"文书":["景门","丁","天辅","天英"],
+"消息":["景门","丁","惊门"],
+"生育":["生门","胎","乙","天芮"],
+"怀孕":["胎","生门","乙"],
+"孩子":["生门","胎","子","天芮"],
+"死亡":["死门","死","天芮","坤二宫"],
+"丧事":["死门","死","坤二宫"],
+"母亲":["坤二宫","天芮","死门"],
+"父亲":["乾六宫","开门","天心"],
+"老师":["天辅","景门","巽四宫"],
+"学生":["天芮","天辅","坤二宫"],
+"律师":["惊门","天柱","兑七宫"],
+"警察":["白虎","开门","庚","伤门"],
+"军人":["白虎","伤门","天冲","庚"],
+"司机":["伤门","天冲","震三宫"],
+"女性":["乙","太阴","六合","丁"],
+"妻子":["乙","六合","太阴","休门"],
+"丈夫":["庚","六合","乾六宫"],
+"酒":["玄武","天蓬","休门","未"],
+"梦":["螣蛇","玄武","癸"],
+"秘密":["杜门","太阴","玄武","九地"],
+"仓库":["九地","天任","丑","戌","墓"],
+"道路":["白虎","伤门","庚","申"],
+"名声":["景门","天英","离九宫","丙","九天"],
+"伤灾":["伤门","白虎","庚","天冲"],
+"争斗":["伤门","白虎","庚","惊门"],
+"口舌":["惊门","天柱","兑七宫","景门"]
+};
+var SYNONYMS={
+"车":["车辆","车祸","司机","道路","驾驶"],
+"官司":["诉讼","词讼","讼狱","口舌","刑狱","争讼"],
+"求财":["钱财","利润","财利","资本","生财"],
+"钱":["钱财","财","利润"],
+"桃花":["暧昧","私情","婚恋","感情"],
+"疾病":["病","医药","毛病","衰弱"],
+"房子":["房产","土地","田宅","不动产"],
+"考试":["文书","学业","证件","名誉"],
+"工作":["事业","职位","任职","开创"],
+"领导":["权威","贵人","一把手","上官"],
+"合同":["契约","合作","文书","书契"],
+"失物":["失窃","盗失","藏匿","遗失"],
+"出行":["远行","道路","驿马","奔波"],
+"婚姻":["婚恋","配偶","和合","嫁娶"],
+"生意":["贸易","求财","开张","利润"],
+"孩子":["子嗣","生育","小口","胎儿"],
+"死亡":["丧事","终结","墓地"],
+"文书":["证件","信息","书信","印信"],
+"贵人":["领导","上官","相助","靠山"]
+};
+function fieldScore(e,term){
+  /* 返回 [分值, 匹配说明]，无命中返回 null */
+  var best=null;
+  function hit(score,label){if(!best||score>best[0])best=[score,label]}
+  if(e.name===term)hit(120,"符号名");
+  else if(e.name.indexOf(term)===0)hit(95,"符号名");
+  else if(e.name.indexOf(term)>=0)hit(85,"符号名");
+  if(e.pattern){
+    if(e.pattern===term)hit(115,"格局名「"+e.pattern+"」");
+    else if(e.pattern.indexOf(term)>=0)hit(90,"格局名「"+e.pattern+"」");
+  }
+  if(e.a&&(e.a+"加"+e.b===term||e.a+e.b===term||e.a+"+"+e.b===term))hit(118,"组合");
+  var toks=(e.kw||"").split(/\s+/);
+  for(var i=0;i<toks.length;i++){
+    if(!toks[i])continue;
+    if(toks[i]===term)hit(70,"关键词「"+toks[i]+"」");
+    else if(toks[i].indexOf(term)>=0)hit(58,"关键词「"+toks[i]+"」");
+    else if(term.length>1&&term.indexOf(toks[i])>=0&&toks[i].length>1)hit(50,"关键词「"+toks[i]+"」");
+  }
+  if(e.thing.indexOf(term)>=0)hit(55,"事物取象");
+  if(e.person.indexOf(term)>=0)hit(52,"人物取象");
+  if(e.core.indexOf(term)>=0)hit(46,"核心象义");
+  if(e.cat===term||e.wx===term||e.palace.indexOf(term)>=0||e.dir.indexOf(term)>=0||e.color.indexOf(term)>=0)hit(40,"分类/五行/宫位");
+  if(term.length>1){
+    if(e.tip.indexOf(term)>=0)hit(28,"断盘提示");
+    if(e.detail.indexOf(term)>=0)hit(20,"详细说明");
+  }
+  return best;
+}
+function searchScore(e){
+  /* 每个搜索词都须命中（直接、近义扩展或取用神表），返回总分并记录匹配说明 */
+  var terms=state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  var total=0,labels=[];
+  for(var i=0;i<terms.length;i++){
+    var term=terms[i],best=fieldScore(e,term);
+    var god=USEGOD[term];
+    if(god){
+      var gi=god.indexOf(e.name);
+      if(gi>=0){
+        var gs=105-gi*6;
+        if(!best||gs>best[0])best=[gs,"「"+term+"」常用取用神"];
+        else best=[best[0]+30,best[1]+" · 「"+term+"」常用取用神"];
+      }
+    }
+    if(!best&&SYNONYMS[term]){
+      var syns=SYNONYMS[term];
+      for(var j=0;j<syns.length;j++){
+        var s=fieldScore(e,syns[j]);
+        if(s&&(!best||s[0]*0.65>best[0]))best=[Math.round(s[0]*0.65),"近义「"+syns[j]+"」· "+s[1]];
+      }
+    }
+    if(!best)return null;
+    total+=best[0];
+    if(labels.indexOf(best[1])<0)labels.push(best[1]);
+  }
+  e._score=total;e._match=labels.join("；");
+  return total;
+}
+function matches(e){
+  if(state.cat!=="全部"&&e.cat!==state.cat)return false;
+  if(state.wx&&e.wx!==state.wx)return false;
+  if(state.palace&&e.palace.indexOf(state.palace)<0&&e.name!==state.palace)return false;
+  if(state.favOnly&&!favs.has(e.name))return false;
+  if(isComboCat(state.cat)){
+    if(state.comboA&&e.a!==state.comboA)return false;
+    if(state.comboB&&e.b!==state.comboB)return false;
+  }
+  if(state.q)return searchScore(e)!==null;
+  e._score=0;e._match="";
+  return true;
+}
+function hl(text){
+  var out=esc(text);
+  if(!state.q)return out;
+  var terms=state.q.split(/\s+/).filter(function(t){return t.length>=1});
+  for(var i=0;i<terms.length;i++){
+    var t=esc(terms[i]);
+    if(out.indexOf(t)>=0)out=out.split(t).join("<mark>"+t+"</mark>");
+  }
+  return out;
+}
+function render(){
+  var list=DATA.filter(matches);
+  if(state.q)list=list.slice().sort(function(x,y){return (y._score||0)-(x._score||0)});
+  $("qx-luoshu").classList.toggle("show",state.cat==="宫位"&&!state.q);
+  var comboDesc=isComboCat(state.cat)&& (state.comboA||state.comboB)
+    ?" · 天盘"+(state.comboA||"任意")+" + 地盘"+(state.comboB||"任意"):"";
+  $("qx-count").innerHTML="共 <b>"+list.length+"</b> 条"+(state.q?' · 全库双向搜索「'+esc(state.q)+'」，按相关度排序':"")+(state.cat!=="全部"?" · "+state.cat:"")+comboDesc+(state.wx?" · 五行"+state.wx:"")+(state.palace?" · "+state.palace:"")+(state.favOnly?" · 收藏":"")+"，点任意一条看详细取象";
+  $("qx-empty").hidden=list.length>0;
+  $("qx-grid").innerHTML=list.map(function(e){
+    var g=glyphOf(e), fav=favs.has(e.name);
+    return '<button class="card" data-name="'+esc(e.name)+'">'
+      +'<span class="fav'+(fav?" on":"")+'" data-fav="'+esc(e.name)+'" role="button" aria-label="收藏'+esc(e.name)+'">'+(fav?"★":"☆")+'</span>'
+      +'<span class="top"><span class="glyph'+(e.a?" combo":(g.length>2?" small":""))+' wx-'+e.wx+'">'+esc(g)+'</span>'
+      +'<span><h3>'+hl(e.name)+'</h3><span class="sub">'+(e.a?esc(e.sub):e.cat+(e.wx!=="—"?" · 五行"+e.wx:"")+(e.palace!=="—"?" · "+esc(e.palace):""))+'</span></span></span>'
+      +(state.q&&e._match?'<span class="matchline" style="display:block">匹配：'+esc(e._match)+'</span>':"")
+      +'<span class="core" style="display:-webkit-box">'+hl(e.core)+'</span>'
+      +'<span class="tags"><span class="tag '+luckClass(e.luck)+'">'+e.luck+'</span>'
+      +(e.a&&e.pattern&&e.cat==="八门+八门"?'<span class="tag">'+esc(e.pattern)+'</span>':"")
+      +(e.dir!=="—"?'<span class="tag">'+esc(e.dir)+'</span>':"")
+      +(e.color!=="—"?'<span class="tag">'+esc(e.color)+'</span>':"")
+      +'</span></button>';
+  }).join("");
+}
+$("qx-grid").addEventListener("click",function(ev){
+  var f=ev.target.closest("[data-fav]");
+  if(f){ev.stopPropagation();toggleFav(f.dataset.fav);return}
+  var c=ev.target.closest("[data-name]");if(c)openDetail(c.dataset.name);
+});
+function toggleFav(name){
+  if(favs.has(name))favs.delete(name);else favs.add(name);
+  try{localStorage.setItem("qm_qx_favs",JSON.stringify(Array.from(favs)))}catch(e){}
+  render();
+  var sheetName=$("qx-sheet").dataset.name;
+  if($("qx-overlay").classList.contains("open")&&sheetName)openDetail(sheetName,true);
+}
+function openDetail(name,keepScroll){
+  var e=null;for(var i=0;i<DATA.length;i++){if(DATA[i].name===name){e=DATA[i];break}}
+  if(!e)return;
+  var fav=favs.has(e.name), g=glyphOf(e);
+  var kv=(e.a
+    ?[["组合",e.aLabel+" + "+e.bLabel],["格局名",e.pattern||"—"],["吉凶倾向",e.luck],["五行关系",e.rel],
+      ["地盘门本宫",e.cat==="八门+八门"?e.palace:"—"],["方位",e.dir],["分类",e.cat]]
+    :[["五行",e.wx],["本宫",e.palace],["方位",e.dir],["颜色",e.color],["吉凶倾向",e.luck],["分类",e.cat]])
+    .filter(function(p){return p[1]&&p[1]!=="—"})
+    .map(function(p){return "<div><dt>"+p[0]+"</dt><dd>"+esc(p[1])+"</dd></div>"}).join("");
+  $("qx-sheet").dataset.name=e.name;
+  $("qx-sheet").innerHTML='<div class="grab"></div>'
+    +'<div class="sheet-head"><span class="glyph'+(e.a?" combo":"")+' wx-'+e.wx+'">'+esc(g)+'</span>'
+    +'<span><h2>'+esc(e.name)+'</h2><span class="sub">'+(e.a?esc(e.sub):e.cat+(e.wx!=="—"?" · 五行"+e.wx:"")+(e.palace!=="—"?" · "+esc(e.palace):""))+" · "+e.luck+'</span></span>'
+    +'<button class="close" id="qx-sheetClose" aria-label="关闭">✕</button></div>'
+    +'<button class="favbig'+(fav?" on":"")+'" id="qx-sheetFav">'+(fav?"★ 已收藏":"☆ 收藏常用")+'</button>'
+    +'<div class="sec"><h4>'+(e.a?"核心含义":"核心象义")+'</h4><p>'+esc(e.core)+'</p></div>'
+    +'<dl class="kv">'+kv+'</dl>'
+    +'<div class="sec"><h4>'+(e.a?"上下取象（主客）":"人物取象")+'</h4><p>'+esc(e.person)+'</p></div>'
+    +'<div class="sec"><h4>'+(e.a?"查法与五行关系":"事物取象")+'</h4><p>'+esc(e.thing)+'</p></div>'
+    +'<div class="tipbox"><h4>断盘提示</h4><p>'+esc(e.tip)+'</p></div>'
+    +'<div class="sec"><h4>详细取象说明</h4><p>'+esc(e.detail)+'</p></div>';
+  $("qx-overlay").classList.add("open");
+  document.body.style.overflow="hidden";
+  if(!keepScroll)$("qx-sheet").scrollTop=0;
+  $("qx-sheetClose").addEventListener("click",closeDetail);
+  $("qx-sheetFav").addEventListener("click",function(){toggleFav(e.name)});
+}
+function closeDetail(){$("qx-overlay").classList.remove("open");document.body.style.overflow=""}
+$("qx-overlay").addEventListener("click",function(ev){if(ev.target===this)closeDetail()});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape")closeDetail()});
+window.QX_TEST={count:function(){return DATA.length},cats:function(){var m={};DATA.forEach(function(e){m[e.cat]=(m[e.cat]||0)+1});return m},search:function(q){var old=state.q,oc=state.cat;state.q=q;state.cat="全部";var list=DATA.filter(matches).sort(function(x,y){return (y._score||0)-(x._score||0)}).map(function(e){return e.name});state.q=old;state.cat=oc;return list}};
+render();
+
+})();
 </script>
 </body>
 </html>
