@@ -1,0 +1,9 @@
+{
+  "name": "奇门案例",
+  "short_name": "奇门案例",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f5f1e8",
+  "theme_color": "#8a6d2f",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}

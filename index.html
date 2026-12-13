@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="奇门案例">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>奇门案例</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f1e8;color:#222}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+h1{font-size:22px;text-align:center;margin:10px 0 4px}.sub{text-align:center;color:#777;font-size:13px;margin-bottom:14px}
+.card{background:#fff;border:1px solid #e3d9c6;border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:#555;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px;background:#fff}
+textarea{min-height:64px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button{background:#8a6d2f;color:#fff;border:0;border-radius:8px;padding:12px 16px;font-size:16px;cursor:pointer}
+button.secondary{background:#fff;color:#8a6d2f;border:1px solid #8a6d2f}
+.btns{display:flex;gap:10px;margin-top:12px}.btns button{flex:1}
+#gate{max-width:380px;margin:18vh auto;padding:20px}
+.err{color:#c00;font-size:14px;min-height:20px;margin-top:8px;text-align:center}
+.pillars{display:flex;justify-content:space-around;text-align:center}
+.pillar .lab{font-size:13px;color:#777}.pillar .gz{font-size:30px;line-height:1.25;font-weight:600}
+.info4{display:flex;text-align:center}.info4 div{flex:1}.info4 .k{font-size:12px;color:#777}.info4 .v{font-size:17px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.palace{border:1px solid #cbbd9d;border-radius:8px;background:#fffdf6;aspect-ratio:1;position:relative;padding:6px;cursor:pointer;overflow:hidden}
+.palace .pname{position:absolute;left:6px;top:5px;font-size:12px;color:#888}
+.palace .marks{position:absolute;right:22px;top:5px;font-size:13px;font-weight:700}
+.palace .orig{position:absolute;right:5px;top:5px;color:#aaa;font-size:11px;line-height:1.35;text-align:center}
+.palace .god{text-align:center;font-size:19px;font-weight:600;margin-top:2px;min-height:24px}
+.palace .mid,.palace .low{display:flex;align-items:flex-end;margin-top:8px}
+.palace .dark{color:#999;width:18%;font-size:14px}
+.palace .star,.palace .door{width:34%;font-size:19px;font-weight:600}
+.palace .stems{flex:1;text-align:right;padding-right:16px}
+.palace .stem{font-size:19px;font-weight:600}
+.palace .cs{color:#999;font-size:11px;vertical-align:top}
+.legend{font-size:13px;margin-top:8px;line-height:1.9}
+.legend span{margin-right:10px;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:9}
+.sheet{background:#fff;width:100%;max-height:86vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+.sheet h2{margin:0 0 8px;font-size:19px}.sheet h3{margin:14px 0 4px;font-size:16px;color:#8a6d2f}
+.sheet p{margin:4px 0;line-height:1.6;font-size:15px}
+.close{float:right;background:#eee;color:#333;padding:6px 14px}
+.note{font-size:12px;color:#999;line-height:1.6}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="gate" class="card">
+  <h1>奇门案例</h1><div class="sub">请输入口令</div>
+  <input id="pwd" type="password" placeholder="口令" autocomplete="current-password">
+  <div class="err" id="gateErr"></div>
+  <button id="gateBtn" style="width:100%">进入</button>
+</div>
+
+<div id="app" class="wrap hidden">
+  <h1>奇门案例</h1><div class="sub">拆补法 · 转盘奇门 · 中宫寄坤 · 暗干从值使门起</div>
+  <div class="card">
+    <label>起局时间</label><input id="dt" type="datetime-local">
+    <div class="row">
+      <div><label>时间类型</label><select id="ttype"><option value="bj">北京时间</option><option value="solar">真太阳时</option></select></div>
+      <div id="placeWrap" class="hidden"><label>地点（选填）</label><input id="place" placeholder="如：湛江"></div>
+      <div id="lonWrap" class="hidden"><label>经度（东经）</label><input id="lon" type="number" step="0.01" value="110.36"></div>
+    </div>
+    <div class="note" id="convNote"></div>
+    <div class="row">
+      <div><label>客户称呼</label><input id="client" placeholder="如：张先生"></div>
+      <div><label>问题类别</label><select id="cat"><option>合作</option><option>事业</option><option>财运</option><option>感情</option><option>健康</option><option>出行</option><option>失物</option><option>其他</option></select></div>
+    </div>
+    <label>客户问题</label><textarea id="question" placeholder="客户问的问题"></textarea>
+    <label>建议</label><textarea id="advice" placeholder="给客户的建议"></textarea>
+    <label>解盘要点（自用，客户版不显示）</label><textarea id="basis" placeholder="用神、结论、断盘依据、应期等"></textarea>
+    <div class="btns"><button id="castBtn">排盘</button></div>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="card">
+      <div id="chartTitle" style="text-align:center;font-weight:600;margin-bottom:8px"></div>
+      <div class="pillars" id="pillars"></div>
+      <div class="info4" id="info4" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="grid" id="grid"></div>
+      <div class="legend" id="legend"></div>
+      <div class="note">点击宫位查看象义注释与格局。节气时刻由太阳黄经推算，临近交节请核对。</div>
+    </div>
+    <div class="card">
+      <div class="btns" style="margin-top:0">
+        <button id="expClient">导出客户版图片</button>
+        <button id="expDetail" class="secondary">导出自用详细版图片</button>
+      </div>
+      <div class="note" style="margin-top:8px">图片在本机生成并下载，不保存客户数据到服务器。</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="sheet">
+  <button class="close" id="closeModal">关闭</button>
+  <div id="sheetBody"></div>
+</div></div>
+
+<script>
+"use strict";
+const PASS_HASH="58f8464e671f09f09ef9467c455720e045a3fa86a602286d3642ba2eb718376f";
+async function sha256(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+async function tryGate(){
+  const v=document.getElementById("pwd").value;
+  if(await sha256(v)===PASS_HASH){sessionStorage.setItem("qm_ok","1");enter();}
+  else document.getElementById("gateErr").textContent="口令不对，请重试";
+}
+function enter(){document.getElementById("gate").classList.add("hidden");document.getElementById("app").classList.remove("hidden");}
+document.getElementById("gateBtn").onclick=tryGate;
+document.getElementById("pwd").addEventListener("keydown",e=>{if(e.key==="Enter")tryGate();});
+if(sessionStorage.getItem("qm_ok")==="1")enter();
+
+// ===== 排盘引擎（口径同 Mac 版 QimenEngine）=====
+const STEMS="甲乙丙丁戊己庚辛壬癸",BRANCHES="子丑寅卯辰巳午未申酉戌亥";
+const stemEl=s=>[0,0,1,1,2,2,3,3,4,4][s]; //木火土金水
+const branchEl=b=>[4,2,0,0,2,1,1,2,3,3,2,4][b];
+const EL_COLOR=["#2e9e44","#d33","#c9a227","#b8860b","#2470c9"];
+const RING=[1,8,3,4,9,2,7,6],OUTER=[1,2,3,4,6,7,8,9],YIQI=[4,5,6,7,8,9,3,2,1];
+const PAL={1:{n:"坎一",br:[0],el:4},2:{n:"坤二",br:[7,8],el:2},3:{n:"震三",br:[3],el:0},4:{n:"巽四",br:[4,5],el:0},5:{n:"中五",br:[7],el:2},6:{n:"乾六",br:[10,11],el:3},7:{n:"兑七",br:[9],el:3},8:{n:"艮八",br:[1,2],el:2},9:{n:"离九",br:[6],el:1}};
+const STAR_HOME={1:"天蓬",2:"天芮",3:"天冲",4:"天辅",5:"天禽",6:"天心",7:"天柱",8:"天任",9:"天英"};
+const DOOR_HOME={1:"休门",2:"死门",3:"伤门",4:"杜门",6:"开门",7:"惊门",8:"生门",9:"景门"};
+const DOOR_EL={"休门":4,"死门":2,"伤门":0,"杜门":0,"开门":3,"惊门":3,"生门":2,"景门":1};
+const GODS=["值符","螣蛇","太阴","六合","白虎","玄武","九地","九天"];
+const controls=(a,b)=>(a===0&&b===2)||(a===2&&b===4)||(a===4&&b===1)||(a===1&&b===3)||(a===3&&b===0);
+const TERMS=[["立春",315,2,4,1,2],["雨水",330,2,19,0],["惊蛰",345,3,5,1,3],["春分",0,3,20,0],["清明",15,4,4,1,4],["谷雨",30,4,20,0],["立夏",45,5,5,1,5],["小满",60,5,21,0],["芒种",75,6,5,1,6],["夏至",90,6,21,0],["小暑",105,7,7,1,7],["大暑",120,7,22,0],["立秋",135,8,7,1,8],["处暑",150,8,23,0],["白露",165,9,7,1,9],["秋分",180,9,23,0],["寒露",195,10,8,1,10],["霜降",210,10,23,0],["立冬",225,11,7,1,11],["小雪",240,11,22,0],["大雪",255,12,7,1,0],["冬至",270,12,21,0],["小寒",285,1,5,1,1],["大寒",300,1,20,0]];
+const BUREAU={"冬至":[1,7,4],"小寒":[2,8,5],"大寒":[3,9,6],"立春":[8,5,2],"雨水":[9,6,3],"惊蛰":[1,7,4],"春分":[3,9,6],"清明":[4,1,7],"谷雨":[5,2,8],"立夏":[4,1,7],"小满":[5,2,8],"芒种":[6,3,9],"夏至":[9,3,6],"小暑":[8,2,5],"大暑":[7,1,4],"立秋":[2,5,8],"处暑":[1,4,7],"白露":[9,3,6],"秋分":[7,1,4],"寒露":[6,9,3],"霜降":[5,8,2],"立冬":[6,9,3],"小雪":[5,8,2],"大雪":[4,7,1]};
+const YANG_TERMS=new Set(["冬至","小寒","大寒","立春","雨水","惊蛰","春分","清明","谷雨","立夏","小满","芒种"]);
+function sunLon(ms){const jd=ms/86400000+2440587.5,t=(jd-2451545)/36525;
+ const l0=280.46646+36000.76983*t+0.0003032*t*t,m=357.52911+35999.05029*t-0.0001537*t*t,mr=m*Math.PI/180;
+ const c=(1.914602-0.004817*t-0.000014*t*t)*Math.sin(mr)+(0.019993-0.000101*t)*Math.sin(2*mr)+0.000289*Math.sin(3*mr);
+ let l=(l0+c)%360;if(l<0)l+=360;return l;}
+const termCache={};
+function termMoment(def,year){const key=year+def[0];if(termCache[key])return termCache[key];
+ const approx=Date.UTC(year,def[2]-1,def[3],12)-8*3600000,target=def[1];
+ const unw=(lon)=>{let v=lon;while(v<target-180)v+=360;while(v>target+180)v-=360;return v;};
+ let prev=approx-6*86400000,prevLon=unw(sunLon(prev)),cur=prev,found=approx;
+ for(let i=0;i<80;i++){cur+=6*3600000;const lon=unw(sunLon(cur));
+  if((prevLon<target&&lon>=target)||(prevLon>target&&lon<=target)){
+   let lo=prev,hi=cur;
+   for(let j=0;j<20;j++){const mid=(lo+hi)/2,ml=unw(sunLon(mid));
+    if((prevLon<target&&ml<target)||(prevLon>target&&ml>target))lo=mid;else hi=mid;}
+   found=hi;break;}
+  prev=cur;prevLon=lon;}
+ termCache[key]=found;return found;}
+function wall(ms){const d=new Date(ms+8*3600000);return{y:d.getUTCFullYear(),mo:d.getUTCMonth()+1,d:d.getUTCDate(),h:d.getUTCHours(),mi:d.getUTCMinutes()};}
+function currentTerm(ms,jieOnly){const y=wall(ms).y;let all=[];
+ for(let yy=y-1;yy<=y+1;yy++)for(const def of TERMS){if(jieOnly&&!def[4])continue;all.push([def,termMoment(def,yy)]);}
+ all.sort((a,b)=>a[1]-b[1]);let cur=all[0];for(const it of all)if(it[1]<=ms)cur=it;return cur;}
+const gzText=g=>STEMS[g[0]]+BRANCHES[g[1]];
+const cycleIdx=g=>{for(let i=0;i<60;i++)if(i%10===g[0]&&i%12===g[1])return i;return 0;};
+const fromCycle=i=>{i=((i%60)+60)%60;return[i%10,i%12];};
+function fourPillars(ms){
+ const w=wall(ms),totalMin=w.h*60+w.mi,hourBranch=Math.floor((totalMin+60)/120)%12;
+ let dayMs=ms;if(w.h>=23)dayMs+=86400000;
+ const dw=wall(dayMs);
+ const liChun=termMoment(TERMS[0],dw.y);
+ const pillarYear=dayMs<liChun?dw.y-1:dw.y;
+ const year=fromCycle(((pillarYear-1984)%60+60)%60);
+ const jie=currentTerm(dayMs,true)[0],monthBranch=jie[5];
+ const yinStem=[2,4,6,8,0][year[0]%5]; //甲己丙,乙庚戊,丙辛庚,丁壬壬,戊癸甲
+ const month=[(yinStem+((monthBranch-2+12)%12))%10,monthBranch];
+ const anchor=Date.UTC(2026,10,11)-8*3600000;
+ const dayStart=Date.UTC(dw.y,dw.mo-1,dw.d)-8*3600000;
+ const dayDiff=Math.round((dayStart-anchor)/86400000);
+ const day=fromCycle(25+dayDiff);
+ const ziStem=[0,2,4,6,8][day[0]%5];
+ const hour=[(ziStem+hourBranch)%10,hourBranch];
+ return{year,month,day,hour};
+}
+function equationOfTime(ms){const w=wall(ms);const start=Date.UTC(w.y,0,1);const doy=Math.floor((Date.UTC(w.y,w.mo-1,w.d)-start)/86400000)+1;
+ const b=360/365*(doy-81)*Math.PI/180;return 9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b);}
+function isJiXing(s,p){return (s===4&&p===3)||(s===5&&p===2)||(s===6&&p===2)||(s===7&&p===9)||(s===8&&p===4)||(s===9&&p===4);}
+function isRuMu(s,p){return ((s===0||s===1)&&p===2)||((s>=2&&s<=5)&&p===6)||((s===6||s===7)&&p===8)||((s===8||s===9)&&p===4);}
+const CS_STAGES=["长","浴","冠","临","旺","衰","病","死","墓","绝","胎","养"];
+const CS_FULL=["长生","沐浴","冠带","临官","帝旺","衰","病","死","墓","绝","胎","养"];
+const CS_BIRTH=[11,6,2,9,2,9,5,0,8,3];
+function changSheng(s,branches){const birth=CS_BIRTH[s];let arr=branches.map(b=>{
+ const off=s%2===0?((b-birth+12)%12):((birth-b+12)%12);return[off,CS_STAGES[off]];});
+ arr.sort((a,b)=>a[0]-b[0]);return arr.map(x=>x[1]).join("");}
+function castChart(ms){
+ const pillars=fourPillars(ms),termDef=currentTerm(ms,false)[0],termName=termDef[0];
+ const dun=YANG_TERMS.has(termName)?"阳遁":"阴遁";
+ let idx=cycleIdx(pillars.day),fuTou;
+ while(true){const g=fromCycle(idx);if(g[0]===0||g[0]===5){fuTou=g;break;}idx=(idx+59)%60;}
+ const yuan=[0,6,3,9].includes(fuTou[1])?0:([2,8,5,11].includes(fuTou[1])?1:2);
+ const bureau=BUREAU[termName][yuan];
+ const xunIdx=Math.floor(cycleIdx(pillars.hour)/10)*10;
+ const xunYi=[4,5,6,7,8,9][xunIdx/10];
+ const kong=[[10,11],[8,9],[6,7],[4,5],[2,3],[0,1]][xunIdx/10];
+ const hb=pillars.hour[1];
+ const ma=[0,4,8].includes(hb)?2:([2,6,10].includes(hb)?8:([5,9,1].includes(hb)?11:5));
+ const earth={};
+ YIQI.forEach((s,i)=>{const p=dun==="阳遁"?((bureau-1+i)%9)+1:(((bureau-1-i)%9)+9)%9+1;earth[p]=s;});
+ const hourStemPlate=pillars.hour[0]===0?xunYi:pillars.hour[0];
+ const palaceOfEarth=s=>+Object.keys(earth).find(k=>earth[k]===s);
+ const hourPalace=palaceOfEarth(hourStemPlate),xunPalace=palaceOfEarth(xunYi);
+ const zhiFuStar=STAR_HOME[xunPalace],zhiShiDoor=xunPalace===5?"休门":DOOR_HOME[xunPalace];
+ // 九星
+ const zhiFuHome=xunPalace===5?2:xunPalace;
+ const target=hourPalace===5?2:hourPalace;
+ const shift=(RING.indexOf(target)-RING.indexOf(zhiFuHome)+8)%8;
+ const starAt={},companion={};
+ for(const home of [1,2,3,4,6,7,8,9])starAt[RING[(RING.indexOf(home)+shift)%8]]=STAR_HOME[home];
+ if(zhiFuStar==="天禽"){starAt[target]="天禽";companion[target]="天芮";
+   for(const p in starAt)if(starAt[p]==="天芮"&&+p!==target)delete starAt[p];}
+ else{const rp=+Object.keys(starAt).find(k=>starAt[k]==="天芮");companion[rp]="天禽";}
+ // 八门
+ const steps=(cycleIdx(pillars.hour)-xunIdx+60)%60;
+ const doorShift=dun==="阳遁"?steps%8:(8-steps%8)%8;
+ const doorAt={};
+ for(const home of OUTER)doorAt[OUTER[(OUTER.indexOf(home)+doorShift)%8]]=DOOR_HOME[home];
+ const zhiShiPalace=+Object.keys(doorAt).find(k=>doorAt[k]===zhiShiDoor);
+ // 八神
+ const godStart=xunPalace===5?2:xunPalace,gsi=RING.indexOf(godStart),godAt={};
+ for(let i=0;i<8;i++)godAt[RING[dun==="阳遁"?(gsi+i)%8:(gsi-i+16)%8]]=GODS[i];
+ // 天盘干
+ const starHomePalace=name=>+Object.keys(STAR_HOME).find(k=>STAR_HOME[k]===name);
+ const heaven={},qinStem={};
+ for(let p=1;p<=9;p++){if(p===5||!starAt[p])continue;
+   let stems=[earth[starHomePalace(starAt[p])]];
+   if(companion[p]){const cs=companion[p]==="天禽"?earth[5]:earth[2];stems.push(cs);qinStem[p]=cs;}
+   heaven[p]=stems;}
+ // 暗干
+ const darkOrder=dun==="阳遁"?[1,8,3,4,9,2,7,6,5]:[1,6,7,2,9,4,3,8,5];
+ const darkStart=pillars.hour[0]===0?xunYi:pillars.hour[0];
+ const si=YIQI.indexOf(darkStart),seq=YIQI.slice(si).concat(YIQI.slice(0,si));
+ const sp=darkOrder.indexOf(zhiShiPalace),dark={};
+ for(let i=0;i<9;i++)dark[darkOrder[(sp+i)%9]]=seq[i];
+ // 原始宫位标注
+ const orig={};for(let p=1;p<=9;p++)orig[p]={god:"",star:STAR_HOME[p][1],door:DOOR_HOME[p]?DOOR_HOME[p][0]:""};
+ for(let i=0;i<8;i++){const p=RING[dun==="阳遁"?(gsi+i)%8:(gsi-i+16)%8];orig[p].god=GODS[i][0];}
+ const palaces={};
+ for(let p=1;p<=9;p++)palaces[p]={number:p,god:godAt[p]||null,star:starAt[p]||null,companion:companion[p]||null,
+   door:doorAt[p]||null,heaven:heaven[p]||[],qinStem:qinStem[p]??null,earth:earth[p],dark:dark[p],
+   kong:kong.some(b=>PAL[p].br.includes(b)),ma:PAL[p].br.includes(ma),
+   menPo:doorAt[p]?controls(DOOR_EL[doorAt[p]],PAL[p].el):false,orig:orig[p]};
+ return{pillars,termName,dun,bureau,yuan:["上元","中元","下元"][yuan],fuTou,zhiFuStar,zhiShiDoor,kong,ma,palaces,ms};
+}
+const SYMBOLS={"gods": {"值符": ["贵人、首领、主事者, 尊贵正直, 得天时之助", "领导、贵人、长辈、主事之人", "公文、印信、贵重物品、头部", "随值符星落宫, 五行随星", "大吉", "值符所临之宫为全盘枢纽, 用神临值符多得贵人助。"], "螣蛇": ["虚惊、怪异、缠绕、变化莫测, 主虚假惊疑", "狡猾之人、神棍、口舌小人", "绳索、长条物、虚假之事、梦境", "主南方、主虚惊", "凶", "螣蛇临宫多虚惊怪异, 所测之事多有变数, 防受骗。"], "太阴": ["暗中、密谋、阴私、女性, 主暗中得助", "女性、密友、策划者", "阴私之事、暗中交易、雕刻、文书", "主西方、主暗", "吉", "太阴临宫宜暗中行事, 利于密谋、策划、阴私之事。"], "六合": ["合作、和合、婚姻、中介, 主多方联合", "媒人、中介、合作伙伴、夫妻", "合同、婚姻、合伙、和解", "主东方、主和合", "吉", "六合临宫宜合作、谈婚论嫁、签约, 利于多方共赢。"], "白虎": ["凶灾、疾病、血光、争斗, 主凶猛刚烈", "军警、医生、凶恶之人、病人", "刀剑、血光、官司、丧事", "主西方、主凶", "大凶", "白虎临宫防伤灾、疾病、官非, 用神临白虎须看有无制化。"], "玄武": ["盗贼、暧昧、欺诈、暗昧不明", "盗贼、骗子、暧昧对象", "失窃、欺诈、暧昧之事、暗水", "主北方、主暗昧", "凶", "玄武临宫防盗失、受骗, 所测之事多暧昧不明。"], "九地": ["稳重、保守、地下、持久, 主静守", "老实人、农民、守成者", "土地、房屋、库存、久远之事", "主下方、主静", "吉(主静)", "九地临宫宜静守、宜久远之事, 利于房地产、储蓄。"], "九天": ["高远、张扬、外出、显达, 主动进", "高官、名人、远行者", "高处、远方、名声、飞机", "主上方、主动", "吉(主动)", "九天临宫宜外出、求名、张扬行事, 利于远行高就。"]}, "stars": {"天蓬星": ["贪婪、冒险、盗贼、水险, 主智谋与险中求", "盗贼、冒险者、流动人员", "水、船、盗失、风险投资", "坎一宫、北方、水、黑色", "凶(险中求)", "天蓬临宫多险, 宜智取不宜力敌, 防水险盗失。"], "天芮星": ["疾病、问题、学习、孕育, 主问题与求知", "病人、学生、教师", "疾病、问题、书籍、孕育", "坤二宫、西南、土、黄色", "凶中带吉", "天芮临宫主有问题待解, 问病则病在身, 问学则宜求知。"], "天冲星": ["冲动、快速、武职、雷厉风行", "军人、警察、运动员、急躁者", "车辆、武器、快速之事", "震三宫、东方、木、绿色", "吉凶参半", "天冲临宫主快、主动, 宜速战速决, 忌拖延。"], "天辅星": ["文化、教育、辅助、文雅, 主文贵", "教师、文人、辅佐者", "文书、学校、文化、考试", "巽四宫、东南、木、绿色", "吉", "天辅临宫宜文教、考试、求才, 得文贵之助。"], "天禽星": ["中正、忠厚、承载、土德, 主中和", "忠厚长者、中介、承载者", "土地、中央、承载之物", "中五宫、中央、土、黄色", "吉", "天禽随天芮同宫, 主中正忠厚, 宜守中。"], "天心星": ["医药、策划、管理、心计, 主谋略", "医生、谋士、管理者", "医药、策划、管理、心脏", "乾六宫、西北、金、白色", "吉", "天心临宫宜医药、策划、管理, 主有谋略。"], "天柱星": ["破坏、口舌、刑伤、折断, 主破败", "口舌者、破坏者、刑伤者", "折断、破坏、官司、口舌", "兑七宫、西方、金、白色", "凶", "天柱临宫防破坏、口舌、刑伤, 宜守不宜争。"], "天任星": ["诚信、农事、担当、勤勉, 主任劳任怨", "诚信者、农人、担当者", "农田、山丘、诚信之事", "艮八宫、东北、土、黄色", "吉", "天任临宫宜守信、宜农事、宜担当, 厚积薄发。"], "天英星": ["光明、名声、火烈、显达, 主文明", "名人、文艺者、光明者", "火光、名声、文书、电器", "离九宫、南方、火、红色", "吉(火烈)", "天英临宫宜求名、宜文明之事, 防火烈伤人。"]}, "doors": {"休门": ["休闲、安闲、贵人、和美, 主休息与贵助", "贵人、闲人、退休者", "休息、娱乐、美满之事", "坎一宫、北方、水、黑色", "吉", "休门临宫宜休息、求贵人、宜和美之事。"], "生门": ["生财、生机、生长、获利, 主生发", "商人、求财者、生财者", "财物、房屋、生产、生意", "艮八宫、东北、土、黄色", "大吉", "生门临宫最宜求财、经营、生产, 生机勃勃。"], "伤门": ["伤灾、竞争、车辆、捕捉, 主损伤", "伤者、竞争者、捕快", "车辆、捕捉、伤灾、竞争", "震三宫、东方、木、绿色", "凶", "伤门临宫防伤灾、竞争失利, 问车、问讨债多应此门。"], "杜门": ["闭塞、技术、保密、阻塞, 主不通", "技术者、保密者、闭塞者", "技术、保密、阻塞、关卡", "巽四宫、东南、木、绿色", "平(主闭)", "杜门临宫主闭塞不通, 宜技术、保密, 不宜公开求通。"], "景门": ["文书、血光、光明、虚饰, 主文书火光", "文书者、演员、血光者", "文书、证件、血光、虚饰", "离九宫、南方、火、红色", "平(主文书)", "景门临宫主文书、证件, 防血光虚惊。"], "死门": ["死气、终结、固执、埋藏, 主死绝", "固执者、终结者、死者", "终结、埋藏、固执之事", "坤二宫、西南、土、黄色", "凶", "死门临宫主终结、固执, 问事多不成, 宜守。"], "惊门": ["惊恐、口舌、官非、虚惊, 主惊扰", "口舌者、惊恐者、官非者", "官司、口舌、惊吓、诉讼", "兑七宫、西方、金、白色", "凶", "惊门临宫防官非口舌、虚惊, 问官司多应此门。"], "开门": ["开创、公开、开展、官职, 主开展", "官员、开创者、公开者", "开业、官职、公开之事", "乾六宫、西北、金、白色", "大吉", "开门临宫最宜开创、求官、开业, 公开行事大吉。"]}, "stems": {"甲木": ["首领、开始、隐藏(遁甲), 主尊贵首领", "首领、长辈、领导", "头部、开始、高大之木", "东方木、绿色", "吉", "甲为十干之首, 遁于六仪之下, 逢甲多主贵人首领。"], "乙木": ["日奇、花草、弯曲、柔美, 主曲折", "女性、文人、花草者", "花草、弯曲物、中药、艺术品", "东方木、绿色", "吉", "乙为日奇, 主柔美曲折, 宜文艺、医药、花草之事。"], "丙火": ["月奇、光明、威烈、希望, 主光明", "光明者、威权者", "火光、太阳、电器、光明", "南方火、红色", "吉", "丙为月奇, 主光明威烈, 宜显达、求名。"], "丁火": ["星奇、文书、星光、细腻, 主文书", "文人、星象者、细腻者", "文书、灯烛、星光、信息", "南方火、红色", "吉", "丁为星奇, 主文书星光, 宜文书、信息、星象。"], "戊土": ["财帛、山丘、厚重、资本, 主财", "富人、资本者、厚重者", "钱财、山丘、房屋、资本", "中央土、黄色", "吉(主财)", "戊为六仪之首、主财, 临宫多与钱财资本有关。"], "己土": ["田园、策划、阴土、收藏, 主策划", "策划者、田园者、收藏者", "田园、策划、收藏、阴私", "中央土、黄色", "平", "己为阴土, 主策划收藏, 宜暗中谋划。"], "庚金": ["阻隔、变革、太白、刚硬, 主阻隔", "阻隔者、军人、变革者", "阻隔、刀剑、变革、道路", "西方金、白色", "凶(主阻)", "庚为太白, 主阻隔变革, 逢庚多阻, 宜守。"], "辛金": ["变革、错误、辛苦、珠玉, 主变革", "变革者、辛苦者、罪人", "珠玉、错误、变革、牢狱", "西方金、白色", "凶(主变)", "辛主变革错误, 逢辛多变, 防错误牢狱。"], "壬水": ["流动、变化、江河、奔放, 主流动", "流动者、变化者、江河者", "江河、流动、变化、交通", "北方水、黑色", "平", "壬主流动变化, 逢壬事多流动不居。"], "癸水": ["阴水、网罗、雨露、隐藏, 主网罗", "隐藏者、网罗者、雨露者", "雨露、网罗、隐藏、阴私", "北方水、黑色", "平", "癸主网罗隐藏, 逢癸多暗昧纠缠。"]}, "palaces": {"坎一宫": ["水、险陷、北方、智慧, 主险", "智慧者、险中人", "水、险陷、智慧", "北方、水、黑色", "平", "坎主险陷, 临宫多险, 宜智取。"], "坤二宫": ["土、母亲、田地、西南、包容, 主母", "母亲、长辈女性、包容者", "田地、母亲、包容、布帛", "西南、土、黄色", "吉", "坤主母与田地, 临宫宜守成、宜母性之事。"], "震三宫": ["木、雷动、东方、长男, 主动", "长男、雷动者", "雷、震动、长男、车", "东方、木、绿色", "平", "震主动, 临宫宜动不宜静。"], "巽四宫": ["木、风、东南、入、长女, 主入", "长女、风行者", "风、入、长女、文书", "东南、木、绿色", "吉", "巽主入, 临宫宜进入、宜风行。"], "中五宫": ["土、中央、寄坤、承载, 主中", "中央者、承载者", "中央、承载、寄宫", "中央、土、黄色", "平", "中五无门无神, 寄坤二宫, 主中正承载。"], "乾六宫": ["金、父亲、西北、贵人、圆满, 主父", "父亲、贵人、领导", "金、父亲、贵人、圆满", "西北、金、白色", "吉", "乾主父与贵人, 临宫宜求贵、宜圆满。"], "兑七宫": ["金、少女、西方、口舌、喜悦, 主说", "少女、口舌者、喜悦者", "口舌、喜悦、少女、泽", "西方、金、白色", "平", "兑主说, 临宫宜口舌、宜喜悦之事。"], "艮八宫": ["土、少男、东北、山、停止, 主止", "少男、停止者、山者", "山、停止、少男、门户", "东北、土、黄色", "平", "艮主止, 临宫宜止、宜山、宜门户。"], "离九宫": ["火、中女、南方、光明、文明, 主明", "中女、光明者、文明者", "火、光明、中女、文明", "南方、火、红色", "吉", "离主明, 临宫宜光明、宜文明之事。"]}};
+const COMBOS={"戊+戊": ["伏吟", "凶", "天盘地盘同干, 宜静不宜动, 事多反复迟滞。"], "戊+己": ["贵人入狱", "凶", "贵人受困, 求人办事多阻, 宜守不宜求。"], "戊+庚": ["值符飞宫", "凶", "值符飞走, 主事多变, 谋事难成, 宜守。"], "戊+辛": ["青龙折足", "凶", "行动受挫, 进退失据, 宜守不宜进。"], "戊+壬": ["青龙入天牢", "凶", "困顿受制, 宜守不宜攻, 防牢狱之灾。"], "戊+癸": ["青龙华盖", "吉", "有贵人遮护, 宜谋大事, 吉。"], "戊+丁": ["青龙耀明", "吉", "光明显达, 宜进取、宜显达。"], "戊+丙": ["青龙返首", "吉", "回头是岸, 失而复得, 宜回头谋事。"], "戊+乙": ["青龙合灵", "吉", "阴阳和合, 宜合作、宜和合之事。"], "己+戊": ["犬遇青龙", "吉", "小遇大, 得贵人提携, 宜进取。"], "己+己": ["己土伏吟", "凶", "同干伏吟, 事多迟滞, 宜安分守己。"], "己+庚": ["利格反名", "凶", "名利反覆, 宜守不宜争名夺利。"], "己+辛": ["游魂入墓", "凶", "魂不守舍, 事多迷茫, 宜守。"], "己+壬": ["地网高张", "凶", "罗网高张, 行动受限, 宜守不宜动。"], "己+癸": ["地刑玄武", "凶", "暗昧刑伤, 防小人暗算。"], "己+丁": ["朱雀入墓", "凶", "文书口舌入墓, 信息不通, 宜守。"], "己+丙": ["火悖地户", "凶", "火土相悖, 家宅不安, 宜守。"], "己+乙": ["地户逢鬼", "凶", "地户逢鬼, 阴私怪异, 宜守不宜妄动。"], "庚+戊": ["天乙伏宫", "吉", "天乙贵人伏藏, 暗中有助, 宜静待。"], "庚+己": ["官符刑格", "凶", "官非刑伤, 防纠纷诉讼。"], "庚+庚": ["太白同宫", "凶", "两金相战, 争斗不休, 即战格, 宜守。"], "庚+辛": ["白虎干格", "凶", "白虎逞威, 防刀伤争斗。"], "庚+壬": ["小格", "凶", "小人阻格, 行事多阻, 宜守。"], "庚+癸": ["大格", "凶", "大格阻碍, 谋事难成, 宜守。"], "庚+丁": ["亭亭之格", "吉", "亭亭独立, 宜见贵人、宜显达。"], "庚+丙": ["太白入荧", "凶", "金入火地, 多败少成, 宜守。"], "庚+乙": ["太白逢星", "吉", "金得星助, 宜进取。"], "辛+戊": ["困龙被伤", "凶", "龙困受制, 宜守不宜进。"], "辛+己": ["入狱自刑", "凶", "自陷囹圄, 宜静不宜动。"], "辛+庚": ["白虎出山", "凶", "虎出为患, 防意外争斗。"], "辛+辛": ["伏吟天庭", "凶", "同干伏吟, 天庭受困, 宜守。"], "辛+壬": ["凶蛇入狱", "凶", "蛇入牢狱, 宜守不宜动。"], "辛+癸": ["天牢华盖", "凶", "牢狱华盖, 吉中藏凶, 宜守。"], "辛+丁": ["狱神得奇", "吉", "狱中得奇, 绝处逢生, 吉。"], "辛+丙": ["干合悖师", "凶", "合中生悖, 宜守不宜合。"], "辛+乙": ["白虎猖狂", "凶", "虎猖狂, 防血光争斗, 宜守。"], "壬+戊": ["小蛇化龙", "吉", "蛇化龙, 小成大, 宜进取。"], "壬+己": ["反吟蛇刑", "凶", "蛇刑反吟, 事多反复, 宜守。"], "壬+庚": ["太白擒蛇", "凶", "金擒蛇, 行事受制, 宜守。"], "壬+辛": ["腾蛇相缠", "凶", "蛇缠不解, 纠缠不清, 宜守。"], "壬+壬": ["蛇入地罗", "凶", "蛇入罗网, 宜守不宜动。"], "壬+癸": ["壬癸相逢", "凶", "壬癸相逢, 淫佚纠缠, 传统称幼女奸淫, 宜守。"], "壬+丁": ["干合蛇刑", "凶", "合中有刑, 宜守不宜合。"], "壬+丙": ["水蛇入火", "凶", "蛇入火, 多败少成, 宜守。"], "壬+乙": ["小蛇得势", "吉", "蛇得势, 宜小进、宜顺势。"], "癸+戊": ["天乙会合", "吉", "天乙相会, 得贵人相助, 吉。"], "癸+己": ["华盖地户", "凶", "华盖入地户, 孤独受困, 宜守。"], "癸+庚": ["太白入网", "凶", "金入网, 难施展, 宜守。"], "癸+辛": ["网盖天牢", "凶", "网盖牢, 困顿难出, 宜守。"], "癸+壬": ["复见腾蛇", "凶", "蛇复见, 纠缠反复, 宜守。"], "癸+癸": ["天网四张", "凶", "天网四张, 无处可逃, 宜守。"], "癸+丁": ["腾蛇夭矫", "凶", "蛇夭矫, 虚惊怪异, 宜守。"], "癸+丙": ["华盖悖师", "凶", "华盖悖逆, 宜守不宜进。"], "癸+乙": ["华盖逢星", "吉", "华盖逢星, 得庇护, 吉。"], "丁+戊": ["青龙转光", "吉", "龙转光, 宜进取、宜显达。"], "丁+己": ["火入勾陈", "凶", "火入勾陈, 文书口舌, 宜守。"], "丁+庚": ["星奇被刑", "凶", "星被刑, 宜守不宜进。"], "丁+辛": ["朱雀入狱", "凶", "朱雀入狱, 口舌官非, 宜守。"], "丁+壬": ["星奇入太阴", "吉", "星入太阴, 暗中有助, 吉。"], "丁+癸": ["朱雀投江", "凶", "朱雀投江, 文书沉没, 宜守。"], "丁+丁": ["星奇伏吟", "凶", "同干伏吟, 宜静不宜动。"], "丁+丙": ["星随月转", "吉", "星随月, 得助顺遂, 吉。"], "丁+乙": ["人遁", "吉", "人遁吉格, 宜暗中行事, 吉。"], "丙+戊": ["飞鸟跌穴", "吉", "鸟入穴, 得地利, 吉。"], "丙+己": ["火悖地户", "凶", "火悖土, 家宅不安, 宜守。"], "丙+庚": ["荧入太白", "凶", "火入金, 多败少成, 宜守。"], "丙+辛": ["月奇相合", "吉", "月奇合, 宜合作、宜和合。"], "丙+壬": ["火入天罗", "凶", "火入罗, 宜守不宜动。"], "丙+癸": ["月奇地网", "凶", "月入地网, 困顿难出, 宜守。"], "丙+丁": ["月奇朱雀", "凶", "月犯朱雀, 口舌是非, 宜守。"], "丙+丙": ["月奇悖师", "凶", "同干悖逆, 宜守不宜妄动。"], "丙+乙": ["日月并行", "吉", "日月同辉, 宜进取、宜显达。"], "乙+戊": ["阴害阳门", "凶", "阴害阳, 暗中受损, 宜守。"], "乙+己": ["日奇入墓", "凶", "日奇入墓, 光华受掩, 宜守。"], "乙+庚": ["日奇被刑", "凶", "日奇被刑, 宜守不宜进。"], "乙+辛": ["青龙逃走", "凶", "龙逃走, 谋事不成, 宜守。"], "乙+壬": ["日奇入地", "凶", "日奇入地, 宜守不宜动。"], "乙+癸": ["华盖逢星", "吉", "华盖逢星, 得庇护, 吉。"], "乙+丁": ["奇仪相佐", "吉", "奇仪相佐, 得助顺遂, 吉。"], "乙+丙": ["奇仪顺遂", "吉", "奇仪顺遂, 诸事顺遂, 吉。"], "乙+乙": ["日奇伏吟", "凶", "日奇伏吟, 宜安分守身, 不宜谒贵求名。"]};
+// ===== 界面 =====
+let cur=null;
+const $=id=>document.getElementById(id);
+function fmtWall(ms){const w=wall(ms);const p=n=>String(n).padStart(2,"0");return `${w.y}-${p(w.mo)}-${p(w.d)} ${p(w.h)}:${p(w.mi)}`;}
+function stemColor(s,p){if(isJiXing(s,p))return"#8e44ad";if(isRuMu(s,p))return"#8b5a2b";return"#222";}
+function stemSpan(s,p,showCS){const cs=showCS?`<span class="cs">${changSheng(s,PAL[p].br)}</span>`:"";
+ const under=isJiXing(s,p)&&isRuMu(s,p)?' style="text-decoration:underline;text-decoration-color:#8b5a2b"':"";
+ return `<span class="stem" style="color:${stemColor(s,p)}"${under}>${STEMS[s]}</span>${cs}`;}
+function palaceHTML(pl,opts){ // opts: {cs,orig}
+ const p=pl.number;
+ let heaven="";
+ if(pl.heaven.length===2){ // 寄干在天盘干左边
+   heaven=stemSpan(pl.heaven[1],p,opts.cs)+" "+stemSpan(pl.heaven[0],p,opts.cs);
+ }else if(pl.heaven.length===1)heaven=stemSpan(pl.heaven[0],p,opts.cs);
+ const starTxt=pl.star?(pl.companion?pl.star+pl.companion[1]:pl.star):"";
+ const starColor=cur&&pl.star===cur.zhiFuStar?"#2470c9":"#222";
+ let doorColor="#222",doorStyle="";
+ if(pl.door===cur.zhiShiDoor&&pl.menPo){doorColor="#2470c9";doorStyle=' style="text-decoration:underline;text-decoration-color:#d33"';}
+ else if(pl.door===cur.zhiShiDoor)doorColor="#2470c9";
+ else if(pl.menPo)doorColor="#d33";
+ return `<div class="palace" data-p="${p}">
+  <div class="pname">${PAL[p].n}</div>
+  <div class="marks">${pl.kong?'<span style="color:#d33">空</span>':""}${pl.ma?'<span style="color:#2e9e44">马</span>':""}</div>
+  ${opts.orig?`<div class="orig">${pl.orig.god||"　"}<br>${pl.orig.star}<br>${pl.orig.door||"　"}</div>`:""}
+  <div class="god">${pl.god||""}</div>
+  <div class="mid"><div class="dark">${STEMS[pl.dark]}</div><div class="star" style="color:${starColor}">${starTxt}</div><div class="stems">${heaven}</div></div>
+  <div class="low"><div class="dark"></div><div class="door" style="color:${doorColor}"${doorStyle}>${pl.door||""}</div><div class="stems">${stemSpan(pl.earth,p,opts.cs)}</div></div>
+ </div>`;
+}
+function render(){
+ if(!cur)return;
+ $("result").classList.remove("hidden");
+ $("chartTitle").textContent=`${fmtWall(cur.ms)} · ${cur.termName}${cur.yuan} · ${cur.dun}${cur.bureau}局 · 符头${gzText(cur.fuTou)}`;
+ const labs=["年柱","月柱","日柱","时柱"],ps=[cur.pillars.year,cur.pillars.month,cur.pillars.day,cur.pillars.hour];
+ $("pillars").innerHTML=ps.map((g,i)=>`<div class="pillar"><div class="lab">${labs[i]}</div><div class="gz" style="color:${EL_COLOR[stemEl(g[0])]}">${STEMS[g[0]]}</div><div class="gz" style="color:${EL_COLOR[branchEl(g[1])]}">${BRANCHES[g[1]]}</div></div>`).join("");
+ const zfP=+Object.keys(cur.palaces).find(k=>cur.palaces[k].star===cur.zhiFuStar);
+ const zsP=+Object.keys(cur.palaces).find(k=>cur.palaces[k].door===cur.zhiShiDoor);
+ $("info4").innerHTML=[["值符",cur.zhiFuStar+"·"+PAL[zfP].n],["值使",cur.zhiShiDoor+"·"+PAL[zsP].n],["旬空",cur.kong.map(b=>BRANCHES[b]).join("")],["驿马",BRANCHES[cur.ma]]]
+   .map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join("");
+ const order=[4,9,2,3,5,7,8,1,6];
+ $("grid").innerHTML=order.map(p=>palaceHTML(cur.palaces[p],{cs:true,orig:true})).join("");
+ document.querySelectorAll(".palace").forEach(el=>el.onclick=()=>showPalace(+el.dataset.p));
+ $("legend").innerHTML='<span style="color:#d33">■ 门迫/空亡</span><span style="color:#8e44ad">■ 击刑</span><span style="color:#8b5a2b">■ 入墓</span><span style="color:#2470c9">■ 值符星/值使门</span><span style="color:#2e9e44">■ 驿马</span><span style="color:#999">■ 暗干/十二长生/原始宫位</span>';
+}
+function symBlock(title,arr){if(!arr)return"";return `<h3>${title}</h3><p>${arr[0]}</p><p>人物：${arr[1]}；事物：${arr[2]}</p><p>方位颜色：${arr[3]}；吉凶：${arr[4]}</p><p>${arr[5]}</p>`;}
+function comboBlock(label,h,e,ref){const c=COMBOS[STEMS[h]+"+"+STEMS[e]];if(!c)return"";
+ return `<p><b>${label} ${STEMS[h]}+${STEMS[e]} · ${c[0]}（${c[1]}）${ref?"（参考）":""}</b><br>${c[2]}</p>`;}
+function showPalace(p){
+ const pl=cur.palaces[p];let h=`<h2>${PAL[p].n}宫</h2>`;
+ const tags=[];if(pl.kong)tags.push("空亡");if(pl.ma)tags.push("驿马");if(pl.menPo)tags.push("门迫");
+ if(pl.star===cur.zhiFuStar)tags.push("值符星");if(pl.door===cur.zhiShiDoor)tags.push("值使门");
+ if(tags.length)h+=`<p>${tags.join(" · ")}</p>`;
+ h+=`<h3>格局（干组合）</h3>`;
+ if(p===5)h+=`<p>中五寄坤二宫，格局随坤二宫看。</p>`;
+ if(pl.heaven.length)h+=comboBlock("天盘干+地盘干",pl.heaven[0],pl.earth,false);
+ if(pl.heaven.length===2)h+=comboBlock("寄干+地盘干",pl.heaven[1],pl.earth,true);
+ h+=comboBlock("暗干+地盘干",pl.dark,pl.earth,true);
+ h+=symBlock(PAL[p].n+"宫",SYMBOLS.palaces[PAL[p].n+"宫"]);
+ if(pl.god)h+=symBlock(pl.god,SYMBOLS.gods[pl.god]);
+ if(pl.star)h+=symBlock(pl.star+"星",SYMBOLS.stars[pl.star+"星"]);
+ if(pl.companion)h+=symBlock(pl.companion+"星（同宫）",SYMBOLS.stars[pl.companion+"星"]);
+ if(pl.door)h+=symBlock(pl.door,SYMBOLS.doors[pl.door]);
+ pl.heaven.forEach((s,i)=>{h+=symBlock((i===1?"寄干 ":"天盘干 ")+STEMS[s],SYMBOLS.stems[STEMS[s]+["木","火","土","金","水"][stemEl(s)]]);
+   h+=`<p>十二长生：${changSheng(s,PAL[p].br)}${isJiXing(s,p)?" · 击刑":""}${isRuMu(s,p)?" · 入墓":""}</p>`;});
+ h+=symBlock("地盘干 "+STEMS[pl.earth],SYMBOLS.stems[STEMS[pl.earth]+["木","火","土","金","水"][stemEl(pl.earth)]]);
+ h+=`<p>十二长生：${changSheng(pl.earth,PAL[p].br)}${isJiXing(pl.earth,p)?" · 击刑":""}${isRuMu(pl.earth,p)?" · 入墓":""}</p>`;
+ h+=symBlock("暗干 "+STEMS[pl.dark],SYMBOLS.stems[STEMS[pl.dark]+["木","火","土","金","水"][stemEl(pl.dark)]]);
+ $("sheetBody").innerHTML=h;$("modal").style.display="flex";
+}
+$("closeModal").onclick=()=>$("modal").style.display="none";
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")$("modal").style.display="none";});
+$("ttype").onchange=e=>{const s=e.target.value==="solar";$("placeWrap").classList.toggle("hidden",!s);$("lonWrap").classList.toggle("hidden",!s);};
+function doCast(){
+ const v=$("dt").value;if(!v){alert("请先选起局时间");return;}
+ const [date,time]=v.split("T"),[y,mo,d]=date.split("-").map(Number),[h,mi]=time.split(":").map(Number);
+ let ms=Date.UTC(y,mo-1,d,h,mi)-8*3600000;
+ if($("ttype").value==="solar"){
+   const lon=parseFloat($("lon").value)||120;
+   const corr=(lon-120)*4+equationOfTime(ms);
+   ms+=corr*60000;
+   $("convNote").textContent=`真太阳时换算：${$("place").value||""} 经度${lon}°，修正${corr.toFixed(1)}分钟，排盘时间 ${fmtWall(ms)}`;
+ }else $("convNote").textContent="";
+ cur=castChart(ms);render();
+ $("result").scrollIntoView({behavior:"smooth"});
+}
+$("castBtn").onclick=doCast;
+(function(){const now=new Date(Date.now()+8*3600000);const p=n=>String(n).padStart(2,"0");
+ $("dt").value=`${now.getUTCFullYear()}-${p(now.getUTCMonth()+1)}-${p(now.getUTCDate())}T${p(now.getUTCHours())}:${p(now.getUTCMinutes())}`;})();
+
+// ===== 导出图片（canvas 纯前端）=====
+function wrapText(ctx,text,x,y,maxW,lh){let line="",yy=y;
+ for(const ch of (text||"")){if(ctx.measureText(line+ch).width>maxW&&line){ctx.fillText(line,x,yy);yy+=lh;line=ch;}else line+=ch;}
+ if(line){ctx.fillText(line,x,yy);yy+=lh;}return yy;}
+function drawPalace(ctx,pl,x,y,size,detail){
+ ctx.strokeStyle="#cbbd9d";ctx.fillStyle="#fffdf6";ctx.fillRect(x,y,size,size);ctx.strokeRect(x,y,size,size);
+ ctx.textAlign="left";ctx.fillStyle="#888";ctx.font=`${size*0.09}px sans-serif`;ctx.fillText(PAL[pl.number].n,x+8,y+size*0.11);
+ ctx.font=`bold ${size*0.1}px sans-serif`;let mx=x+size*0.62;
+ if(pl.kong){ctx.fillStyle="#d33";ctx.fillText("空",mx,y+size*0.11);mx+=size*0.11;}
+ if(pl.ma){ctx.fillStyle="#2e9e44";ctx.fillText("马",mx,y+size*0.11);}
+ if(detail){ctx.fillStyle="#aaa";ctx.font=`${size*0.085}px sans-serif`;ctx.textAlign="center";
+   ctx.fillText(pl.orig.god||" ",x+size*0.93,y+size*0.11);ctx.fillText(pl.orig.star,x+size*0.93,y+size*0.22);ctx.fillText(pl.orig.door||" ",x+size*0.93,y+size*0.33);}
+ ctx.textAlign="center";ctx.fillStyle="#222";ctx.font=`600 ${size*0.15}px sans-serif`;
+ ctx.fillText(pl.god||"",x+size/2,y+size*0.2);
+ const stemDraw=(s,sx,sy)=>{ctx.textAlign="right";ctx.font=`600 ${size*0.15}px sans-serif`;ctx.fillStyle=stemColor(s,pl.number);
+   ctx.fillText(STEMS[s],sx,sy);
+   if(detail){ctx.textAlign="left";ctx.fillStyle="#999";ctx.font=`${size*0.085}px sans-serif`;ctx.fillText(changSheng(s,PAL[pl.number].br),sx+3,sy-size*0.05);}};
+ // 中层
+ ctx.textAlign="left";ctx.fillStyle="#999";ctx.font=`${size*0.11}px sans-serif`;ctx.fillText(STEMS[pl.dark],x+size*0.06,y+size*0.52);
+ ctx.font=`600 ${size*0.15}px sans-serif`;ctx.fillStyle=pl.star===cur.zhiFuStar?"#2470c9":"#222";
+ ctx.fillText(pl.star?(pl.companion?pl.star+pl.companion[1]:pl.star):"",x+size*0.2,y+size*0.52);
+ if(pl.heaven.length===2){stemDraw(pl.heaven[1],x+size*0.68,y+size*0.52);stemDraw(pl.heaven[0],x+size*0.86,y+size*0.52);}
+ else if(pl.heaven.length===1)stemDraw(pl.heaven[0],x+size*0.86,y+size*0.52);
+ // 下层
+ let dc="#222";if(pl.door===cur.zhiShiDoor)dc="#2470c9";else if(pl.menPo)dc="#d33";
+ ctx.textAlign="left";ctx.font=`600 ${size*0.15}px sans-serif`;ctx.fillStyle=dc;
+ ctx.fillText(pl.door||"",x+size*0.2,y+size*0.85);
+ if(pl.door===cur.zhiShiDoor&&pl.menPo){ctx.strokeStyle="#d33";ctx.beginPath();ctx.moveTo(x+size*0.2,y+size*0.88);ctx.lineTo(x+size*0.2+ctx.measureText(pl.door).width,y+size*0.88);ctx.stroke();}
+ stemDraw(pl.earth,x+size*0.86,y+size*0.85);
+}
+function exportImage(detail){
+ if(!cur){alert("请先排盘");return;}
+ const W=1080,pad=48;let H=detail?1750:1550;
+ const cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);ctx.fillStyle="#222";
+ let y=70;ctx.textAlign="center";ctx.font="bold 44px sans-serif";
+ ctx.fillText(detail?"奇门案例 · 自用详细版":"奇门案例",W/2,y);y+=56;
+ ctx.font="30px sans-serif";ctx.textAlign="left";
+ const client=$("client").value,cat=$("cat").value,q=$("question").value;
+ if(client){ctx.fillText("客户："+client,pad,y);y+=44;}
+ ctx.fillText("类别："+cat,pad,y);y+=44;
+ if(q){ctx.fillText("问题：",pad,y);y=wrapText(ctx,q,pad+95,y,W-pad*2-95,42)+6;}
+ ctx.fillText(`起局：${fmtWall(cur.ms)} ${cur.termName}${cur.yuan} ${cur.dun}${cur.bureau}局`,pad,y);y+=54;
+ // 四柱
+ const labs=["年柱","月柱","日柱","时柱"],ps=[cur.pillars.year,cur.pillars.month,cur.pillars.day,cur.pillars.hour];
+ ps.forEach((g,i)=>{const cx=pad+(W-pad*2)*(i+0.5)/4;ctx.textAlign="center";
+   ctx.font="26px sans-serif";ctx.fillStyle="#777";ctx.fillText(labs[i],cx,y);
+   ctx.font="bold 52px sans-serif";ctx.fillStyle=EL_COLOR[stemEl(g[0])];ctx.fillText(STEMS[g[0]],cx,y+58);
+   ctx.fillStyle=EL_COLOR[branchEl(g[1])];ctx.fillText(BRANCHES[g[1]],cx,y+118);});
+ y+=160;
+ const zfP=+Object.keys(cur.palaces).find(k=>cur.palaces[k].star===cur.zhiFuStar);
+ const zsP=+Object.keys(cur.palaces).find(k=>cur.palaces[k].door===cur.zhiShiDoor);
+ [["值符",cur.zhiFuStar+"·"+PAL[zfP].n],["值使",cur.zhiShiDoor+"·"+PAL[zsP].n],["旬空",cur.kong.map(b=>BRANCHES[b]).join("")],["驿马",BRANCHES[cur.ma]]]
+ .forEach((x,i)=>{const cx=pad+(W-pad*2)*(i+0.5)/4;ctx.textAlign="center";
+   ctx.font="24px sans-serif";ctx.fillStyle="#777";ctx.fillText(x[0],cx,y);
+   ctx.font="bold 32px sans-serif";ctx.fillStyle="#222";ctx.fillText(x[1],cx,y+42);});
+ y+=78;
+ const cell=(W-pad*2-16)/3,order=[4,9,2,3,5,7,8,1,6];
+ order.forEach((p,i)=>drawPalace(ctx,cur.palaces[p],pad+(i%3)*(cell+8),y+Math.floor(i/3)*(cell+8),cell,detail));
+ y+=cell*3+40;
+ ctx.textAlign="left";ctx.fillStyle="#222";ctx.font="30px sans-serif";
+ if(detail){ctx.font="26px sans-serif";
+   ctx.fillText("颜色说明：红=门迫/空亡 紫=击刑 褐=入墓 蓝=值符星/值使门 绿=驿马 灰=暗干/十二长生/原始宫位",pad,y);y+=48;
+   ctx.font="30px sans-serif";
+   if($("basis").value){ctx.fillText("解盘要点：",pad,y);y=wrapText(ctx,$("basis").value,pad+150,y,W-pad*2-150,42)+8;}}
+ if($("advice").value){ctx.fillText("建议：",pad,y);y=wrapText(ctx,$("advice").value,pad+95,y,W-pad*2-95,42)+8;}
+ // 裁剪到实际高度
+ const out=document.createElement("canvas");out.width=W;out.height=Math.min(H,y+30);
+ out.getContext("2d").drawImage(cv,0,0);
+ out.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);
+   a.download=(detail?"奇门详细版-":"奇门客户版-")+fmtWall(cur.ms).replace(/[: ]/g,"")+".png";a.click();
+   setTimeout(()=>URL.revokeObjectURL(a.href),4000);},"image/png");
+}
+$("expClient").onclick=()=>exportImage(false);
+$("expDetail").onclick=()=>exportImage(true);
+</script>
+</body>
+</html>
