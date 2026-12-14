@@ -471,7 +471,7 @@ function castChart(ms){
  for(let i=0;i<8;i++){const p=RING[dun==="阳遁"?(origGsi+i)%8:(origGsi-i+16)%8];orig[p].god=GODS[i][1];}
  const palaces={};
  for(let p=1;p<=9;p++)palaces[p]={number:p,god:godAt[p]||null,star:starAt[p]||null,companion:companion[p]||null,
-   door:doorAt[p]||null,heaven:heaven[p]||[],qinStem:qinStem[p]??null,earth:earth[p],dark:dark[p],isZhifu:p===target,
+   door:doorAt[p]||null,heaven:heaven[p]||[],qinStem:qinStem[p]??null,earth:earth[p],earthJi:p===2?earth[5]:null,dark:dark[p],isZhifu:p===target,
    kong:p!==5&&kong.some(b=>PAL[p].br.includes(b)),ma:p!==5&&PAL[p].br.includes(ma),
    menPo:doorAt[p]?controls(DOOR_EL[doorAt[p]],PAL[p].el):false,orig:orig[p]};
  return{pillars,termName,dun,bureau,yuan:["上元","中元","下元"][yuan],fuTou,zhiFuStar,zhiFuPalace:target,zhiShiDoor,kong,ma,palaces,ms};
@@ -504,7 +504,7 @@ function palaceHTML(pl,opts){ // opts: {cs,orig}
   ${opts.orig?`<div class="orig">${pl.orig.god||"　"}<br>${pl.orig.star}<br>${pl.orig.door||"　"}</div>`:""}
   <div class="god">${pl.god||""}</div>
   <div class="mid"><div class="dark">${STEMS[pl.dark]}</div><div class="star" style="color:${starColor}">${starTxt}</div><div class="stems">${heaven}</div></div>
-  <div class="low"><div class="dark"></div><div class="door" style="color:${doorColor}"${doorStyle}>${pl.door||""}</div><div class="stems">${stemSpan(pl.earth,p,opts.cs)}</div></div>
+  <div class="low"><div class="dark"></div><div class="door" style="color:${doorColor}"${doorStyle}>${pl.door||""}</div><div class="stems">${pl.earthJi!=null?stemSpan(pl.earthJi,p,opts.cs):""}${stemSpan(pl.earth,p,opts.cs)}</div></div>
  </div>`;
 }
 function render(){
@@ -537,6 +537,7 @@ function showPalace(p){
  if(p===5)h+=`<p>中五寄坤二宫，格局随坤二宫看。</p>`;
  if(pl.heaven.length)h+=comboBlock("天盘干+地盘干",pl.heaven[0],pl.earth,false);
  if(pl.heaven.length===2)h+=comboBlock("寄干+地盘干",pl.heaven[1],pl.earth,true);
+ if(pl.earthJi!=null&&pl.heaven.length)h+=comboBlock("天盘干+寄宫地盘干",pl.heaven[0],pl.earthJi,true);
  h+=comboBlock("暗干+地盘干",pl.dark,pl.earth,true);
  h+=symBlock(PAL[p].n+"宫",SYMBOLS.palaces[PAL[p].n+"宫"]);
  if(pl.god)h+=symBlock(pl.god,SYMBOLS.gods[pl.god]);
@@ -547,6 +548,8 @@ function showPalace(p){
    h+=`<p>十二长生：${changSheng(s,PAL[p].br)}${isJiXing(s,p)?" · 击刑":""}${isRuMu(s,p)?" · 入墓":""}</p>`;});
  h+=symBlock("地盘干 "+STEMS[pl.earth],SYMBOLS.stems[STEMS[pl.earth]+["木","火","土","金","水"][stemEl(pl.earth)]]);
  h+=`<p>十二长生：${changSheng(pl.earth,PAL[p].br)}${isJiXing(pl.earth,p)?" · 击刑":""}${isRuMu(pl.earth,p)?" · 入墓":""}</p>`;
+ if(pl.earthJi!=null){h+=symBlock("寄宫地盘干 "+STEMS[pl.earthJi],SYMBOLS.stems[STEMS[pl.earthJi]+["木","火","土","金","水"][stemEl(pl.earthJi)]]);
+   h+=`<p>十二长生：${changSheng(pl.earthJi,PAL[p].br)}${isJiXing(pl.earthJi,p)?" · 击刑":""}${isRuMu(pl.earthJi,p)?" · 入墓":""}</p>`;}
  h+=symBlock("暗干 "+STEMS[pl.dark],SYMBOLS.stems[STEMS[pl.dark]+["木","火","土","金","水"][stemEl(pl.dark)]]);
  $("sheetBody").innerHTML=h;$("modal").style.display="flex";$("sheet").scrollTop=0;
 }
@@ -609,6 +612,7 @@ function drawPalace(ctx,pl,x,y,size,detail){
  ctx.textAlign="left";ctx.font=`600 ${size*0.145}px ${FONT}`;ctx.fillStyle=dc;
  ctx.fillText(pl.door||"",x+size*0.155,y+size*0.875);
  if(pl.door===cur.zhiShiDoor&&pl.menPo){ctx.strokeStyle="#d33";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+size*0.155,y+size*0.91);ctx.lineTo(x+size*0.155+ctx.measureText(pl.door).width,y+size*0.91);ctx.stroke();}
+ if(pl.earthJi!=null)stemDraw(pl.earthJi,x+size*0.63,y+size*0.875);
  stemDraw(pl.earth,x+size*0.815,y+size*0.875);
 }
 function exportImage(detail){
