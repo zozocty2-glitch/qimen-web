@@ -350,10 +350,18 @@ const controls=(a,b)=>(a===0&&b===2)||(a===2&&b===4)||(a===4&&b===1)||(a===1&&b=
 const TERMS=[["立春",315,2,4,1,2],["雨水",330,2,19,0],["惊蛰",345,3,5,1,3],["春分",0,3,20,0],["清明",15,4,4,1,4],["谷雨",30,4,20,0],["立夏",45,5,5,1,5],["小满",60,5,21,0],["芒种",75,6,5,1,6],["夏至",90,6,21,0],["小暑",105,7,7,1,7],["大暑",120,7,22,0],["立秋",135,8,7,1,8],["处暑",150,8,23,0],["白露",165,9,7,1,9],["秋分",180,9,23,0],["寒露",195,10,8,1,10],["霜降",210,10,23,0],["立冬",225,11,7,1,11],["小雪",240,11,22,0],["大雪",255,12,7,1,0],["冬至",270,12,21,0],["小寒",285,1,5,1,1],["大寒",300,1,20,0]];
 const BUREAU={"冬至":[1,7,4],"小寒":[2,8,5],"大寒":[3,9,6],"立春":[8,5,2],"雨水":[9,6,3],"惊蛰":[1,7,4],"春分":[3,9,6],"清明":[4,1,7],"谷雨":[5,2,8],"立夏":[4,1,7],"小满":[5,2,8],"芒种":[6,3,9],"夏至":[9,3,6],"小暑":[8,2,5],"大暑":[7,1,4],"立秋":[2,5,8],"处暑":[1,4,7],"白露":[9,3,6],"秋分":[7,1,4],"寒露":[6,9,3],"霜降":[5,8,2],"立冬":[6,9,3],"小雪":[5,8,2],"大雪":[4,7,1]};
 const YANG_TERMS=new Set(["冬至","小寒","大寒","立春","雨水","惊蛰","春分","清明","谷雨","立夏","小满","芒种"]);
-function sunLon(ms){const jd=ms/86400000+2440587.5,t=(jd-2451545)/36525;
- const l0=280.46646+36000.76983*t+0.0003032*t*t,m=357.52911+35999.05029*t-0.0001537*t*t,mr=m*Math.PI/180;
- const c=(1.914602-0.004817*t-0.000014*t*t)*Math.sin(mr)+(0.019993-0.000101*t)*Math.sin(2*mr)+0.000289*Math.sin(3*mr);
- let l=(l0+c)%360;if(l<0)l+=360;return l;}
+function sunLon(ms){const jd=ms/86400000+2440587.5,t=(jd-2451545)/36525,DEG=Math.PI/180;
+ const wrap360=x=>((x%360)+360)%360;
+ const a=1.00000261+0.00000562*t,e=0.01671123-0.00004392*t,incl=(-0.00001531-0.01294668*t)*DEG;
+ const meanLon=wrap360(100.46457166+35999.37244981*t),peri=wrap360(102.93768193+0.32327364*t);
+ const mRad=(((meanLon-peri+540)%360)-180)*DEG;
+ let E=mRad+e*Math.sin(mRad);
+ for(let i=0;i<12;i++)E-=(E-e*Math.sin(E)-mRad)/(1-e*Math.cos(E));
+ const xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E),r=Math.hypot(xp,yp);
+ const u=Math.atan2(yp,xp)+peri*DEG;
+ const earthLon=Math.atan2(r*Math.sin(u)*Math.cos(incl),r*Math.cos(u))/DEG;
+ const omega=125.04-1934.136*t;
+ return wrap360(earthLon+180+1.3996*t-0.00569-0.00478*Math.sin(omega*DEG));}
 const termCache={};
 function termMoment(def,year){const key=year+def[0];if(termCache[key])return termCache[key];
  const approx=Date.UTC(year,def[2]-1,def[3],12)-8*3600000,target=def[1];
@@ -378,10 +386,10 @@ function fourPillars(ms){
  const w=wall(ms),totalMin=w.h*60+w.mi,hourBranch=Math.floor((totalMin+60)/120)%12;
  let dayMs=ms;if(w.h>=23)dayMs+=86400000;
  const dw=wall(dayMs);
- const liChun=termMoment(TERMS[0],dw.y);
- const pillarYear=dayMs<liChun?dw.y-1:dw.y;
+ const liChun=termMoment(TERMS[0],w.y);
+ const pillarYear=ms<liChun?w.y-1:w.y;
  const year=fromCycle(((pillarYear-1984)%60+60)%60);
- const jie=currentTerm(dayMs,true)[0],monthBranch=jie[5];
+ const jie=currentTerm(ms,true)[0],monthBranch=jie[5];
  const yinStem=[2,4,6,8,0][year[0]%5]; //甲己丙,乙庚戊,丙辛庚,丁壬壬,戊癸甲
  const month=[(yinStem+((monthBranch-2+12)%12))%10,monthBranch];
  const anchor=Date.UTC(2026,10,11)-8*3600000;
@@ -392,11 +400,15 @@ function fourPillars(ms){
  const hour=[(ziStem+hourBranch)%10,hourBranch];
  return{year,month,day,hour};
 }
-function equationOfTime(ms){const w=wall(ms);const start=Date.UTC(w.y,0,1);const doy=Math.floor((Date.UTC(w.y,w.mo-1,w.d)-start)/86400000)+1;
- const b=360/365*(doy-81)*Math.PI/180;return 9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b);}
-function isJiXing(s,p){return (s===4&&p===3)||(s===5&&p===2)||(s===6&&p===2)||(s===7&&p===9)||(s===8&&p===4)||(s===9&&p===4);}
-function isRuMu(s,p){return ((s===0||s===1)&&p===2)||((s>=2&&s<=5)&&p===6)||((s===6||s===7)&&p===8)||((s===8||s===9)&&p===4);}
-const CS_STAGES=["长","浴","冠","临","旺","衰","病","死","墓","绝","胎","养"];
+function equationOfTime(ms){const jd=ms/86400000+2440587.5,t=(jd-2451545)/36525,DEG=Math.PI/180;
+ const wrap360=x=>((x%360)+360)%360;
+ const meanLon=wrap360(280.46646+36000.76983*t+0.0003032*t*t);
+ const lambda=sunLon(ms)*DEG,obliquity=(23.4392911-0.0130042*t)*DEG;
+ const ra=wrap360(Math.atan2(Math.cos(obliquity)*Math.sin(lambda),Math.cos(lambda))/DEG);
+ return (((meanLon-0.0057183-ra+540)%360)-180)*4;}
+function isJiXing(s,p){return (s===4&&p===3)||(s===5&&p===2)||(s===6&&p===8)||(s===7&&p===9)||(s===8&&p===4)||(s===9&&p===4);}
+function isRuMu(s,p){return (s===0&&p===2)||(s===1&&(p===2||p===6))||((s===2||s===4)&&p===6)||((s===3||s===5||s===6)&&p===8)||((s===7||s===8)&&p===4)||(s===9&&p===2);}
+const CS_STAGES=["长","沐","冠","临","旺","衰","病","死","墓","绝","胎","养"];
 const CS_FULL=["长生","沐浴","冠带","临官","帝旺","衰","病","死","墓","绝","胎","养"];
 const CS_BIRTH=[11,6,2,9,2,9,5,0,8,3];
 function changSheng(s,branches){const birth=CS_BIRTH[s];let arr=branches.map(b=>{
@@ -419,7 +431,7 @@ function castChart(ms){
  const hourStemPlate=pillars.hour[0]===0?xunYi:pillars.hour[0];
  const palaceOfEarth=s=>+Object.keys(earth).find(k=>earth[k]===s);
  const hourPalace=palaceOfEarth(hourStemPlate),xunPalace=palaceOfEarth(xunYi);
- const zhiFuStar=STAR_HOME[xunPalace],zhiShiDoor=xunPalace===5?"休门":DOOR_HOME[xunPalace];
+ const zhiFuStar=STAR_HOME[xunPalace],zhiShiDoor=DOOR_HOME[xunPalace===5?2:xunPalace];
  // 九星
  const zhiFuHome=xunPalace===5?2:xunPalace;
  const target=hourPalace===5?2:hourPalace;
@@ -431,12 +443,15 @@ function castChart(ms){
  else{const rp=+Object.keys(starAt).find(k=>starAt[k]==="天芮");companion[rp]="天禽";}
  // 八门
  const steps=(cycleIdx(pillars.hour)-xunIdx+60)%60;
- const doorShift=dun==="阳遁"?steps%8:(8-steps%8)%8;
+ const dir=dun==="阳遁"?1:-1;
+ const wrap9=n=>((n-1)%9+9)%9+1;
+ const zhiShiRaw=wrap9(xunPalace+dir*steps);
+ const zhiShiPalace=zhiShiRaw===5?2:zhiShiRaw;
+ const doorShift=RING.indexOf(zhiShiPalace)-RING.indexOf(zhiFuHome);
  const doorAt={};
- for(const home of OUTER)doorAt[OUTER[(OUTER.indexOf(home)+doorShift)%8]]=DOOR_HOME[home];
- const zhiShiPalace=+Object.keys(doorAt).find(k=>doorAt[k]===zhiShiDoor);
+ RING.forEach((home,i)=>{doorAt[RING[((i+doorShift)%8+8)%8]]=DOOR_HOME[home];});
  // 八神
- const godStart=xunPalace===5?2:xunPalace,gsi=RING.indexOf(godStart),godAt={};
+ const godStart=target,gsi=RING.indexOf(godStart),godAt={};
  for(let i=0;i<8;i++)godAt[RING[dun==="阳遁"?(gsi+i)%8:(gsi-i+16)%8]]=GODS[i];
  // 天盘干
  const starHomePalace=name=>+Object.keys(STAR_HOME).find(k=>STAR_HOME[k]===name);
@@ -446,18 +461,20 @@ function castChart(ms){
    if(companion[p]){const cs=companion[p]==="天禽"?earth[5]:earth[2];stems.push(cs);qinStem[p]=cs;}
    heaven[p]=stems;}
  // 暗干
- const darkOrder=dun==="阳遁"?[1,8,3,4,9,2,7,6,5]:[1,6,7,2,9,4,3,8,5];
  const darkStart=pillars.hour[0]===0?xunYi:pillars.hour[0];
  const si=YIQI.indexOf(darkStart),seq=YIQI.slice(si).concat(YIQI.slice(0,si));
- const sp=darkOrder.indexOf(zhiShiPalace),dark={};
- for(let i=0;i<9;i++)dark[darkOrder[(sp+i)%9]]=seq[i];
+ let darkPalace=zhiShiPalace;
+ if(earth[darkPalace]===darkStart)darkPalace=5;
+ const dark={};
+ for(let i=0;i<9;i++)dark[wrap9(darkPalace+dir*i)]=seq[i];
  // 原始宫位标注
  const orig={};for(let p=1;p<=9;p++)orig[p]={god:"",star:STAR_HOME[p][1],door:DOOR_HOME[p]?DOOR_HOME[p][0]:""};
- for(let i=0;i<8;i++){const p=RING[dun==="阳遁"?(gsi+i)%8:(gsi-i+16)%8];orig[p].god=GODS[i][0];}
+ const origGsi=RING.indexOf(xunPalace===5?2:xunPalace);
+ for(let i=0;i<8;i++){const p=RING[dun==="阳遁"?(origGsi+i)%8:(origGsi-i+16)%8];orig[p].god=GODS[i][1];}
  const palaces={};
  for(let p=1;p<=9;p++)palaces[p]={number:p,god:godAt[p]||null,star:starAt[p]||null,companion:companion[p]||null,
    door:doorAt[p]||null,heaven:heaven[p]||[],qinStem:qinStem[p]??null,earth:earth[p],dark:dark[p],
-   kong:kong.some(b=>PAL[p].br.includes(b)),ma:PAL[p].br.includes(ma),
+   kong:p!==5&&kong.some(b=>PAL[p].br.includes(b)),ma:p!==5&&PAL[p].br.includes(ma),
    menPo:doorAt[p]?controls(DOOR_EL[doorAt[p]],PAL[p].el):false,orig:orig[p]};
  return{pillars,termName,dun,bureau,yuan:["上元","中元","下元"][yuan],fuTou,zhiFuStar,zhiShiDoor,kong,ma,palaces,ms};
 }
