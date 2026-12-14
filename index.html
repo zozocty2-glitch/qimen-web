@@ -484,8 +484,8 @@ const $=id=>document.getElementById(id);
 function fmtWall(ms){const w=wall(ms);const p=n=>String(n).padStart(2,"0");return `${w.y}-${p(w.mo)}-${p(w.d)} ${p(w.h)}:${p(w.mi)}`;}
 function stemColor(s,p){if(isJiXing(s,p))return"#8e44ad";if(isRuMu(s,p))return"#8b5a2b";return"#222";}
 function stemSpan(s,p,showCS){const cs=`<span class="cs">${showCS?changSheng(s,PAL[p].br):""}</span>`;
- const under=isJiXing(s,p)&&isRuMu(s,p)?' style="text-decoration:underline;text-decoration-color:#8b5a2b"':"";
- return `<span class="stemwrap">${cs}<span class="stem" style="color:${stemColor(s,p)}"${under}>${STEMS[s]}</span></span>`;}
+ const under=isJiXing(s,p)&&isRuMu(s,p)?";text-decoration:underline;text-decoration-color:#8b5a2b":"";
+ return `<span class="stemwrap">${cs}<span class="stem" style="color:${stemColor(s,p)}${under}">${STEMS[s]}</span></span>`;}
 function palaceHTML(pl,opts){ // opts: {cs,orig}
  const p=pl.number;
  let heaven="";
@@ -495,7 +495,7 @@ function palaceHTML(pl,opts){ // opts: {cs,orig}
  const starTxt=pl.star?(pl.companion?pl.star+pl.companion[1]:pl.star):"";
  const starColor=cur&&pl.isZhifu?"#2470c9":"#222";
  let doorColor="#222",doorStyle="";
- if(pl.door===cur.zhiShiDoor&&pl.menPo){doorColor="#2470c9";doorStyle=' style="text-decoration:underline;text-decoration-color:#d33"';}
+ if(pl.door===cur.zhiShiDoor&&pl.menPo){doorColor="#2470c9";doorStyle=';text-decoration:underline;text-decoration-color:#d33';}
  else if(pl.door===cur.zhiShiDoor)doorColor="#2470c9";
  else if(pl.menPo)doorColor="#d33";
  return `<div class="palace" data-p="${p}">
@@ -504,7 +504,7 @@ function palaceHTML(pl,opts){ // opts: {cs,orig}
   ${opts.orig?`<div class="orig">${pl.orig.god||"　"}<br>${pl.orig.star}<br>${pl.orig.door||"　"}</div>`:""}
   <div class="god">${pl.god||""}</div>
   <div class="mid"><div class="dark">${STEMS[pl.dark]}</div><div class="star" style="color:${starColor}">${starTxt}</div><div class="stems">${heaven}</div></div>
-  <div class="low"><div class="dark"></div><div class="door" style="color:${doorColor}"${doorStyle}>${pl.door||""}${pl.door===cur.zhiShiDoor&&pl.menPo?'<span style="color:#d33;font-size:.62em;vertical-align:super">迫</span>':""}</div><div class="stems">${pl.earthJi!=null?stemSpan(pl.earthJi,p,opts.cs):""}${stemSpan(pl.earth,p,opts.cs)}</div></div>
+  <div class="low"><div class="dark"></div><div class="door" style="color:${doorColor}${doorStyle}">${pl.door||""}${pl.door===cur.zhiShiDoor&&pl.menPo?'<span style="color:#d33;font-size:.62em;vertical-align:super">迫</span>':""}</div><div class="stems">${pl.earthJi!=null?stemSpan(pl.earthJi,p,opts.cs):""}${stemSpan(pl.earth,p,opts.cs)}</div></div>
  </div>`;
 }
 function render(){
