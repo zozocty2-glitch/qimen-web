@@ -44,7 +44,12 @@ button.secondary{background:#fff;color:#8a6d2f;border:1px solid #8a6d2f}
 .legend{font-size:12px;margin-top:8px;line-height:1.9}
 .legend span{margin-right:10px;white-space:nowrap}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:9}
-.sheet{background:#fff;width:100%;max-height:86vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+.sheet{background:#fff;width:100%;max-height:86vh;overflow:auto;border-radius:16px 16px 0 0;padding:0 16px 16px}
+#sheetHead{position:sticky;top:0;background:#fff;z-index:2;padding:12px 0 10px;border-bottom:1px solid #eee;text-align:center}
+#sheetHead h2{margin:0 0 8px;font-size:19px;text-align:left}
+#sheetTags{font-size:13px;color:#8a6d2f;margin:-4px 0 8px;text-align:left}
+#sheetPalace{width:122px;height:122px;margin:0 auto}
+#sheetPalace .palace{width:122px;height:122px;cursor:default}
 .sheet h2{margin:0 0 8px;font-size:19px}.sheet h3{margin:14px 0 4px;font-size:16px;color:#8a6d2f}
 .sheet p{margin:4px 0;line-height:1.6;font-size:15px}
 .close{float:right;background:#eee;color:#333;padding:6px 14px}
@@ -297,8 +302,13 @@ button.secondary{background:#fff;color:#8a6d2f;border:1px solid #8a6d2f}
 
 </div>
 
-<div class="modal" id="modal"><div class="sheet">
-  <button class="close" id="closeModal">关闭</button>
+<div class="modal" id="modal"><div class="sheet" id="sheet">
+  <div id="sheetHead">
+    <button class="close" id="closeModal">关闭</button>
+    <h2 id="sheetTitle"></h2>
+    <div id="sheetTags"></div>
+    <div id="sheetPalace"></div>
+  </div>
   <div id="sheetBody"></div>
 </div></div>
 
@@ -501,10 +511,13 @@ function symBlock(title,arr){if(!arr)return"";return `<h3>${title}</h3><p>${arr[
 function comboBlock(label,h,e,ref){const c=COMBOS[STEMS[h]+"+"+STEMS[e]];if(!c)return"";
  return `<p><b>${label} ${STEMS[h]}+${STEMS[e]} · ${c[0]}（${c[1]}）${ref?"（参考）":""}</b><br>${c[2]}</p>`;}
 function showPalace(p){
- const pl=cur.palaces[p];let h=`<h2>${PAL[p].n}宫</h2>`;
+ const pl=cur.palaces[p];let h="";
  const tags=[];if(pl.kong)tags.push("空亡");if(pl.ma)tags.push("驿马");if(pl.menPo)tags.push("门迫");
  if(pl.star===cur.zhiFuStar)tags.push("值符星");if(pl.door===cur.zhiShiDoor)tags.push("值使门");
- if(tags.length)h+=`<p>${tags.join(" · ")}</p>`;
+ $("sheetTitle").textContent=PAL[p].n+"宫";
+ $("sheetTags").textContent=tags.join(" · ");
+ $("sheetTags").style.display=tags.length?"":"none";
+ $("sheetPalace").innerHTML=palaceHTML(pl,{cs:true,orig:true});
  h+=`<h3>格局（干组合）</h3>`;
  if(p===5)h+=`<p>中五寄坤二宫，格局随坤二宫看。</p>`;
  if(pl.heaven.length)h+=comboBlock("天盘干+地盘干",pl.heaven[0],pl.earth,false);
@@ -520,7 +533,7 @@ function showPalace(p){
  h+=symBlock("地盘干 "+STEMS[pl.earth],SYMBOLS.stems[STEMS[pl.earth]+["木","火","土","金","水"][stemEl(pl.earth)]]);
  h+=`<p>十二长生：${changSheng(pl.earth,PAL[p].br)}${isJiXing(pl.earth,p)?" · 击刑":""}${isRuMu(pl.earth,p)?" · 入墓":""}</p>`;
  h+=symBlock("暗干 "+STEMS[pl.dark],SYMBOLS.stems[STEMS[pl.dark]+["木","火","土","金","水"][stemEl(pl.dark)]]);
- $("sheetBody").innerHTML=h;$("modal").style.display="flex";
+ $("sheetBody").innerHTML=h;$("modal").style.display="flex";$("sheet").scrollTop=0;
 }
 $("closeModal").onclick=()=>$("modal").style.display="none";
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal")$("modal").style.display="none";});
