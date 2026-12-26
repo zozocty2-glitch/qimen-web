@@ -41,7 +41,29 @@ button.secondary{background:#fff;color:#8a6d2f;border:1px solid #8a6d2f}
 .palace .stemwrap{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;line-height:1.15;margin-left:3px}
 .palace .stem{font-size:16px;font-weight:600;line-height:1.2}
 .palace .cs{color:#999;font-size:10px;line-height:1.15;order:-1;white-space:nowrap;min-height:12px}
+.palace.inner{background:#eceae3}
 .legend{font-size:12px;margin-top:8px;line-height:1.9}
+.dtbtn{display:block;width:100%;text-align:left;background:#fff;color:#222;border:1px solid #ccc;border-radius:8px;padding:10px;font-size:16px;cursor:pointer}
+.dtbtn .lun{color:#777;font-size:13px;margin-left:8px}
+#calModal{z-index:20}
+.cal-head{display:flex;align-items:center;gap:8px;margin:12px 0 10px}
+.cal-head select{width:auto;flex:1;padding:8px;font-size:16px}
+.cal-nav{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:#8a6d2f;border:1px solid #d8cdb2;font-size:18px;padding:0}
+.cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-week div{font-size:13px;color:#888;padding:4px 0}
+.cal-day{border:0;background:transparent;color:#222;border-radius:10px;padding:7px 0 6px;cursor:pointer;font-size:17px;line-height:1.15}
+.cal-day .lun{display:block;font-size:11px;color:#999;margin-top:2px;line-height:1.2}
+.cal-day .lun.first{color:#d33;font-weight:600}
+.cal-day.other{color:#bbb}.cal-day.other .lun{color:#ccc}.cal-day.other .lun.first{color:#e8a0a0}
+.cal-day.sel{background:#8a6d2f;color:#fff}
+.cal-day.sel .lun{color:#f3e9d2}.cal-day.sel .lun.first{color:#ffd9d9}
+.cal-foot{display:flex;align-items:center;gap:10px;margin-top:12px;border-top:1px solid #eee;padding-top:12px}
+.cal-foot label{margin:0;flex:none}
+.cal-foot input[type="time"]{width:118px;flex:none;padding:8px}
+.cal-foot .nowbtn{background:#fff;color:#8a6d2f;border:1px solid #8a6d2f;border-radius:999px;padding:8px 16px;font-size:15px;flex:none}
+.cal-foot .selinfo{color:#777;font-size:14px}
+.cal-btns{display:flex;gap:10px;margin-top:14px}.cal-btns button{flex:1}
+.cal-btns .cancel{background:#f0ece2;color:#555}
 .legend span{margin-right:10px;white-space:nowrap}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:9}
 .sheet{background:#fff;width:100%;max-height:86vh;overflow:auto;border-radius:16px 16px 0 0;padding:0 16px 16px}
@@ -207,7 +229,7 @@ button.secondary{background:#fff;color:#8a6d2f;border:1px solid #8a6d2f}
   <button class="backbtn" onclick="showHome()">← 返回首页</button>
   <h1>奇门案例</h1><div class="sub">拆补法 · 转盘奇门 · 中宫寄坤 · 暗干从值使门起</div>
   <div class="card">
-    <label>起局时间</label><input id="dt" type="datetime-local">
+    <label>起局时间</label><input id="dt" type="hidden"><button type="button" class="dtbtn" id="dtBtn"></button>
     <div class="row">
       <div><label>时间类型</label><select id="ttype"><option value="bj">北京时间</option><option value="solar">真太阳时</option></select></div>
       <div id="placeWrap" class="hidden"><label>地点（选填）</label><input id="place" placeholder="如：湛江"></div>
@@ -301,6 +323,24 @@ button.secondary{background:#fff;color:#8a6d2f;border:1px solid #8a6d2f}
 
 
 </div>
+
+<div class="modal" id="calModal"><div class="sheet" id="calSheet">
+  <button class="close" id="calClose">✕</button>
+  <h2 style="margin-top:12px">选择起局时间</h2>
+  <div class="cal-head">
+    <button type="button" class="cal-nav" id="calPrev">‹</button>
+    <select id="calYear"></select><select id="calMonth"></select>
+    <button type="button" class="cal-nav" id="calNext">›</button>
+  </div>
+  <div class="cal-week"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div>
+  <div class="cal-grid" id="calGrid"></div>
+  <div class="cal-foot">
+    <label>时刻</label><input type="time" id="calTime">
+    <button type="button" class="nowbtn" id="calNow">现在</button>
+    <span class="selinfo" id="calSelInfo"></span>
+  </div>
+  <div class="cal-btns"><button type="button" class="cancel" id="calCancel">取消</button><button type="button" id="calOk">确定</button></div>
+</div></div>
 
 <div class="modal" id="modal"><div class="sheet" id="sheet">
   <div id="sheetHead">
@@ -486,6 +526,7 @@ function stemColor(s,p){if(isJiXing(s,p))return"#8e44ad";if(isRuMu(s,p))return"#
 function stemSpan(s,p,showCS){const cs=`<span class="cs">${showCS?changSheng(s,PAL[p].br):""}</span>`;
  const under=isJiXing(s,p)&&isRuMu(s,p)?";text-decoration:underline;text-decoration-color:#8b5a2b":"";
  return `<span class="stemwrap">${cs}<span class="stem" style="color:${stemColor(s,p)}${under}">${STEMS[s]}</span></span>`;}
+function isInnerPalace(p){return cur&&((cur.dun==="阳遁"&&[1,8,3,4].includes(p))||(cur.dun==="阴遁"&&[9,2,7,6].includes(p)));}
 function palaceHTML(pl,opts){ // opts: {cs,orig}
  const p=pl.number;
  let heaven="";
@@ -498,7 +539,7 @@ function palaceHTML(pl,opts){ // opts: {cs,orig}
  if(pl.door===cur.zhiShiDoor&&pl.menPo){doorColor="#2470c9";doorStyle=';text-decoration:underline;text-decoration-color:#d33';}
  else if(pl.door===cur.zhiShiDoor)doorColor="#2470c9";
  else if(pl.menPo)doorColor="#d33";
- return `<div class="palace" data-p="${p}">
+ return `<div class="palace${isInnerPalace(p)?" inner":""}" data-p="${p}">
   <div class="pname">${PAL[p].n}</div>
   <div class="marks">${pl.kong?'<span style="color:#d33">空</span>':""}${pl.ma?'<span style="color:#2e9e44">马</span>':""}</div>
   ${opts.orig?`<div class="orig">${pl.orig.god||"　"}<br>${pl.orig.star}<br>${pl.orig.door||"　"}</div>`:""}
@@ -520,7 +561,7 @@ function render(){
  const order=[4,9,2,3,5,7,8,1,6];
  $("grid").innerHTML=order.map(p=>palaceHTML(cur.palaces[p],{cs:true,orig:true})).join("");
  document.querySelectorAll(".palace").forEach(el=>el.onclick=()=>showPalace(+el.dataset.p));
- $("legend").innerHTML='<span style="color:#d33">■ 门迫/空亡</span><span style="color:#8e44ad">■ 击刑</span><span style="color:#8b5a2b">■ 入墓</span><span style="color:#2470c9">■ 值符星/值使门</span><span style="color:#2e9e44">■ 驿马</span><span style="color:#999">■ 暗干/十二长生/原始宫位</span>';
+ $("legend").innerHTML='<span><i style="display:inline-block;width:12px;height:12px;background:#eceae3;border:1px solid #cbbd9d;vertical-align:-1px"></i> 浅灰底=内盘</span><span style="color:#d33">■ 门迫/空亡</span><span style="color:#8e44ad">■ 击刑</span><span style="color:#8b5a2b">■ 入墓</span><span style="color:#2470c9">■ 值符星/值使门</span><span style="color:#2e9e44">■ 驿马</span><span style="color:#999">■ 暗干/十二长生/原始宫位</span>';
 }
 function symBlock(title,arr){if(!arr)return"";return `<h3>${title}</h3><p>${arr[0]}</p><p>人物：${arr[1]}；事物：${arr[2]}</p><p>方位颜色：${arr[3]}；吉凶：${arr[4]}</p><p>${arr[5]}</p>`;}
 function comboBlock(label,h,e,ref){const c=COMBOS[STEMS[h]+"+"+STEMS[e]];if(!c)return"";
@@ -573,6 +614,102 @@ $("castBtn").onclick=doCast;
 (function(){const now=new Date(Date.now()+8*3600000);const p=n=>String(n).padStart(2,"0");
  $("dt").value=`${now.getUTCFullYear()}-${p(now.getUTCMonth()+1)}-${p(now.getUTCDate())}T${p(now.getUTCHours())}:${p(now.getUTCMinutes())}`;})();
 
+
+// ===== 农历标注与自绘日历选择器 =====
+const LUNAR_DAY_TXT=["","初一","初二","初三","初四","初五","初六","初七","初八","初九","初十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"];
+function cnToNum(t){ // 兼容阿拉伯数字与中文数字（十八/廿一/二十一/卅等，iPhone Safari 农历返回中文数字）
+ t=String(t).trim();
+ if(/^\d+$/.test(t))return parseInt(t,10);
+ const dig={"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9};
+ if(t==="初十")return 10;
+ t=t.replace(/^初/,"");
+ if(t==="十")return 10;
+ if(t==="廿"||t==="念")return 20;
+ if(t==="卅")return 30;
+ let m=t.match(/^([一二三四五六七八九])?十([一二三四五六七八九])?$/);
+ if(m)return (m[1]?dig[m[1]]:1)*10+(m[2]?dig[m[2]]:0);
+ m=t.match(/^[廿念]([一二三四五六七八九])$/);if(m)return 20+dig[m[1]];
+ m=t.match(/^卅([一二三四五六七八九])$/);if(m)return 30+dig[m[1]];
+ return dig[t]||0;
+}
+const lunarFmt=(()=>{try{return new Intl.DateTimeFormat("zh-CN-u-ca-chinese",{timeZone:"Asia/Shanghai",month:"long",day:"numeric"});}catch(e){return null;}})();
+const lunarCache={};
+function lunarOf(y,mo,d){ // 返回 {month:"正月"/"闰六月"/"腊月", day:1..30} 或 null
+ const key=y+"-"+mo+"-"+d;
+ if(key in lunarCache)return lunarCache[key];
+ let out=null;
+ if(lunarFmt){
+  try{
+   const parts=lunarFmt.formatToParts(new Date(Date.UTC(y,mo-1,d,4,0)));
+   let month="",day=0;
+   for(const pt of parts){if(pt.type==="month")month=pt.value;if(pt.type==="day")day=cnToNum(pt.value);}
+   if(month&&day>=1&&day<=30)out={month,day};
+  }catch(e){}
+ }
+ lunarCache[key]=out;return out;
+}
+function lunarLabel(y,mo,d){const l=lunarOf(y,mo,d);if(!l)return{text:"",first:false};
+ return l.day===1?{text:l.month,first:true}:{text:LUNAR_DAY_TXT[l.day],first:false};}
+function lunarFull(y,mo,d){const l=lunarOf(y,mo,d);return l?"农历"+l.month+LUNAR_DAY_TXT[l.day]:"";}
+const pad2=n=>String(n).padStart(2,"0");
+function dtParts(){const v=$("dt").value;if(!v)return null;
+ const [date,time]=v.split("T"),[y,mo,d]=date.split("-").map(Number),[h,mi]=(time||"00:00").split(":").map(Number);
+ return{y,mo,d,h,mi};}
+function refreshDtBtn(){const t=dtParts();if(!t)return;
+ $("dtBtn").innerHTML=`${t.y}年${t.mo}月${t.d}日 ${pad2(t.h)}:${pad2(t.mi)}<span class="lun">${lunarFull(t.y,t.mo,t.d)}</span>`;}
+let calView=null,calSel=null; // calView {y,mo} calSel {y,mo,d}
+function renderCal(){
+ const {y,mo}=calView;
+ $("calYear").value=String(y);$("calMonth").value=String(mo);
+ const firstDow=(new Date(Date.UTC(y,mo-1,1)).getUTCDay()+6)%7; // 周一为首列
+ const daysIn=new Date(Date.UTC(y,mo,0)).getUTCDate();
+ const daysPrev=new Date(Date.UTC(y,mo-1,0)).getUTCDate();
+ let cells=[];
+ for(let i=firstDow-1;i>=0;i--)cells.push({y:mo===1?y-1:y,mo:mo===1?12:mo-1,d:daysPrev-i,other:true});
+ for(let d=1;d<=daysIn;d++)cells.push({y,mo,d,other:false});
+ let nd=1;while(cells.length%7!==0)cells.push({y:mo===12?y+1:y,mo:mo===12?1:mo+1,d:nd++,other:true});
+ $("calGrid").innerHTML=cells.map(c=>{
+  const lb=lunarLabel(c.y,c.mo,c.d);
+  const sel=calSel&&c.y===calSel.y&&c.mo===calSel.mo&&c.d===calSel.d;
+  return `<button type="button" class="cal-day${c.other?" other":""}${sel?" sel":""}" data-y="${c.y}" data-mo="${c.mo}" data-d="${c.d}">${c.d}<span class="lun${lb.first?" first":""}">${lb.text}</span></button>`;
+ }).join("");
+ document.querySelectorAll(".cal-day").forEach(el=>el.onclick=()=>{
+  calSel={y:+el.dataset.y,mo:+el.dataset.mo,d:+el.dataset.d};
+  calView={y:calSel.y,mo:calSel.mo};renderCal();});
+ $("calSelInfo").textContent=calSel?`${calSel.y}年${calSel.mo}月${calSel.d}日 ${lunarFull(calSel.y,calSel.mo,calSel.d)}`:"";
+}
+function openCal(){
+ const t=dtParts()||(()=>{const n=new Date(Date.now()+8*3600000);return{y:n.getUTCFullYear(),mo:n.getUTCMonth()+1,d:n.getUTCDate(),h:n.getUTCHours(),mi:n.getUTCMinutes()};})();
+ calSel={y:t.y,mo:t.mo,d:t.d};calView={y:t.y,mo:t.mo};
+ $("calTime").value=`${pad2(t.h)}:${pad2(t.mi)}`;
+ renderCal();$("calModal").style.display="flex";$("calSheet").scrollTop=0;
+}
+function closeCal(){$("calModal").style.display="none";}
+(function initCal(){
+ const nowY=new Date(Date.now()+8*3600000).getUTCFullYear();
+ let yh="";for(let y=nowY-80;y<=nowY+30;y++)yh+=`<option value="${y}">${y}年</option>`;
+ $("calYear").innerHTML=yh;
+ let mh="";for(let m=1;m<=12;m++)mh+=`<option value="${m}">${m}月</option>`;
+ $("calMonth").innerHTML=mh;
+ $("calYear").onchange=e=>{calView.y=+e.target.value;renderCal();};
+ $("calMonth").onchange=e=>{calView.mo=+e.target.value;renderCal();};
+ $("calPrev").onclick=()=>{calView.mo--;if(calView.mo<1){calView.mo=12;calView.y--;}renderCal();};
+ $("calNext").onclick=()=>{calView.mo++;if(calView.mo>12){calView.mo=1;calView.y++;}renderCal();};
+ $("calNow").onclick=()=>{const n=new Date(Date.now()+8*3600000);
+  calSel={y:n.getUTCFullYear(),mo:n.getUTCMonth()+1,d:n.getUTCDate()};calView={y:calSel.y,mo:calSel.mo};
+  $("calTime").value=`${pad2(n.getUTCHours())}:${pad2(n.getUTCMinutes())}`;renderCal();};
+ $("calClose").onclick=closeCal;$("calCancel").onclick=closeCal;
+ $("calModal").addEventListener("click",e=>{if(e.target.id==="calModal")closeCal();});
+ $("calOk").onclick=()=>{
+  if(!calSel)return;
+  const tv=$("calTime").value||"00:00";
+  $("dt").value=`${calSel.y}-${pad2(calSel.mo)}-${pad2(calSel.d)}T${tv}`;
+  refreshDtBtn();closeCal();doCast();
+ };
+ $("dtBtn").onclick=openCal;
+ refreshDtBtn();
+})();
+
 // ===== 导出图片（canvas 纯前端）=====
 function wrapLines(ctx,text,maxW){const lines=[];
  for(const para of String(text||"").split("\n")){let line="";
@@ -586,7 +723,7 @@ const FONT='-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 function drawCard(ctx,x,y,w,h){rr(ctx,x,y,w,h,32);ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle="#e3d9c6";ctx.lineWidth=2;ctx.stroke();}
 function drawPalace(ctx,pl,x,y,size,detail){
- rr(ctx,x,y,size,size,size*0.07);ctx.fillStyle="#fffdf6";ctx.fill();ctx.strokeStyle="#cbbd9d";ctx.lineWidth=2;ctx.stroke();
+ rr(ctx,x,y,size,size,size*0.07);ctx.fillStyle=isInnerPalace(pl.number)?"#eceae3":"#fffdf6";ctx.fill();ctx.strokeStyle="#cbbd9d";ctx.lineWidth=2;ctx.stroke();
  ctx.textBaseline="alphabetic";
  ctx.textAlign="left";ctx.fillStyle="#888";ctx.font=`${size*0.098}px ${FONT}`;ctx.fillText(PAL[pl.number].n,x+size*0.045,y+size*0.115);
  ctx.font=`700 ${size*0.098}px ${FONT}`;let mx=x+size*0.66;
@@ -636,7 +773,7 @@ function exportImage(detail){
  const pillarH=cp*2+386;
  // 九宫卡
  const cell=(innerW-16)/3;
- const legendSegs=[["#d33","门迫/空亡"],["#8e44ad","击刑"],["#8b5a2b","入墓"],["#2470c9","值符星/值使门"],["#2e9e44","驿马"],["#999","暗干/十二长生/原始宫位"]];
+ const legendSegs=[["#eceae3","浅灰底=内盘"],["#d33","门迫/空亡"],["#8e44ad","击刑"],["#8b5a2b","入墓"],["#2470c9","值符星/值使门"],["#2e9e44","驿马"],["#999","暗干/十二长生/原始宫位"]];
  let legendLines=0;
  if(detail){meas.font=`32px ${FONT}`;let lx=0;legendLines=1;
   for(const seg of legendSegs){const w=30+meas.measureText(seg[1]).width+28;
@@ -688,7 +825,7 @@ function exportImage(detail){
  if(detail){let ly=y+cp+cell*3+16+22+36,lx=pad+cp;ctx.textAlign="left";ctx.font=`32px ${FONT}`;
   for(const seg of legendSegs){const w=30+ctx.measureText(seg[1]).width+28;
    if(lx>pad+cp&&lx+w>pad+cp+innerW){ly+=58;lx=pad+cp;}
-   ctx.fillStyle=seg[0];ctx.fillRect(lx,ly-26,26,26);
+   ctx.fillStyle=seg[0];ctx.fillRect(lx,ly-26,26,26);ctx.strokeStyle="#cbbd9d";ctx.lineWidth=2;ctx.strokeRect(lx,ly-26,26,26);ctx.fillStyle=seg[0]==="#eceae3"?"#555":seg[0];
    ctx.fillText(seg[1],lx+36,ly);lx+=w;}}
  y+=gridH;
  // —— 文字卡 ——
